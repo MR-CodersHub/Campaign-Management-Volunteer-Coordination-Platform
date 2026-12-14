@@ -778,62 +778,88 @@
     </section>
 
     <!-- =====================================================================
-         7. PEOPLE BEHIND THE PURPOSE (Individual Portraits in Pill-Arch Cards)
+         7. THE PEOPLE BEHIND THE PURPOSE (Editorial Interactive Team Showcase)
          ===================================================================== -->
-    <section class="section-pad" id="people-purpose">
+    <section class="section-pad ppl-showcase-section" id="people-purpose">
       <div class="container">
-        <div class="section-header-center">
-          <span class="eyebrow"><span class="eyebrow-dot"></span> People Behind the Purpose</span>
-          <h2 class="section-title">Meet the People <em>Making It Happen.</em></h2>
-          <p class="section-subtitle" style="margin-inline:auto;margin-top:10px;">
-            Dedicated leaders, coordinators, and neighborhood representatives working side by side across every ward.
+        <div class="events-section-intro">
+          <div>
+            <span class="eyebrow"><span class="eyebrow-dot"></span> The People Behind the Purpose</span>
+            <h2 class="section-title">Behind Every Initiative, <em>There Are People Who Care.</em></h2>
+          </div>
+          <p class="events-intro-note">
+            Scroll through our organizers&rsquo; stories or select any portrait below to meet the coordinators, stewards, and neighborhood representatives shaping CivicPulse.
           </p>
         </div>
 
-        <div class="people-showcase-grid">
-          <article class="person-arch-card">
-            <div class="person-arch-photo">
-              <img src="images/person-leadership.jpg" alt="Maya Deshmukh, Leadership Team Director" />
+        <div class="ppl-editorial-layout" id="peopleEditorialShowcase">
+          <!-- Left: Large Featured Editorial Portrait Frame -->
+          <div class="ppl-featured-visual">
+            <div class="ppl-portrait-stage">
+              <figure class="ppl-portrait-slide is-active" data-ppl-slide="0">
+                <img src="images/person-leadership.jpg" alt="Maya Deshmukh, Leadership Team Director" />
+              </figure>
+              <figure class="ppl-portrait-slide" data-ppl-slide="1">
+                <img src="images/person-campaign.jpg" alt="Liam O'Connor, Campaign Coordinator" />
+              </figure>
+              <figure class="ppl-portrait-slide" data-ppl-slide="2">
+                <img src="images/person-volunteer.jpg" alt="Tariq Rahman, Volunteer Coordinator" />
+              </figure>
+              <figure class="ppl-portrait-slide" data-ppl-slide="3">
+                <img src="images/person-representative.jpg" alt="Elena Rostova, Community Representative" />
+              </figure>
+              <span class="ppl-plate-tag" id="pplPlateTag">PLATE 01 / 04 &middot; LEADERSHIP TEAM</span>
             </div>
-            <div class="person-arch-footer">
-              <div class="person-group-tag">Leadership Team</div>
-              <h3 class="person-name">Maya Deshmukh</h3>
-              <p class="person-role">Guiding civic strategy, coalition ethics &amp; open governance.</p>
-            </div>
-          </article>
+          </div>
 
-          <article class="person-arch-card">
-            <div class="person-arch-photo">
-              <img src="images/person-campaign.jpg" alt="Liam O'Connor, Campaign Coordinator" />
+          <!-- Right: Unconventional Staggered Portraits + Bio + Handwritten Quote -->
+          <div class="ppl-story-column">
+            <!-- Unconventional Offset Portrait Strip (Not a Regular Card Grid) -->
+            <div class="ppl-unconventional-strip" role="tablist" aria-label="Select CivicPulse Team Member">
+              <button type="button" class="ppl-thumb-btn is-offset-a is-active" data-ppl-btn="0" role="tab" aria-selected="true" aria-label="Maya Deshmukh — Leadership Team">
+                <img src="images/person-leadership.jpg" alt="Maya Deshmukh" />
+                <span>Leadership</span>
+              </button>
+              <button type="button" class="ppl-thumb-btn is-offset-b" data-ppl-btn="1" role="tab" aria-selected="false" aria-label="Liam O'Connor — Campaign Coordinator">
+                <img src="images/person-campaign.jpg" alt="Liam O'Connor" />
+                <span>Campaigns</span>
+              </button>
+              <button type="button" class="ppl-thumb-btn is-offset-c" data-ppl-btn="2" role="tab" aria-selected="false" aria-label="Tariq Rahman — Volunteer Coordinator">
+                <img src="images/person-volunteer.jpg" alt="Tariq Rahman" />
+                <span>Volunteers</span>
+              </button>
+              <button type="button" class="ppl-thumb-btn is-offset-d" data-ppl-btn="3" role="tab" aria-selected="false" aria-label="Elena Rostova — Community Representative">
+                <img src="images/person-representative.jpg" alt="Elena Rostova" />
+                <span>Ward Voice</span>
+              </button>
             </div>
-            <div class="person-arch-footer">
-              <div class="person-group-tag">Campaign Coordinators</div>
-              <h3 class="person-name">Liam O&rsquo;Connor</h3>
-              <p class="person-role">Organizing neighborhood drives, forums &amp; milestone tracking.</p>
-            </div>
-          </article>
 
-          <article class="person-arch-card">
-            <div class="person-arch-photo">
-              <img src="images/person-volunteer.jpg" alt="Tariq Rahman, Volunteer Coordinator" />
-            </div>
-            <div class="person-arch-footer">
-              <div class="person-group-tag">Volunteer Coordinators</div>
-              <h3 class="person-name">Tariq Rahman</h3>
-              <p class="person-role">Welcoming new volunteers, matching shifts &amp; safety briefings.</p>
-            </div>
-          </article>
+            <!-- Role, Statement & Handwritten-Style Quote -->
+            <div class="ppl-bio-card" id="pplBioCard">
+              <span class="ppl-role-pill" id="pplRoleText">Leadership Team &middot; Program Strategy</span>
+              <h3 class="ppl-member-name" id="pplMemberName">Maya Deshmukh</h3>
+              <p class="ppl-member-desc" id="pplMemberDesc">
+                Guiding civic strategy, coalition ethics &amp; open ward governance across all 28 neighborhoods.
+              </p>
 
-          <article class="person-arch-card">
-            <div class="person-arch-photo">
-              <img src="images/person-representative.jpg" alt="Elena Rostova, Community Representative" />
+              <blockquote class="ppl-quote-wrap is-revealed" id="pplQuoteWrap">
+                <p class="ppl-handwritten-quote" id="pplHandwrittenQuote">
+                  &ldquo;I believe every community deserves to be heard.&rdquo;
+                </p>
+                <footer class="ppl-handwritten-sign" id="pplHandwrittenSign">&mdash; Maya Deshmukh</footer>
+              </blockquote>
             </div>
-            <div class="person-arch-footer">
-              <div class="person-group-tag">Community Representatives</div>
-              <h3 class="person-name">Elena Rostova</h3>
-              <p class="person-role">Bringing resident voices directly into monthly ward assemblies.</p>
-            </div>
-          </article>
+          </div>
+        </div>
+
+        <!-- Editorial Closing Statement + Prev/Next Controls -->
+        <div class="ppl-closing-bar">
+          <p class="ppl-closing-line">Different People. <em>One Shared Purpose.</em></p>
+          <div class="ppl-nav-controls">
+            <button type="button" class="ppl-circle-nav" id="pplPrevBtn" aria-label="Previous team voice">&larr;</button>
+            <span class="ppl-counter-text" id="pplCounterText">01 / 04</span>
+            <button type="button" class="ppl-circle-nav" id="pplNextBtn" aria-label="Next team voice">&rarr;</button>
+          </div>
         </div>
       </div>
     </section>

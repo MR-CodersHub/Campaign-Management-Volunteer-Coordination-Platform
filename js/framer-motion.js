@@ -235,6 +235,8 @@
       ".value-editorial-card",
       ".team-spotlight-card",
       ".team-card",
+      ".ppl-bio-card",
+      ".ppl-portrait-stage",
       ".collective-hands-band",
       ".heart-engagement-card",
       ".step-card",
@@ -310,7 +312,7 @@
 
     // 3. Every Other <section> + <footer> Across the Entire Page
     const sections = Array.from(document.querySelectorAll("section, footer.site-footer")).filter(
-      (sec) => sec !== heroRoot && !sec.classList.contains("cmd-view-pane")
+      (sec) => sec !== heroRoot && !sec.classList.contains("cmd-view-pane") && !sec.classList.contains("doc-cinema-section")
     );
 
     if (!reducedMotion && "IntersectionObserver" in window && sections.length) {

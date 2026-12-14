@@ -4122,4 +4122,267 @@
       });
     });
   }
+
+  /* ------------------------------------------------------------------------
+     HOMEPAGE DOCUMENTARY CINEMA: "A DAY IN THE MOVEMENT"
+     ------------------------------------------------------------------------ */
+  const docSection = document.getElementById("day-in-movement");
+  if (docSection) {
+    const docChapters = [
+      {
+        chapter: "CHAPTER 01 / 04",
+        time: "08:00 AM",
+        meta: "FIELD REEL 01 · CENTRAL COURTYARD STAGING",
+        title: "The Preparation",
+        desc: "Volunteers gather, organize materials and prepare for the day\u2019s activities.",
+        hourAngle: 240,
+        minAngle: 0,
+      },
+      {
+        chapter: "CHAPTER 02 / 04",
+        time: "11:00 AM",
+        meta: "FIELD REEL 02 · NEIGHBORHOOD BLOCK OUTREACH",
+        title: "On the Ground",
+        desc: "Campaign teams interact with people in their neighborhoods.",
+        hourAngle: 330,
+        minAngle: 360,
+      },
+      {
+        chapter: "CHAPTER 03 / 04",
+        time: "02:00 PM",
+        meta: "FIELD REEL 03 · LIBRARY ANNEX LISTENING CIRCLE",
+        title: "Listening to Voices",
+        desc: "Community members share concerns and ideas.",
+        hourAngle: 420,
+        minAngle: 720,
+      },
+      {
+        chapter: "CHAPTER 04 / 04",
+        time: "05:00 PM",
+        meta: "FIELD REEL 04 · GOLDEN HOUR NEIGHBORHOOD ACTION",
+        title: "Making It Happen",
+        desc: "Volunteers work together on community initiatives.",
+        hourAngle: 510,
+        minAngle: 1080,
+      },
+    ];
+
+    const docScenes = docSection.querySelectorAll(".doc-scene");
+    const docTabs = docSection.querySelectorAll(".doc-chapter-btn[data-doc-tab]");
+    const docHourHand = document.getElementById("docClockHourHand");
+    const docMinHand = document.getElementById("docClockMinHand");
+    const docChapterLbl = document.getElementById("docClockChapterLabel");
+    const docDigital = document.getElementById("docClockDigital");
+    const docCopyBox = document.getElementById("docChapterCopyBox");
+    const docCaptionMeta = document.getElementById("docCaptionMeta");
+    const docHeadline = document.getElementById("docChapterHeadline");
+    const docDesc = document.getElementById("docChapterDesc");
+    const docScrubber = document.getElementById("docScrubberFill");
+
+    let activeChapter = 0;
+
+    function setDocChapter(idx) {
+      if (idx === activeChapter || !docChapters[idx]) return;
+      activeChapter = idx;
+      const ch = docChapters[idx];
+
+      docScenes.forEach((sc, i) => {
+        sc.classList.toggle("is-active", i === idx);
+        sc.classList.toggle("is-past", i < idx);
+      });
+
+      docTabs.forEach((tab, i) => {
+        tab.classList.toggle("is-active", i === idx);
+        tab.setAttribute("aria-selected", String(i === idx));
+      });
+
+      if (docHourHand) docHourHand.style.transform = `rotate(${ch.hourAngle}deg)`;
+      if (docMinHand) docMinHand.style.transform = `rotate(${ch.minAngle}deg)`;
+      if (docChapterLbl) docChapterLbl.textContent = ch.chapter;
+      if (docDigital) docDigital.textContent = ch.time;
+
+      if (docCopyBox) {
+        docCopyBox.classList.add("is-switching");
+        setTimeout(() => {
+          if (docCaptionMeta) docCaptionMeta.textContent = ch.meta;
+          if (docHeadline) docHeadline.textContent = ch.title;
+          if (docDesc) docDesc.textContent = ch.desc;
+          docCopyBox.classList.remove("is-switching");
+        }, 160);
+      }
+    }
+
+    docTabs.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const idx = Number(btn.getAttribute("data-doc-tab"));
+        setDocChapter(idx);
+        if (docScrubber) {
+          docScrubber.style.width = `${((idx + 1) / docChapters.length) * 100}%`;
+        }
+      });
+    });
+
+    let docTicking = false;
+    function updateDocOnScroll() {
+      docTicking = false;
+      const rect = docSection.getBoundingClientRect();
+      const vh = window.innerHeight || 800;
+      if (rect.bottom < 0 || rect.top > vh) return;
+      // Normal non-blocking scroll progression as the cinema card passes smoothly across viewport
+      const progress = Math.min(1, Math.max(0, (vh * 0.72 - rect.top) / (vh * 0.85)));
+      if (docScrubber) {
+        docScrubber.style.width = `${Math.max(20, progress * 100).toFixed(1)}%`;
+      }
+      const nextIdx = Math.min(docChapters.length - 1, Math.floor(progress * docChapters.length));
+      setDocChapter(nextIdx);
+    }
+
+    window.addEventListener(
+      "scroll",
+      () => {
+        if (!docTicking) {
+          docTicking = true;
+          requestAnimationFrame(updateDocOnScroll);
+        }
+      },
+      { passive: true }
+    );
+  }
+
+  /* ------------------------------------------------------------------------
+     ABOUT US: "THE PEOPLE BEHIND THE PURPOSE" INTERACTIVE PORTRAIT SHOWCASE
+     ------------------------------------------------------------------------ */
+  const pplSection = document.getElementById("people-purpose");
+  if (pplSection) {
+    const teamStories = [
+      {
+        plate: "PLATE 01 / 04 · LEADERSHIP TEAM",
+        counter: "01 / 04",
+        role: "Leadership Team · Program Strategy",
+        name: "Maya Deshmukh",
+        desc: "Guiding civic strategy, coalition ethics & open ward governance across all 28 neighborhoods.",
+        quote: "\u201cI believe every community deserves to be heard.\u201d",
+        sign: "\u2014 Maya Deshmukh",
+      },
+      {
+        plate: "PLATE 02 / 04 · CAMPAIGN COORDINATORS",
+        counter: "02 / 04",
+        role: "Campaign Coordinator · Field Organizing",
+        name: "Liam O\u2019Connor",
+        desc: "Organizing neighborhood transit drives, public forums & transparent block-level milestone tracking.",
+        quote: "\u201cSmall actions can create lasting change.\u201d",
+        sign: "\u2014 Liam O\u2019Connor",
+      },
+      {
+        plate: "PLATE 03 / 04 · VOLUNTEER COORDINATORS",
+        counter: "03 / 04",
+        role: "Volunteer Coordinator · Care & Safety",
+        name: "Tariq Rahman",
+        desc: "Welcoming first-time volunteers, matching skills to shifts & leading neighborhood field orientations.",
+        quote: "\u201cProgress begins when people participate.\u201d",
+        sign: "\u2014 Tariq Rahman",
+      },
+      {
+        plate: "PLATE 04 / 04 · COMMUNITY REPRESENTATIVES",
+        counter: "04 / 04",
+        role: "Community Representative · Ward 7 & 11",
+        name: "Elena Rostova",
+        desc: "Bringing senior, family & resident voices directly into monthly municipal budget assemblies.",
+        quote: "\u201cWhen neighbors listen first, trust builds itself.\u201d",
+        sign: "\u2014 Elena Rostova",
+      },
+    ];
+
+    const slides = pplSection.querySelectorAll(".ppl-portrait-slide[data-ppl-slide]");
+    const thumbBtns = pplSection.querySelectorAll(".ppl-thumb-btn[data-ppl-btn]");
+    const plateTag = document.getElementById("pplPlateTag");
+    const bioCard = document.getElementById("pplBioCard");
+    const roleEl = document.getElementById("pplRoleText");
+    const nameEl = document.getElementById("pplMemberName");
+    const descEl = document.getElementById("pplMemberDesc");
+    const quoteWrap = document.getElementById("pplQuoteWrap");
+    const quoteEl = document.getElementById("pplHandwrittenQuote");
+    const signEl = document.getElementById("pplHandwrittenSign");
+    const counterEl = document.getElementById("pplCounterText");
+    const prevBtn = document.getElementById("pplPrevBtn");
+    const nextBtn = document.getElementById("pplNextBtn");
+
+    let activePerson = 0;
+    let manualSelected = false;
+    let pplSwapTimer = null;
+
+    function selectTeamMember(idx) {
+      const target = ((idx % teamStories.length) + teamStories.length) % teamStories.length;
+      if (target === activePerson) return;
+      activePerson = target;
+      const member = teamStories[target];
+
+      slides.forEach((s, i) => s.classList.toggle("is-active", i === target));
+      thumbBtns.forEach((b, i) => {
+        b.classList.toggle("is-active", i === target);
+        b.setAttribute("aria-selected", String(i === target));
+      });
+      if (plateTag) plateTag.textContent = member.plate;
+      if (counterEl) counterEl.textContent = member.counter;
+
+      clearTimeout(pplSwapTimer);
+      if (quoteWrap) quoteWrap.classList.remove("is-revealed");
+      if (bioCard) bioCard.classList.add("is-updating");
+
+      pplSwapTimer = setTimeout(() => {
+        if (roleEl) roleEl.textContent = member.role;
+        if (nameEl) nameEl.textContent = member.name;
+        if (descEl) descEl.textContent = member.desc;
+        if (quoteEl) quoteEl.textContent = member.quote;
+        if (signEl) signEl.textContent = member.sign;
+        if (bioCard) bioCard.classList.remove("is-updating");
+        requestAnimationFrame(() => {
+          if (quoteWrap) quoteWrap.classList.add("is-revealed");
+        });
+      }, 170);
+    }
+
+    thumbBtns.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        manualSelected = true;
+        selectTeamMember(Number(btn.getAttribute("data-ppl-btn")));
+      });
+    });
+
+    prevBtn?.addEventListener("click", () => {
+      manualSelected = true;
+      selectTeamMember(activePerson - 1);
+    });
+
+    nextBtn?.addEventListener("click", () => {
+      manualSelected = true;
+      selectTeamMember(activePerson + 1);
+    });
+
+    let pplTicking = false;
+    function updatePeopleOnScroll() {
+      pplTicking = false;
+      const rect = pplSection.getBoundingClientRect();
+      const vh = window.innerHeight || 800;
+      if (rect.bottom < 0 || rect.top > vh) {
+        manualSelected = false;
+        return;
+      }
+      if (manualSelected) return;
+      const progress = Math.min(1, Math.max(0, (vh * 0.72 - rect.top) / (vh * 0.9)));
+      const nextIdx = Math.min(teamStories.length - 1, Math.floor(progress * teamStories.length));
+      selectTeamMember(nextIdx);
+    }
+
+    window.addEventListener(
+      "scroll",
+      () => {
+        if (!pplTicking) {
+          pplTicking = true;
+          requestAnimationFrame(updatePeopleOnScroll);
+        }
+      },
+      { passive: true }
+    );
+  }
 })();

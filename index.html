@@ -815,6 +815,95 @@
     </section>
 
     <!-- =====================================================================
+         SECTION 4B: A DAY IN THE MOVEMENT (Immersive Scroll Documentary Cinema)
+         ===================================================================== -->
+    <section class="doc-cinema-section" id="day-in-movement" aria-label="A Day in the Movement Documentary">
+      <div class="container">
+        <div class="doc-cinema-sticky">
+          <!-- Widescreen Documentary Photographs (Vertical Wipe on Scroll/Select) -->
+          <div class="doc-media-reel" aria-hidden="true">
+            <figure class="doc-scene is-active" data-doc-scene="0">
+              <img src="images/doc-08am.jpg" alt="08:00 AM — Volunteers gathering around morning tables organizing civic materials" />
+            </figure>
+            <figure class="doc-scene" data-doc-scene="1">
+              <img src="images/doc-11am.jpg" alt="11:00 AM — Campaign teams talking face-to-face with neighbors on a residential porch" />
+            </figure>
+            <figure class="doc-scene" data-doc-scene="2">
+              <img src="images/doc-02pm.jpg" alt="02:00 PM — Community residents sharing ideas in a sunlit neighborhood listening circle" />
+            </figure>
+            <figure class="doc-scene" data-doc-scene="3">
+              <img src="images/doc-05pm.jpg" alt="05:00 PM — Volunteers planting native trees and building planter beds at golden hour" />
+            </figure>
+          </div>
+
+          <div class="doc-cinema-scrim" aria-hidden="true"></div>
+          <div class="doc-film-grain" aria-hidden="true"></div>
+
+          <div class="doc-cinema-container">
+            <!-- Top Documentary Masthead + Animated Analog/Digital Clock -->
+            <div class="doc-top-bar">
+              <div>
+                <span class="doc-kicker">A DAY IN THE MOVEMENT &middot; DOCUMENTARY CHRONICLE</span>
+                <h2 class="doc-main-title">Real People.<br />Real Efforts. <em>Real Change.</em></h2>
+              </div>
+
+              <div class="doc-clock-panel" role="status" aria-live="polite">
+                <svg class="doc-clock-svg" viewBox="0 0 100 100" aria-hidden="true">
+                  <circle cx="50" cy="50" r="45" fill="rgba(255,255,255,0.06)" stroke="#f5bc00" stroke-width="2.5" />
+                  <line x1="50" y1="10" x2="50" y2="16" stroke="rgba(255,255,255,0.55)" stroke-width="2" />
+                  <line x1="90" y1="50" x2="84" y2="50" stroke="rgba(255,255,255,0.55)" stroke-width="2" />
+                  <line x1="50" y1="90" x2="50" y2="84" stroke="rgba(255,255,255,0.55)" stroke-width="2" />
+                  <line x1="10" y1="50" x2="16" y2="50" stroke="rgba(255,255,255,0.55)" stroke-width="2" />
+                  <line id="docClockHourHand" class="doc-clock-hour" x1="50" y1="50" x2="50" y2="27" stroke="#ffffff" stroke-width="4" stroke-linecap="round" style="transform: rotate(240deg);" />
+                  <line id="docClockMinHand" class="doc-clock-min" x1="50" y1="50" x2="50" y2="19" stroke="#f5bc00" stroke-width="2.6" stroke-linecap="round" style="transform: rotate(0deg);" />
+                  <circle cx="50" cy="50" r="4" fill="#f5bc00" />
+                </svg>
+                <div class="doc-clock-readout">
+                  <span class="doc-clock-chapter" id="docClockChapterLabel">CHAPTER 01 / 04</span>
+                  <strong class="doc-clock-time" id="docClockDigital">08:00 AM</strong>
+                </div>
+              </div>
+            </div>
+
+            <!-- Bottom Editorial Caption + Film Scrubber + Interactive Chapters -->
+            <div class="doc-bottom-deck">
+              <div class="doc-chapter-copy-box" id="docChapterCopyBox">
+                <span class="doc-caption-meta" id="docCaptionMeta">FIELD REEL 01 &middot; CENTRAL COURTYARD STAGING</span>
+                <h3 class="doc-chapter-headline" id="docChapterHeadline">The Preparation</h3>
+                <p class="doc-chapter-desc" id="docChapterDesc">
+                  Volunteers gather, organize materials and prepare for the day&rsquo;s activities.
+                </p>
+              </div>
+
+              <div class="doc-scrubber-bar" aria-hidden="true">
+                <div class="doc-scrubber-fill" id="docScrubberFill"></div>
+              </div>
+
+              <div class="doc-chapter-tabs" role="tablist" aria-label="Documentary Time Chapters">
+                <button type="button" class="doc-chapter-btn is-active" data-doc-tab="0" role="tab" aria-selected="true">
+                  <span>08:00 AM</span>
+                  <strong>The Preparation</strong>
+                </button>
+                <button type="button" class="doc-chapter-btn" data-doc-tab="1" role="tab" aria-selected="false">
+                  <span>11:00 AM</span>
+                  <strong>On the Ground</strong>
+                </button>
+                <button type="button" class="doc-chapter-btn" data-doc-tab="2" role="tab" aria-selected="false">
+                  <span>02:00 PM</span>
+                  <strong>Listening to Voices</strong>
+                </button>
+                <button type="button" class="doc-chapter-btn" data-doc-tab="3" role="tab" aria-selected="false">
+                  <span>05:00 PM</span>
+                  <strong>Making It Happen</strong>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
          SECTION 5: VOLUNTEER COORDINATION & ROLE PATHWAYS
          ===================================================================== -->
     <section class="section-pad" id="volunteer">
