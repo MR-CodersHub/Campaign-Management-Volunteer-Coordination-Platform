@@ -1,0 +1,1110 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>News &amp; Dispatches — CivicPulse Community Platform</title>
+  <link rel="icon" type="image/svg+xml" href="images/favicon.svg" />
+  <meta
+    name="description"
+    content="Latest CivicPulse campaign milestones, neighborhood ward dispatches, platform releases, and community welfare announcements."
+  />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Prevent theme flash on load -->
+  <script>
+    (function () {
+      var saved = localStorage.getItem("civicpulse-theme");
+      var preferred = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      document.documentElement.setAttribute("data-theme", saved || preferred);
+    })();
+  </script>
+
+  <link rel="stylesheet" href="css/themes.css" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <!-- =======================================================================
+       FLOATING NAVBAR
+       ======================================================================= -->
+  <header class="site-header is-scrolled" id="siteHeader">
+    <nav class="navbar-inner" aria-label="Primary Navigation">
+      <a href="index.html" class="brand-link" aria-label="CivicPulse Home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
+            <circle cx="12" cy="6.2" r="2.4"/>
+            <path d="M6.8 19.2c0-2.9 2.3-5.2 5.2-5.2s5.2 2.3 5.2 5.2H6.8z"/>
+            <circle cx="5.2" cy="9.2" r="1.9"/>
+            <path d="M1.6 18.6c0-2.1 1.6-3.9 3.6-3.9.6 0 1.2.2 1.7.4-.6.9-1 2.2-1 3.5H1.6z"/>
+            <circle cx="18.8" cy="9.2" r="1.9"/>
+            <path d="M22.4 18.6h-4.3c0-1.3-.4-2.6-1-3.5.5-.2 1.1-.4 1.7-.4 2 0 3.6 1.8 3.6 3.9z"/>
+          </svg>
+        </span>
+        <span class="brand-divider" aria-hidden="true"></span>
+        <span class="brand-name">CivicPulse</span>
+      </a>
+
+      <div class="nav-pill-dock" role="navigation" aria-label="Main Sections">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="about.html" class="nav-link">About</a>
+        <a href="campaigns.html" class="nav-link">Campaigns</a>
+        <a href="volunteer.html" class="nav-link">Volunteer</a>
+        <a href="events.html" class="nav-link">Events</a>
+        <a href="initiatives.html" class="nav-link">Initiatives</a>
+        <a href="news.html" class="nav-link active" aria-current="page">News</a>
+        <a href="contact.html" class="nav-link">Contact</a>
+      </div>
+
+      <div class="nav-actions">
+        <button
+          type="button"
+          class="icon-circle-btn theme-toggle-btn"
+          id="themeToggle"
+          aria-label="Toggle dark and light theme"
+          title="Switch Light / Dark Theme"
+        >
+          <svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
+          </svg>
+          <svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="4" />
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
+          </svg>
+        </button>
+
+        <div class="profile-menu-wrap">
+          <button
+            type="button"
+            class="icon-circle-btn"
+            id="profileToggle"
+            aria-haspopup="true"
+            aria-expanded="false"
+            aria-label="Account and Dashboard Menu"
+            title="Account &amp; Dashboards"
+          >
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2" />
+              <circle cx="12" cy="7" r="4" />
+            </svg>
+          </button>
+
+          <div class="profile-dropdown" id="profileDropdown" role="menu">
+            <div class="profile-dropdown-header">
+              <div class="profile-dropdown-title">CivicPulse Portal</div>
+              <div class="profile-dropdown-sub">Access Accounts &amp; Tools</div>
+            </div>
+            <a href="login.html" class="dropdown-item" role="menuitem">
+              <span class="dropdown-item-left">Login</span>
+            </a>
+            <a href="register.html" class="dropdown-item" role="menuitem">
+              <span class="dropdown-item-left">Register</span>
+            </a>
+            <div class="dropdown-divider"></div>
+            <button type="button" class="dropdown-item" role="menuitem" data-jump-dashboard="admin">
+              <span class="dropdown-item-left">Admin Dashboard</span>
+              <span class="dropdown-badge">Lead</span>
+            </button>
+            <button type="button" class="dropdown-item" role="menuitem" data-jump-dashboard="user">
+              <span class="dropdown-item-left">User Dashboard</span>
+              <span class="dropdown-badge">Vol</span>
+            </button>
+          </div>
+        </div>
+
+        <button type="button" class="btn-pill nav-cta-btn" data-open-auth="register">
+          <span>Join Movement</span>
+          <span class="btn-pill-arrow" aria-hidden="true">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M5 12h14M13 5l7 7-7 7" />
+            </svg>
+          </span>
+        </button>
+
+        <button type="button" class="icon-circle-btn mobile-menu-btn" id="mobileMenuBtn" aria-label="Open menu">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="4" x2="20" y1="7" y2="7"/><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="17" y2="17"/></svg>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <div class="mobile-drawer" id="mobileDrawer" aria-hidden="true">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+      <span class="brand-name" style="color:var(--text-primary);">CivicPulse</span>
+      <button type="button" class="icon-circle-btn" id="closeMobileDrawer" aria-label="Close menu">&times;</button>
+    </div>
+    <a href="index.html" class="nav-link">Home</a>
+    <a href="about.html" class="nav-link">About</a>
+    <a href="campaigns.html" class="nav-link">Campaigns</a>
+    <a href="volunteer.html" class="nav-link">Volunteer</a>
+    <a href="events.html" class="nav-link">Events</a>
+    <a href="initiatives.html" class="nav-link">Initiatives</a>
+    <a href="news.html" class="nav-link active">News</a>
+    <a href="contact.html" class="nav-link">Contact</a>
+    <hr style="border:none;border-top:1px solid var(--border-hairline);margin:8px 0;" />
+    <button type="button" class="btn-pill" data-open-auth="register" style="width:100%;justify-content:space-between;">
+      <span>Volunteer Registration</span>
+      <span class="btn-pill-arrow">&rarr;</span>
+    </button>
+  </div>
+
+  <main class="newsroom-main">
+    <!-- =====================================================================
+         01. NEWS HERO - DISPATCH SEARCH, TOPIC PILLS & FEATURED TOP STORY
+         ===================================================================== -->
+    <section class="news-stage-hero" id="news-hero">
+      <div class="container news-stage-inner">
+        <div class="news-stage-grid">
+          <!-- Left Editorial Column + Search + Topic Filter Pills -->
+          <div class="news-stage-left">
+            <div class="news-stage-eyebrow">
+              <span class="hero-gold-dash" aria-hidden="true"></span>
+              <span>THE CIVICPULSE DISPATCH &middot; INDEPENDENT GRASSROOTS REPORTING</span>
+            </div>
+
+            <h1 class="news-stage-headline">
+              Stories that move us.<br />
+              <em>The voice of civic change.</em>
+            </h1>
+
+            <p class="news-stage-sub">
+              Documenting grassroots movements, policy breakthroughs, and everyday community triumphs from the frontlines of 28+ neighborhoods.
+            </p>
+
+            <!-- Integrated Search Dispatch Bar -->
+            <form class="news-hero-search" id="newsHeroSearchForm">
+              <span class="news-search-icon" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+              </span>
+              <input
+                type="search"
+                id="newsHeroSearchInput"
+                class="news-search-field"
+                placeholder="Search dispatches, press releases, investigative reports..."
+                aria-label="Search dispatches, press releases, investigative reports"
+              />
+              <button type="submit" class="news-search-submit">
+                <span>Explore News</span>
+                <span aria-hidden="true">&rarr;</span>
+              </button>
+            </form>
+
+            <!-- 5 News Topic Filter Pills -->
+            <div class="news-hero-pills" aria-label="Filter Newsroom Topics">
+              <button type="button" class="news-topic-chip is-active" data-hero-news-filter="all">All Stories</button>
+              <button type="button" class="news-topic-chip" data-hero-news-filter="Campaigns">Campaign Dispatches</button>
+              <button type="button" class="news-topic-chip" data-hero-news-filter="Initiatives">Environmental</button>
+              <button type="button" class="news-topic-chip" data-hero-news-filter="Announcements">Policy &amp; Reform</button>
+              <button type="button" class="news-topic-chip" data-hero-news-filter="Community">Volunteer Spotlights</button>
+            </div>
+
+            <div class="hero-cta-row" style="margin-top:22px;">
+              <a href="news-details.html?id=east-corridor-petition" class="btn-pill hero-btn-gold">
+                <span>Read Latest Dispatch</span>
+                <span aria-hidden="true">&rarr;</span>
+              </a>
+              <button type="button" class="news-podcast-btn" id="openNewsPodcastBtn">
+                <span>Listen to Podcast Dispatches</span>
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/></svg>
+              </button>
+            </div>
+          </div>
+
+          <!-- Right Documentary Press Stage + Podcast Card + Top Story Overlay -->
+          <div class="news-stage-visual">
+            <figure class="news-stage-photo-box">
+              <img
+                src="images/events-plaza-rally.jpg"
+                alt="Citizens and journalists gathered outdoors around a CivicPulse community briefing podium"
+              />
+            </figure>
+
+            <!-- Floating Podcast Dispatch Badge -->
+            <button type="button" class="news-podcast-float" id="playPodcastEp42">
+              <span class="podcast-kicker">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/></svg>
+                CIVICPULSE PODCAST
+              </span>
+              <strong>Ep. 42: Voices from Ward 14</strong>
+              <small>Listen Now (18m) &rarr;</small>
+            </button>
+
+            <!-- Overlapping Top Story Editorial Overlay Card -->
+            <article class="news-top-story-card">
+              <span class="top-story-kicker">&#9733; TOP STORY &middot; SPECIAL COVERAGE &middot; 6 MIN READ</span>
+              <h2>The Green Tomorrow Act: How 12 Communities Reclaimed Urban Neighborhoods</h2>
+              <p class="top-story-byline">By Elena Vance &middot; CivicPulse Press &middot; Dec 14, 2026</p>
+              <a href="news-details.html?id=east-corridor-petition" class="top-story-link">Read Full Report &rarr;</a>
+            </article>
+
+            <!-- Metallic Gold Press Seal -->
+            <div class="hero-circle-stamp news-press-coin" aria-label="CivicPulse Press Independent Dispatch">
+              <svg viewBox="0 0 120 120" class="hero-stamp-svg">
+                <defs>
+                  <linearGradient id="newsCoinGrad" x1="0" y1="0" x2="120" y2="120" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="#ffe78a"/>
+                    <stop offset="52%" stop-color="#f5bc00"/>
+                    <stop offset="100%" stop-color="#c99100"/>
+                  </linearGradient>
+                  <path id="newsStampCircle" d="M 60, 60 m -41, 0 a 41,41 0 1,1 82,0 a 41,41 0 1,1 -82,0" />
+                </defs>
+                <circle cx="60" cy="60" r="57" fill="url(#newsCoinGrad)" stroke="#123a29" stroke-width="3" />
+                <circle cx="60" cy="60" r="30" fill="rgba(255, 255, 255, 0.16)" stroke="#123a29" stroke-width="1.2" opacity="0.55" />
+                <text fill="#112b1f" font-size="9.5" font-weight="800" font-family="Plus Jakarta Sans, sans-serif" letter-spacing="1.2">
+                  <textPath href="#newsStampCircle" startOffset="2%">CIVICPULSE PRESS &bull; INDEPENDENT DISPATCH &bull;</textPath>
+                </text>
+                <polyline points="42 60 51 60 56 48 63 72 68 55 72 60 78 60" fill="none" stroke="#123a29" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Full-Width Horizontal Breaking-News Live Ticker Bar -->
+      <div class="news-breaking-ticker" aria-label="Latest breaking civic updates">
+        <div class="ticker-tag">
+          <span class="ticker-live-dot" aria-hidden="true"></span>
+          <span>LIVE WIRE</span>
+        </div>
+        <div class="ticker-marquee-viewport">
+          <div class="ticker-marquee-track">
+            <a href="news-details.html?id=east-corridor-petition" class="ticker-headline-btn">
+              <strong>CAMPAIGN UPDATE:</strong> East Corridor Petition crosses 15,600 verified signatures ahead of Jan 24 hearing &rarr;
+            </a>
+            <a href="news-details.html?id=ward-checkins" class="ticker-headline-btn">
+              <strong>PLATFORM:</strong> Real-Time Ward Check-Ins &amp; QR badges now live for all neighborhood captains &rarr;
+            </a>
+            <a href="news-details.html?id=literacy-hubs" class="ticker-headline-btn">
+              <strong>INITIATIVE:</strong> Three new Youth &amp; Education Library Annexes opening next month across Wards 7 &amp; 9 &rarr;
+            </a>
+            <a href="news-details.html?id=urban-harvest" class="ticker-headline-btn">
+              <strong>COMMUNITY:</strong> Urban Harvest delivers 1,200 fresh produce crates to neighborhood senior centers &rarr;
+            </a>
+            <a href="news-details.html?id=east-corridor-petition" class="ticker-headline-btn">
+              <strong>CAMPAIGN UPDATE:</strong> East Corridor Petition crosses 15,600 verified signatures ahead of Jan 24 hearing &rarr;
+            </a>
+            <a href="news-details.html?id=ward-checkins" class="ticker-headline-btn">
+              <strong>PLATFORM:</strong> Real-Time Ward Check-Ins &amp; QR badges now live for all neighborhood captains &rarr;
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         02. FEATURED STORY - THE BIG HEADLINE (Overlapping Editorial Layout)
+         ===================================================================== -->
+    <section class="section-pad news-big-headline-sec" id="dispatch-reader">
+      <div class="container">
+        <div class="news-section-kicker-row">
+          <span class="eyebrow"><span class="eyebrow-dot"></span> 02 &middot; Featured Story &middot; Lead Editorial</span>
+          <span class="news-editorial-dateline" id="spotlightAuthorMeta">FIELD DESK VERIFIED REPORT</span>
+        </div>
+
+        <article class="news-overlap-feature" id="dispatchSpotlight">
+          <div class="news-overlap-photo">
+            <img id="spotlightImg" src="images/campaign-transit.jpg" alt="East Corridor Light Rail Petition Milestone" />
+            <div class="news-overlap-date-flag">
+              <span class="news-reader-badge" id="spotlightCategory">Campaign Updates</span>
+              <strong id="spotlightDate">Dec 10, 2026</strong>
+            </div>
+          </div>
+
+          <!-- Overlapping Editorial Headline Panel Extending Over the Photo -->
+          <div class="news-overlap-card">
+            <div class="news-reader-meta">
+              <span id="spotlightAuthor">By Ward 4 Field Desk</span>
+              <span>&bull;</span>
+              <span>4 Min Read</span>
+            </div>
+
+            <h2 class="news-overlap-headline" id="spotlightTitle">
+              East Corridor Petition Crosses 15,000 Verified Signatures
+            </h2>
+
+            <p class="news-reader-body" id="spotlightLead">
+              Over the past six weeks, 420 CivicPulse volunteers knocked on 22,000 doors and hosted nine transit pop-ups across Ward 4. With 15,600 verified resident signatures submitted ahead of schedule, the Municipal Transit Committee has scheduled a formal public hearing for January 24.
+            </p>
+
+            <div class="news-expanded-copy" id="spotlightExpandedCopy">
+              <p class="news-reader-body" id="spotlightDetail">
+                Coordinated route assignments inside the CivicPulse Admin Console ensured zero duplicated blocks and verified ADA curb-cut feedback alongside commuter polling. Volunteers can join the final pre-hearing neighborhood briefing next Thursday evening.
+              </p>
+            </div>
+
+            <div class="news-reader-actions">
+              <a id="spotlightReadMoreLink" href="news-details.html?id=east-corridor-petition" class="btn-pill hero-btn-gold">
+                <span>Read Full Story</span>
+                <span class="btn-pill-arrow" aria-hidden="true">&rarr;</span>
+              </a>
+              <a href="campaigns.html" class="btn-outline-pill events-btn-cream">
+                Explore Campaigns &rarr;
+              </a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         03 & 04. NEWSROOM CATEGORIES FILTER + LATEST UPDATES EDITORIAL FEED
+         ===================================================================== -->
+    <section class="section-pad newsroom-feed-sec" id="latest-updates">
+      <div class="container">
+        <!-- 04. Newsroom Categories - Horizontal Topic Navigation -->
+        <div class="newsroom-topic-bar" id="news-categories">
+          <div class="topic-bar-heading">
+            <span class="topic-bar-kicker">04 &middot; EXPLORE THE NEWSROOM &middot; FILTER BY TOPIC</span>
+            <h2 class="section-title" style="font-size:clamp(1.75rem,2.8vw,2.35rem);margin-top:4px;">
+              Latest Updates &mdash; <em>What&rsquo;s New?</em>
+            </h2>
+          </div>
+
+          <div class="news-topic-pills" role="group" aria-label="Filter news stories by topic">
+            <button type="button" class="filter-pill active" data-news-filter="all">All Stories</button>
+            <button type="button" class="filter-pill" data-news-filter="Campaigns">Campaigns</button>
+            <button type="button" class="filter-pill" data-news-filter="Community">Community</button>
+            <button type="button" class="filter-pill" data-news-filter="Initiatives">Initiatives</button>
+            <button type="button" class="filter-pill" data-news-filter="Announcements">Announcements</button>
+            <button type="button" class="filter-pill" data-news-filter="Events">Events</button>
+          </div>
+        </div>
+
+        <!-- 03. Vertical Editorial News Feed (Oversized Story Numbers + Hairline Separators) -->
+        <div class="news-editorial-feed" id="newsArchiveGrid">
+          <!-- Story 01 -->
+          <article class="news-feed-row is-selected" data-dispatch-id="east-corridor-petition" data-news-category="Campaigns">
+            <div class="news-feed-num">01</div>
+            <div class="news-feed-date-col">
+              <span class="news-date-month">DEC</span>
+              <strong class="news-date-day">10</strong>
+              <span class="news-date-year">2026</span>
+            </div>
+            <div class="news-feed-main">
+              <span class="news-tag">Campaign Updates</span>
+              <h3>East Corridor Petition Crosses 15,000 Verified Signatures</h3>
+              <p>420 weekend canvassers across Ward 4 advanced the clean light-rail proposal onto the Municipal Council docket ahead of schedule.</p>
+            </div>
+            <div class="news-feed-action">
+              <a href="news-details.html?id=east-corridor-petition" class="news-read-btn">Read More &rarr;</a>
+            </div>
+          </article>
+
+          <!-- Story 02 -->
+          <article class="news-feed-row" data-dispatch-id="ward-checkins" data-news-category="Announcements">
+            <div class="news-feed-num">02</div>
+            <div class="news-feed-date-col">
+              <span class="news-date-month">DEC</span>
+              <strong class="news-date-day">04</strong>
+              <span class="news-date-year">2026</span>
+            </div>
+            <div class="news-feed-main">
+              <span class="news-tag">Public Announcements</span>
+              <h3>Real-Time Ward Check-Ins Launch Across 28 Civic Hubs</h3>
+              <p>Ward captains can now coordinate live attendance readiness, accessible shuttle alerts, and one-tap QR event badges.</p>
+            </div>
+            <div class="news-feed-action">
+              <a href="news-details.html?id=ward-checkins" class="news-read-btn">Read More &rarr;</a>
+            </div>
+          </article>
+
+          <!-- Story 03 -->
+          <article class="news-feed-row" data-dispatch-id="literacy-hubs" data-news-category="Initiatives">
+            <div class="news-feed-num">03</div>
+            <div class="news-feed-date-col">
+              <span class="news-date-month">NOV</span>
+              <strong class="news-date-day">27</strong>
+              <span class="news-date-year">2026</span>
+            </div>
+            <div class="news-feed-main">
+              <span class="news-tag">Initiative Progress</span>
+              <h3>Three New Neighborhood Literacy Hubs Open Next Month</h3>
+              <p>Community Initiative grants fund open budget guides and bilingual youth fellowships inside Ward 7 and Ward 9 libraries.</p>
+            </div>
+            <div class="news-feed-action">
+              <a href="news-details.html?id=literacy-hubs" class="news-read-btn">Read More &rarr;</a>
+            </div>
+          </article>
+
+          <!-- Story 04 -->
+          <article class="news-feed-row" data-dispatch-id="urban-harvest" data-news-category="Community">
+            <div class="news-feed-num">04</div>
+            <div class="news-feed-date-col">
+              <span class="news-date-month">NOV</span>
+              <strong class="news-date-day">19</strong>
+              <span class="news-date-year">2026</span>
+            </div>
+            <div class="news-feed-main">
+              <span class="news-tag">Community Stories</span>
+              <h3>Urban Harvest Delivers 1,200 Produce Crates to Seniors</h3>
+              <p>Twelve rooftop gardens completed their autumn harvest cycle, coordinating volunteer drivers across four senior housing wards.</p>
+            </div>
+            <div class="news-feed-action">
+              <a href="news-details.html?id=urban-harvest" class="news-read-btn">Read More &rarr;</a>
+            </div>
+          </article>
+
+          <!-- Story 05 -->
+          <article class="news-feed-row" data-dispatch-id="org-volunteer-charter" data-news-category="Announcements">
+            <div class="news-feed-num">05</div>
+            <div class="news-feed-date-col">
+              <span class="news-date-month">NOV</span>
+              <strong class="news-date-day">12</strong>
+              <span class="news-date-year">2026</span>
+            </div>
+            <div class="news-feed-main">
+              <span class="news-tag">Organization News</span>
+              <h3>CivicPulse Publishes 2027 Community Access &amp; Safety Charter</h3>
+              <p>Updated accessibility guidelines ensure ASL interpretation, multilingual print handouts, and transit stipends at every public forum.</p>
+            </div>
+            <div class="news-feed-action">
+              <a href="news-details.html?id=org-volunteer-charter" class="news-read-btn">Read More &rarr;</a>
+            </div>
+          </article>
+
+          <!-- Story 06 -->
+          <article class="news-feed-row" data-dispatch-id="winter-assembly-recap" data-news-category="Events">
+            <div class="news-feed-num">06</div>
+            <div class="news-feed-date-col">
+              <span class="news-date-month">NOV</span>
+              <strong class="news-date-day">04</strong>
+              <span class="news-date-year">2026</span>
+            </div>
+            <div class="news-feed-main">
+              <span class="news-tag">Community Events</span>
+              <h3>510 Residents Pack Municipal Hall for Open Budget Dialogue</h3>
+              <p>Neighborhood delegates reviewed spring park restoration proposals and locked in 140 new weekend steward sign-ups.</p>
+            </div>
+            <div class="news-feed-action">
+              <a href="news-details.html?id=winter-assembly-recap" class="news-read-btn">Read More &rarr;</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         05. IN FOCUS - STORIES BEYOND HEADLINES (Editorial Deep-Dive Spread)
+         ===================================================================== -->
+    <section class="news-infocus-band" id="in-focus">
+      <div class="container">
+        <div class="events-section-intro">
+          <div>
+            <span class="eyebrow" style="background:rgba(255,255,255,0.14);color:#f5bc00;border-color:rgba(245,188,0,0.45);">
+              <span class="eyebrow-dot"></span> 05 &middot; In Focus &middot; Stories Beyond Headlines
+            </span>
+            <h2 class="section-title" style="color:#ffffff;">Magazine Features &amp; <em>Deep Reporting.</em></h2>
+          </div>
+          <p style="max-width:390px;font-size:0.94rem;line-height:1.6;color:#d6e9dd;">
+            Longer profiles examining the organizers, neighborhood debates, and quiet transformations behind our weekly updates.
+          </p>
+        </div>
+
+        <div class="news-magazine-grid">
+          <!-- Main Feature Essay (Left 7 Cols) -->
+          <article class="mag-feature-lead">
+            <div class="mag-feature-photo">
+              <img src="images/hero-together.jpg" alt="Residents conversing during East Corridor transit mobilization" />
+              <span class="mag-format-tag">Inside Our Campaigns</span>
+            </div>
+            <div class="mag-feature-body">
+              <h3>22,000 Doorsteps, One Shared Question: &ldquo;How Should Our Street Move?&rdquo;</h3>
+              <p>
+                A behind-the-scenes look at how 420 part-time nurses, university students, and retired bus drivers organized Ward 4&rsquo;s largest commuter listening drive.
+              </p>
+              <a href="news-details.html?id=east-corridor-petition" class="news-read-btn" style="color:#f5bc00;">
+                Read Dispatch Feature &rarr;
+              </a>
+            </div>
+          </article>
+
+          <!-- Three Magazine Side Essays (Right 5 Cols) -->
+          <div class="mag-secondary-stack">
+            <article class="mag-mini-essay">
+              <img src="images/person-leadership.jpg" alt="CivicPulse ward coordinator Maya Deshmukh" />
+              <div>
+                <span class="mag-mini-cat">People Behind the Progress</span>
+                <h4>Maya Deshmukh on Coordinating 28 District Teams</h4>
+                <p>How weekly coffee check-ins keep volunteer turnout resilient without burnout.</p>
+                <a href="about.html#people-purpose" class="mag-mini-link">Meet Our Team &rarr;</a>
+              </div>
+            </article>
+
+            <article class="mag-mini-essay">
+              <img src="images/about-showcase-main.jpg" alt="Community library voices planning study nights" />
+              <div>
+                <span class="mag-mini-cat">Community Voices</span>
+                <h4>Why Multilingual Library Annexes Became Ward 7&rsquo;s Heartbeat</h4>
+                <p>Parents and high-school fellows reflect on turning quiet shelves into welcoming labs.</p>
+                <a href="initiative-details.html?id=every-child-education" class="mag-mini-link">Explore Hub &rarr;</a>
+              </div>
+            </article>
+
+            <article class="mag-mini-essay">
+              <img src="images/initiatives-hero.jpg" alt="Eastside courtyard transformation story" />
+              <div>
+                <span class="mag-mini-cat">Stories of Change</span>
+                <h4>From Gravel Parking Lot to Courtyard Commons</h4>
+                <p>Three seasons of resident planters, repair cafes, and weekend music under timber beams.</p>
+                <a href="initiatives.html#impact-in-action" class="mag-mini-link">See Transformation &rarr;</a>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         05B. PHOTOJOURNALISM DISPATCH - CIVICPULSE IN PICTURES
+         ===================================================================== -->
+    <section class="section-pad" id="news-photo-essay">
+      <div class="container">
+        <div class="events-section-intro">
+          <div>
+            <span class="eyebrow"><span class="eyebrow-dot"></span> Field Photojournalism</span>
+            <h2 class="section-title">CivicPulse <em>in Pictures.</em></h2>
+          </div>
+          <p class="events-intro-note">
+            Documented directly across neighborhood assemblies, park restorations, wellness tents, and evening literacy labs.
+          </p>
+        </div>
+
+        <div class="news-photojournal-grid">
+          <a href="news-details.html?id=urban-harvest" class="photojournal-tile is-wide">
+            <img src="images/hero-greenery.jpg" alt="Volunteers sorting rooftop harvest boxes for seniors" />
+            <div class="photojournal-caption">
+              <span class="role-badge">Ward 8 &middot; Rooftop Harvest</span>
+              <h3>1,200 Fresh Produce Crates Prepared by Dawn Crews</h3>
+            </div>
+          </a>
+
+          <a href="news-details.html?id=ward-checkins" class="photojournal-tile">
+            <img src="images/campaign-health.jpg" alt="Volunteer nurses hosting neighborhood blood pressure clinic" />
+            <div class="photojournal-caption">
+              <span class="role-badge">Ward 2 &middot; Health Tent</span>
+              <h3>Preventative Screenings in Five Languages</h3>
+            </div>
+          </a>
+
+          <a href="news-details.html?id=literacy-hubs" class="photojournal-tile">
+            <img src="images/campaign-education.jpg" alt="Students reading together inside ward library corner" />
+            <div class="photojournal-caption">
+              <span class="role-badge">Ward 7 &middot; Youth Hub</span>
+              <h3>Evening Homework Mentors &amp; Reading Labs</h3>
+            </div>
+          </a>
+
+          <a href="news-details.html?id=winter-assembly-recap" class="photojournal-tile">
+            <img src="images/campaigns-hero.jpg" alt="Neighborhood clean street and park planting teams" />
+            <div class="photojournal-caption">
+              <span class="role-badge">Ward 4 &middot; Clean Streets</span>
+              <h3>Morning Brigades Planting Native Tree Canopy</h3>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         06. THE NEWS TIMELINE - VISUAL CHRONOLOGICAL JOURNEY IN UPDATES
+         ===================================================================== -->
+    <section class="section-pad news-timeline-section" id="news-timeline">
+      <div class="container">
+        <div class="events-section-intro">
+          <div>
+            <span class="eyebrow"><span class="eyebrow-dot"></span> 06 &middot; The News Timeline</span>
+            <h2 class="section-title">Our Journey <em>in Updates.</em></h2>
+          </div>
+          <p class="events-intro-note">
+            Follow how neighborhood outreach evolved month by month across all 28 civic wards&mdash;click any month bar below to spotlight its milestone.
+          </p>
+        </div>
+
+        <!-- Animated Monthly Mobilization Growth Chart (Jan - Apr 2026) -->
+        <div class="journey-chart-card" id="journeyGrowthChart">
+          <div class="journey-chart-head">
+            <div>
+              <small>MONTHLY OUTREACH TRAJECTORY &middot; JAN &ndash; APR 2026</small>
+              <h3>Active Stewards &amp; Ward Growth Curve</h3>
+            </div>
+            <span class="journey-chart-stat-pill">+520% Volunteer Reach Across 28 Wards</span>
+          </div>
+
+          <div class="journey-bars-stage" role="group" aria-label="Monthly CivicPulse growth chart">
+            <button type="button" class="journey-bar-col is-active" data-journey-month="jan">
+              <span class="journey-bar-val">400</span>
+              <div class="journey-bar-track"><div class="journey-bar-fill"></div></div>
+              <span class="journey-bar-label">JAN 2026</span>
+              <span class="journey-bar-sub">14 Founding Wards</span>
+            </button>
+
+            <button type="button" class="journey-bar-col" data-journey-month="feb">
+              <span class="journey-bar-val">920</span>
+              <div class="journey-bar-track"><div class="journey-bar-fill"></div></div>
+              <span class="journey-bar-label">FEB 2026</span>
+              <span class="journey-bar-sub">19 Active Wards</span>
+            </button>
+
+            <button type="button" class="journey-bar-col" data-journey-month="mar">
+              <span class="journey-bar-val">1,640</span>
+              <div class="journey-bar-track"><div class="journey-bar-fill"></div></div>
+              <span class="journey-bar-label">MAR 2026</span>
+              <span class="journey-bar-sub">24 Expanded Wards</span>
+            </button>
+
+            <button type="button" class="journey-bar-col" data-journey-month="apr">
+              <span class="journey-bar-val">2,480</span>
+              <div class="journey-bar-track"><div class="journey-bar-fill"></div></div>
+              <span class="journey-bar-label">APR 2026</span>
+              <span class="journey-bar-sub">All 28 Wards United</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="day-timeline-wrapper news-visual-timeline">
+          <div class="day-timeline-line" aria-hidden="true"></div>
+
+          <!-- January -->
+          <article class="day-timeline-step" data-journey-step="jan">
+            <div class="day-step-marker">
+              <span class="day-step-icon" aria-hidden="true">
+                <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>
+              </span>
+              <strong>JAN 2026</strong>
+            </div>
+
+            <div class="day-step-card">
+              <div class="day-step-thumb">
+                <img src="images/hero-volunteers.jpg" alt="Outreach desk launch volunteers" />
+              </div>
+              <div class="day-step-body">
+                <div class="day-step-meta-row">
+                  <span class="day-step-tag">Outreach Milestone</span>
+                  <span class="day-step-zone">14 Founding Wards</span>
+                </div>
+                <h3>Citywide Neighborhood Outreach Desk Launches</h3>
+                <p>Established weekly neighborhood walk-in tables and bilingual flyers across 14 districts, registering our first 400 active stewards.</p>
+                <div class="news-step-meter">
+                  <div class="news-step-meter-meta"><span>Quarter Reach Milestone</span><span>35%</span></div>
+                  <div class="news-step-meter-track"><span style="--step-pct:35%;"></span></div>
+                </div>
+              </div>
+              <a href="news-details.html?id=org-volunteer-charter" class="day-step-action">Read More &rarr;</a>
+            </div>
+          </article>
+
+          <!-- February -->
+          <article class="day-timeline-step" data-journey-step="feb">
+            <div class="day-step-marker">
+              <span class="day-step-icon" aria-hidden="true">
+                <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+              </span>
+              <strong>FEB 2026</strong>
+            </div>
+
+            <div class="day-step-card">
+              <div class="day-step-thumb">
+                <img src="images/about-orbit-gathering.jpg" alt="Volunteer mentorship onboarding circle" />
+              </div>
+              <div class="day-step-body">
+                <div class="day-step-meta-row">
+                  <span class="day-step-tag">Volunteer Program</span>
+                  <span class="day-step-zone">Citywide Matching</span>
+                </div>
+                <h3>Structured Volunteer Portal &amp; Captain Mentorship</h3>
+                <p>Opened skills-matching onboarding across education, ecology, wellness, and welfare teams with verified service hour tracking.</p>
+                <div class="news-step-meter">
+                  <div class="news-step-meter-meta"><span>Quarter Reach Milestone</span><span>58%</span></div>
+                  <div class="news-step-meter-track"><span style="--step-pct:58%;"></span></div>
+                </div>
+              </div>
+              <a href="news-details.html?id=ward-checkins" class="day-step-action">Read More &rarr;</a>
+            </div>
+          </article>
+
+          <!-- March -->
+          <article class="day-timeline-step" data-journey-step="mar">
+            <div class="day-step-marker">
+              <span class="day-step-icon" aria-hidden="true">
+                <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 22v-9"/><path d="M19 13a7 7 0 1 0-14 0h14Z"/></svg>
+              </span>
+              <strong>MAR 2026</strong>
+            </div>
+
+            <div class="day-step-card">
+              <div class="day-step-thumb">
+                <img src="images/campaigns-hero.jpg" alt="Project Green Streets community sapling drive" />
+              </div>
+              <div class="day-step-body">
+                <div class="day-step-meta-row">
+                  <span class="day-step-tag">Public Initiative</span>
+                  <span class="day-step-zone">240 Native Trees</span>
+                </div>
+                <h3>Project Green Streets &amp; Wellness Clinics Expand</h3>
+                <p>Neighbors planted 240 street trees, rolled out clean zero-waste sorting corridors, and launched weekly neighborhood wellness screenings.</p>
+                <div class="news-step-meter">
+                  <div class="news-step-meter-meta"><span>Quarter Reach Milestone</span><span>82%</span></div>
+                  <div class="news-step-meter-track"><span style="--step-pct:82%;"></span></div>
+                </div>
+              </div>
+              <a href="news-details.html?id=urban-harvest" class="day-step-action">Read More &rarr;</a>
+            </div>
+          </article>
+
+          <!-- April -->
+          <article class="day-timeline-step" data-journey-step="apr">
+            <div class="day-step-marker">
+              <span class="day-step-icon" aria-hidden="true">
+                <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              </span>
+              <strong>APR 2026</strong>
+            </div>
+
+            <div class="day-step-card">
+              <div class="day-step-thumb">
+                <img src="images/events-hero.jpg" alt="All-ward community assembly under timber pergola" />
+              </div>
+              <div class="day-step-body">
+                <div class="day-step-meta-row">
+                  <span class="day-step-tag">Community Assembly</span>
+                  <span class="day-step-zone">All 28 Wards</span>
+                </div>
+                <h3>First All-Ward Summit &amp; Open Municipal Budget Forum</h3>
+                <p>Over 510 citizens convened at Central Civic Plaza to vote on spring priorities, bringing all 28 municipal wards onto CivicPulse.</p>
+                <div class="news-step-meter">
+                  <div class="news-step-meter-meta"><span>Quarter Reach Milestone</span><span>100%</span></div>
+                  <div class="news-step-meter-track"><span style="--step-pct:100%;"></span></div>
+                </div>
+              </div>
+              <a href="news-details.html?id=winter-assembly-recap" class="day-step-action">Read More &rarr;</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         06B. LETTERS TO THE BULLETIN & READER VOICES
+         ===================================================================== -->
+    <section class="section-pad campaigns-section" id="news-letters">
+      <div class="container">
+        <div class="events-section-intro">
+          <div>
+            <span class="eyebrow"><span class="eyebrow-dot"></span> Reader Columns</span>
+            <h2 class="section-title">Letters to the <em>Bulletin.</em></h2>
+          </div>
+          <p class="events-intro-note">
+            Short reflections shared by attending neighbors, first-time volunteers, and civic fellows across our 28 wards.
+          </p>
+        </div>
+
+        <div class="init-guilds-grid" style="grid-template-columns:repeat(3,1fr);">
+          <article class="init-field-quote-card">
+            <div class="init-field-quote-head">
+              <img src="images/person-representative.jpg" alt="Resident Sofia Lindqvist" />
+              <div>
+                <span class="role-badge">Ward 4 Resident</span>
+                <h3>Sofia Lindqvist</h3>
+              </div>
+            </div>
+            <blockquote>
+              &ldquo;Seeing 420 neighbors knock on every apartment door along East Corridor showed us our bus line voices truly count at City Hall.&rdquo;
+            </blockquote>
+            <a href="news-details.html?id=east-corridor-petition" class="campaign-action-link">Read Transit Report &rarr;</a>
+          </article>
+
+          <article class="init-field-quote-card">
+            <div class="init-field-quote-head">
+              <img src="images/person-volunteer.jpg" alt="Volunteer Tariq Rahman" />
+              <div>
+                <span class="role-badge">Ward 8 Eco-Steward</span>
+                <h3>Tariq Rahman</h3>
+              </div>
+            </div>
+            <blockquote>
+              &ldquo;The rooftop produce deliveries connected retired gardeners directly with working families one street over.&rdquo;
+            </blockquote>
+            <a href="news-details.html?id=urban-harvest" class="campaign-action-link">Read Harvest Dispatch &rarr;</a>
+          </article>
+
+          <article class="init-field-quote-card">
+            <div class="init-field-quote-head">
+              <img src="images/person-campaign.jpg" alt="Youth Mentor Liam O'Connor" />
+              <div>
+                <span class="role-badge">Ward 7 Educator</span>
+                <h3>Liam O&rsquo;Connor</h3>
+              </div>
+            </div>
+            <blockquote>
+              &ldquo;Translating budget guides into neighborhood languages unlocked whole-family participation overnight.&rdquo;
+            </blockquote>
+            <a href="news-details.html?id=literacy-hubs" class="campaign-action-link">Read Education Story &rarr;</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         07. PRESS & MEDIA - OFFICIAL DOCUMENT ARCHIVE
+         ===================================================================== -->
+    <section class="section-pad news-press-section" id="press-media">
+      <div class="container">
+        <div class="news-press-grid">
+          <div>
+            <span class="eyebrow"><span class="eyebrow-dot"></span> 07 &middot; Press &amp; Media</span>
+            <h2 class="section-title">Official Information &amp; <em>Press Resources.</em></h2>
+            <p class="section-subtitle" style="margin:14px 0 24px;">
+              Verified records, municipal filings, media kits, and spokesperson contacts for journalists, community partners, and researchers.
+            </p>
+
+            <div class="press-contact-box">
+              <small>MEDIA DESK &amp; CREDENTIALS</small>
+              <strong>Press Inquiries: press@civicpulse.org</strong>
+              <span>240 Civic Commons Way &middot; Response within 1 business day</span>
+              <button type="button" class="btn-pill hero-btn-gold" id="downloadMediaKitBtn" style="margin-top:10px;">
+                <span>Download Media Kit (2026)</span>
+                <span class="btn-pill-arrow" aria-hidden="true">&darr;</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Clean Document-List Layout (No Image Cards) -->
+          <div class="press-doc-list">
+            <div class="press-doc-row">
+              <div>
+                <span class="press-doc-type">OFFICIAL ANNOUNCEMENT &middot; DOC #CP-2026-14</span>
+                <h3>2027 Municipal Hearing Schedule &amp; Transit Charter Filing</h3>
+                <p>Submitted testimony packet and public corridor maps from the Ward 4 petition drive.</p>
+              </div>
+              <a href="news-details.html?id=east-corridor-petition" class="press-doc-btn">Open Brief &rarr;</a>
+            </div>
+
+            <div class="press-doc-row">
+              <div>
+                <span class="press-doc-type">PRESS RELEASE &middot; DOC #CP-2026-11</span>
+                <h3>CivicPulse Surpasses 1,200 Active Volunteers Across All 28 Wards</h3>
+                <p>Annual coalition expansion summary covering education annexes, cleanups, and wellness camps.</p>
+              </div>
+              <a href="news-details.html?id=org-volunteer-charter" class="press-doc-btn">Read Release &rarr;</a>
+            </div>
+
+            <div class="press-doc-row">
+              <div>
+                <span class="press-doc-type">MEDIA RESOURCES &middot; ASSET PACK</span>
+                <h3>Approved Brand Marks, Color Tokens &amp; High-Res Photography Archive</h3>
+                <p>Editorial press photography cleared for civic journalism with photographer attributions.</p>
+              </div>
+              <button type="button" class="press-doc-btn" id="openPressAssetsBtn">Download Kit &darr;</button>
+            </div>
+
+            <div class="press-doc-row">
+              <div>
+                <span class="press-doc-type">ORGANIZATION INFO &middot; TRANSPARENCY</span>
+                <h3>2026 Non-Partisan Impact Ledger &amp; Ward Budget Disclosure</h3>
+                <p>Complete breakdown of community initiative grants, hours logged, and independent oversight.</p>
+              </div>
+              <a href="about.html#impact-numbers" class="press-doc-btn">View Numbers &rarr;</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         07B. UPCOMING PUBLIC HEARINGS & PUBLICATION DOCKET
+         ===================================================================== -->
+    <section class="section-pad" id="news-hearings" style="padding-bottom:28px;">
+      <div class="container">
+        <div class="events-section-intro" style="margin-bottom:24px;">
+          <div>
+            <span class="eyebrow"><span class="eyebrow-dot"></span> Public Record</span>
+            <h2 class="section-title">Upcoming Hearings &amp; <em>Edition Calendar.</em></h2>
+          </div>
+          <a href="events.html" class="campaign-action-link">Open Living Events Calendar &rarr;</a>
+        </div>
+
+        <div class="detail-schedule-grid">
+          <article class="detail-schedule-card">
+            <span class="day-step-zone">JAN 24, 2027 &middot; MUNICIPAL HALL</span>
+            <h3>East Corridor Transit Public Hearing</h3>
+            <p>Formal municipal testimony presentation covering the 15,600+ resident petition signatures and crosswalk audits.</p>
+          </article>
+
+          <article class="detail-schedule-card">
+            <span class="day-step-zone">FEB 05, 2027 &middot; HERITAGE AUDITORIUM</span>
+            <h3>Civic Charter &amp; Open Budget Briefing</h3>
+            <p>Live publication rollout and bilingual Q&amp;A session examining Ward 1 through Ward 9 infrastructure grants.</p>
+          </article>
+
+          <article class="detail-schedule-card">
+            <span class="day-step-zone">FEB 12, 2027 &middot; EDITION RELEASE</span>
+            <h3>CivicPulse Bulletin Issue No. 49</h3>
+            <p>Quarterly transparency audit releasing winter shelter care metrics, school literacy gains, and new grant timelines.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         08. STAY CONNECTED - NEVER MISS AN UPDATE NEWSLETTER CTA
+         ===================================================================== -->
+    <section class="section-pad" id="stay-connected" style="padding-top:18px;">
+      <div class="container">
+        <div class="news-subscribe-cta">
+          <div>
+            <span class="eyebrow" style="background:rgba(255,255,255,0.14);color:#f5bc00;border-color:rgba(245,188,0,0.45);margin-bottom:14px;">
+              <span class="eyebrow-dot"></span> 08 &middot; Stay Connected &middot; Never Miss an Update
+            </span>
+            <h2>Stay in <em>the Loop.</em></h2>
+            <p>
+              Get the latest community stories, verified announcements, and CivicPulse updates delivered directly every Friday morning.
+            </p>
+          </div>
+
+          <form class="news-cta-form" id="newsroomSubscribeForm">
+            <label for="newsSubscribeEmail" class="sr-only">Enter your email address</label>
+            <input type="email" id="newsSubscribeEmail" class="news-cta-input" placeholder="Enter your email address" required />
+            <button type="submit" class="btn-pill hero-btn-gold">
+              <span>Subscribe to Updates</span>
+              <span class="btn-pill-arrow" aria-hidden="true">&#8599;</span>
+            </button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Unified Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a href="index.html" class="brand-link">
+            <span class="brand-mark" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
+                <circle cx="12" cy="6.2" r="2.4"/>
+                <path d="M6.8 19.2c0-2.9 2.3-5.2 5.2-5.2s5.2 2.3 5.2 5.2H6.8z"/>
+                <circle cx="5.2" cy="9.2" r="1.9"/>
+                <path d="M1.6 18.6c0-2.1 1.6-3.9 3.6-3.9.6 0 1.2.2 1.7.4-.6.9-1 2.2-1 3.5H1.6z"/>
+                <circle cx="18.8" cy="9.2" r="1.9"/>
+                <path d="M22.4 18.6h-4.3c0-1.3-.4-2.6-1-3.5.5-.2 1.1-.4 1.7-.4 2 0 3.6 1.8 3.6 3.9z"/>
+              </svg>
+            </span>
+            <span class="brand-name">CivicPulse</span>
+          </a>
+          <p class="footer-desc">
+            Transparent campaign management, volunteer mobilization, and civic assemblies designed for communities that lead together.
+          </p>
+          <div class="footer-socials" aria-label="Social Media Links">
+            <a href="https://facebook.com" target="_blank" rel="noopener" class="footer-social-btn" aria-label="Facebook">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M14 13.5h2.5l1-4H14v-2c0-1.03 0-2 2-2h1.5V2.14c-.326-.043-1.557-.14-2.857-.14C11.928 2 10 3.657 10 6.7v2.8H7v4h3V22h4v-8.5z"/></svg>
+            </a>
+            <a href="https://instagram.com" target="_blank" rel="noopener" class="footer-social-btn" aria-label="Instagram">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.5" cy="6.5" r="1.1" fill="currentColor" stroke="none"/></svg>
+            </a>
+            <a href="https://x.com" target="_blank" rel="noopener" class="footer-social-btn" aria-label="X Twitter">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+            </a>
+            <a href="https://linkedin.com" target="_blank" rel="noopener" class="footer-social-btn" aria-label="LinkedIn">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M6.94 5a2 2 0 1 1-4-.002 2 2 0 0 1 4 .002zM7 8.48H3V21h4V8.48zm6.32 0H9.34V21h3.94v-6.57c0-3.66 4.77-4 4.77 0V21H22v-7.93c0-6.17-7.06-5.94-8.72-2.91l.04-1.68z"/></svg>
+            </a>
+            <a href="https://youtube.com" target="_blank" rel="noopener" class="footer-social-btn" aria-label="YouTube">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2 31.4 31.4 0 0 0 0 12a31.4 31.4 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1A31.4 31.4 0 0 0 24 12a31.4 31.4 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/></svg>
+            </a>
+          </div>
+        </div>
+
+        <div>
+          <h3 class="footer-heading">Platform &middot; Quick Links</h3>
+          <ul class="footer-links footer-links-two-col">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="campaigns.html">Campaigns</a></li>
+            <li><a href="volunteer.html">Volunteer</a></li>
+            <li><a href="events.html">Events</a></li>
+            <li><a href="initiatives.html">Initiatives</a></li>
+            <li><a href="news.html">News</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="footer-heading">Support &amp; Trust</h3>
+          <ul class="footer-links">
+            <li><a href="faq.html">FAQs &amp; Help</a></li>
+            <li><a href="privacy-policy.html">Privacy Policy</a></li>
+            <li><a href="terms-and-conditions.html">Terms &amp; Conditions</a></li>
+            <li><button type="button" data-open-auth="login">Member &amp; Admin Portal</button></li>
+            <li><a href="volunteer.html#volunteer-registration">Volunteer Guidelines</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="footer-heading">Connect With Us</h3>
+          <ul class="footer-contact-list">
+            <li>
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+              <a href="tel:+15552348910">+1 (555) 234-8910</a>
+            </li>
+            <li>
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+              <a href="mailto:hello@civicpulse.org">hello@civicpulse.org</a>
+            </li>
+            <li>
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+              <span>240 Civic Commons Way, Suite 4B</span>
+            </li>
+          </ul>
+          <form class="newsletter-box" id="newsletterForm">
+            <input type="email" class="newsletter-input" placeholder="you@domain.org" required aria-label="Newsletter email" />
+            <button type="submit" class="newsletter-btn">Subscribe</button>
+          </form>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>&copy; 2026 CivicPulse Organization. All rights reserved.</span>
+        <span>Non-partisan Civic Mobilization &amp; Public Welfare Platform</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Auth Modal -->
+  <div class="modal-backdrop" id="authModal" role="dialog" aria-modal="true" aria-labelledby="authModalTitle">
+    <div class="modal-card">
+      <button type="button" class="modal-close" data-close-modal="authModal" aria-label="Close modal">&times;</button>
+      <div class="mission-tabs" style="margin-top:0;margin-bottom:14px;">
+        <button type="button" class="mission-tab-btn active" data-auth-mode="login">Login</button>
+        <button type="button" class="mission-tab-btn" data-auth-mode="register">Register</button>
+      </div>
+      <h3 class="modal-title" id="authModalTitle">Welcome Back</h3>
+      <p class="modal-sub" id="authModalSub">Sign in to access your Volunteer Dashboard or Coordinator Console.</p>
+      <form class="auth-form" id="authForm">
+        <div id="registerFields" style="display:none;gap:12px;">
+          <input type="text" class="form-input" placeholder="Full Name" aria-label="Full Name" />
+          <input type="text" class="form-input" placeholder="Ward / District (e.g. Ward 4)" aria-label="Ward" />
+        </div>
+        <input type="email" class="form-input" id="authEmail" placeholder="Email Address" required aria-label="Email Address" />
+        <input type="password" class="form-input" placeholder="Password" required aria-label="Password" />
+        <select class="form-select" id="authRoleSelect" aria-label="Account Role">
+          <option value="user">Volunteer / Member Account</option>
+          <option value="admin">Campaign Admin / Ward Lead</option>
+        </select>
+        <button type="submit" class="btn-pill" style="width:100%;justify-content:space-between;margin-top:6px;">
+          <span id="authSubmitLabel">Login to Dashboard</span>
+          <span class="btn-pill-arrow">&rarr;</span>
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="js/framer-motion.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

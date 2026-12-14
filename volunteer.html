@@ -1,0 +1,1085 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Volunteer â€” Join CivicPulse Community Mobilization</title>
+  <link rel="icon" type="image/svg+xml" href="images/favicon.svg" />
+  <meta
+    name="description"
+    content="Your Time. Your Voice. Your Impact. Register as a CivicPulse volunteer, choose your cause area, and start making measurable community change."
+  />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Prevent theme flash on load -->
+  <script>
+    (function () {
+      var saved = localStorage.getItem("civicpulse-theme");
+      var preferred = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      document.documentElement.setAttribute("data-theme", saved || preferred);
+    })();
+  </script>
+
+  <link rel="stylesheet" href="css/themes.css" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <!-- =======================================================================
+       FLOATING NAVBAR (Shared & Consistent)
+       ======================================================================= -->
+  <header class="site-header is-scrolled" id="siteHeader">
+    <nav class="navbar-inner" aria-label="Primary Navigation">
+      <a href="index.html" class="brand-link" aria-label="CivicPulse Home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
+            <circle cx="12" cy="6.2" r="2.4"/>
+            <path d="M6.8 19.2c0-2.9 2.3-5.2 5.2-5.2s5.2 2.3 5.2 5.2H6.8z"/>
+            <circle cx="5.2" cy="9.2" r="1.9"/>
+            <path d="M1.6 18.6c0-2.1 1.6-3.9 3.6-3.9.6 0 1.2.2 1.7.4-.6.9-1 2.2-1 3.5H1.6z"/>
+            <circle cx="18.8" cy="9.2" r="1.9"/>
+            <path d="M22.4 18.6h-4.3c0-1.3-.4-2.6-1-3.5.5-.2 1.1-.4 1.7-.4 2 0 3.6 1.8 3.6 3.9z"/>
+          </svg>
+        </span>
+        <span class="brand-divider" aria-hidden="true"></span>
+        <span class="brand-name">CivicPulse</span>
+      </a>
+
+      <div class="nav-pill-dock" role="navigation" aria-label="Main Sections">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="about.html" class="nav-link">About</a>
+        <a href="campaigns.html" class="nav-link">Campaigns</a>
+        <a href="volunteer.html" class="nav-link active" aria-current="page">Volunteer</a>
+        <a href="events.html" class="nav-link">Events</a>
+        <a href="initiatives.html" class="nav-link">Initiatives</a>
+        <a href="news.html" class="nav-link">News</a>
+        <a href="contact.html" class="nav-link">Contact</a>
+      </div>
+
+      <div class="nav-actions">
+        <button
+          type="button"
+          class="icon-circle-btn theme-toggle-btn"
+          id="themeToggle"
+          aria-label="Toggle dark and light theme"
+          title="Switch Light / Dark Theme"
+        >
+          <svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
+          </svg>
+          <svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="4" />
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
+          </svg>
+        </button>
+
+        <div class="profile-menu-wrap">
+          <button
+            type="button"
+            class="icon-circle-btn"
+            id="profileToggle"
+            aria-haspopup="true"
+            aria-expanded="false"
+            aria-label="Account and Dashboard Menu"
+            title="Account &amp; Dashboards"
+          >
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2" />
+              <circle cx="12" cy="7" r="4" />
+            </svg>
+          </button>
+
+          <div class="profile-dropdown" id="profileDropdown" role="menu">
+            <div class="profile-dropdown-header">
+              <div class="profile-dropdown-title">CivicPulse Portal</div>
+              <div class="profile-dropdown-sub">Access Accounts &amp; Tools</div>
+            </div>
+            <a href="login.html" class="dropdown-item" role="menuitem">
+              <span class="dropdown-item-left">Login</span>
+            </a>
+            <a href="register.html" class="dropdown-item" role="menuitem">
+              <span class="dropdown-item-left">Register</span>
+            </a>
+            <div class="dropdown-divider"></div>
+            <button type="button" class="dropdown-item" role="menuitem" data-jump-dashboard="admin">
+              <span class="dropdown-item-left">Admin Dashboard</span>
+              <span class="dropdown-badge">Lead</span>
+            </button>
+            <button type="button" class="dropdown-item" role="menuitem" data-jump-dashboard="user">
+              <span class="dropdown-item-left">User Dashboard</span>
+              <span class="dropdown-badge">Vol</span>
+            </button>
+          </div>
+        </div>
+
+        <a href="#volunteer-registration" class="btn-pill nav-cta-btn">
+          <span>Join Movement</span>
+          <span class="btn-pill-arrow" aria-hidden="true">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M5 12h14M13 5l7 7-7 7" />
+            </svg>
+          </span>
+        </a>
+
+        <button type="button" class="icon-circle-btn mobile-menu-btn" id="mobileMenuBtn" aria-label="Open menu">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="4" x2="20" y1="7" y2="7"/><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="17" y2="17"/></svg>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Mobile Drawer -->
+  <div class="mobile-drawer" id="mobileDrawer" aria-hidden="true">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+      <span class="brand-name" style="color:var(--text-primary);">CivicPulse</span>
+      <button type="button" class="icon-circle-btn" id="closeMobileDrawer" aria-label="Close menu">&times;</button>
+    </div>
+    <a href="index.html" class="nav-link">Home</a>
+    <a href="about.html" class="nav-link">About</a>
+    <a href="campaigns.html" class="nav-link">Campaigns</a>
+    <a href="volunteer.html" class="nav-link active">Volunteer</a>
+    <a href="events.html" class="nav-link">Events</a>
+    <a href="initiatives.html" class="nav-link">Initiatives</a>
+    <a href="news.html" class="nav-link">News</a>
+    <a href="contact.html" class="nav-link">Contact</a>
+    <hr style="border:none;border-top:1px solid var(--border-hairline);margin:8px 0;" />
+    <a href="#volunteer-registration" class="btn-pill" style="width:100%;justify-content:space-between;">
+      <span>Become a Volunteer</span>
+      <span class="btn-pill-arrow">&rarr;</span>
+    </a>
+  </div>
+
+  <main>
+    <!-- =====================================================================
+         1. HERO SECTION – QUICK VOLUNTEER FORM + 3-PHOTO EDITORIAL MOSAIC
+         ===================================================================== -->
+    <section class="vol-stage-hero" id="volunteer-hero">
+      <div class="container vol-stage-inner">
+        <div class="vol-stage-grid">
+          <!-- Left Editorial Column + Embedded "Get Involved Today" Quick Registration Card -->
+          <div class="vol-stage-left">
+            <div class="vol-stage-eyebrow">
+              <span class="hero-gold-dash" aria-hidden="true"></span>
+              <span>JOIN THE MOVEMENT &middot; VOLUNTEER REGISTRATION</span>
+            </div>
+
+            <h1 class="vol-stage-title">
+              Give your time.<br />
+              <em>Shape our future.</em>
+            </h1>
+
+            <p class="vol-stage-sub">
+              Join 52,400+ volunteers across 28 communities working on grassroots campaigns, neighborhood welfare, and civic initiatives. Your community is waiting for your unique skills.
+            </p>
+
+            <!-- Frosted Evergreen Embedded Form Box -->
+            <form class="vol-quick-card" id="volHeroQuickForm">
+              <div class="vol-quick-head">
+                <strong>Get Involved Today</strong>
+                <span class="vol-quick-dot" aria-hidden="true"></span>
+              </div>
+
+              <div class="vol-quick-fields">
+                <input type="text" id="volHeroName" class="vol-quick-input" placeholder="Full Name" aria-label="Full Name" required />
+                <input type="email" id="volHeroEmail" class="vol-quick-input" placeholder="Email Address" aria-label="Email Address" required />
+                <select id="volHeroInterest" class="vol-quick-input" aria-label="Select Area of Interest" required>
+                  <option value="" disabled selected>Select Area of Interest (e.g., Environment, Voter Outreach, Events)</option>
+                  <option value="Environmental Activities">Environmental Activities &amp; Cleanups</option>
+                  <option value="Education Support">Education Support &amp; Tutoring</option>
+                  <option value="Health Awareness">Public Health &amp; Outreach</option>
+                  <option value="Community Welfare">Community Welfare &amp; Drives</option>
+                  <option value="Voter Outreach">Voter Outreach &amp; Assemblies</option>
+                </select>
+              </div>
+
+              <button type="submit" class="vol-quick-submit">
+                <span>Register as a Volunteer</span>
+                <span aria-hidden="true">&rarr;</span>
+              </button>
+
+              <p class="vol-quick-note">
+                &#10003; Takes 2 minutes &middot; Free training &amp; orientation &middot; Flexible hours
+              </p>
+            </form>
+
+            <!-- Compact Impact Trust Bar -->
+            <div class="vol-stage-metrics">
+              <span><strong>52,400+</strong> Active Volunteers</span>
+              <span>&bull;</span>
+              <span><strong>28+</strong> Cities &amp; Towns</span>
+              <span>&bull;</span>
+              <span><strong>140+</strong> Projects Open</span>
+            </div>
+          </div>
+
+          <!-- Right Dynamic 3-Photo Collage + Spotlight Quote + Metallic Seal -->
+          <div class="vol-mosaic-stage">
+            <!-- Top Large Curved Volunteer Group Frame -->
+            <figure class="vol-photo-top">
+              <img
+                src="images/volunteer-hero.jpg"
+                alt="Smiling CivicPulse volunteers holding supplies and signage together in a sunlit neighborhood park"
+              />
+            </figure>
+
+            <!-- Bottom Collage Row -->
+            <div class="vol-photo-bottom-row">
+              <figure class="vol-photo-bot-left">
+                <img
+                  src="images/campaign-education.jpg"
+                  alt="Volunteers mentoring neighborhood youth at a civic study session"
+                />
+              </figure>
+
+              <figure class="vol-photo-bot-right">
+                <img
+                  src="images/about-showcase-inset.jpg"
+                  alt="Community conservation team planting saplings in a local neighborhood"
+                />
+              </figure>
+            </div>
+
+            <!-- Overlapping Volunteer of the Month Card -->
+            <div class="vol-month-card">
+              <small>&#9733; VOLUNTEER OF THE MONTH</small>
+              <strong>Elena Vance</strong>
+              <p>&ldquo;Every hour builds our community.&rdquo;</p>
+            </div>
+
+            <!-- Brushed Gold People-Purpose-Progress Stamp -->
+            <div class="hero-circle-stamp vol-mosaic-stamp" aria-label="People, Purpose, Progress">
+              <svg viewBox="0 0 120 120" class="hero-stamp-svg">
+                <defs>
+                  <linearGradient id="volCoinGrad" x1="0" y1="0" x2="120" y2="120" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="#ffe78a"/>
+                    <stop offset="52%" stop-color="#f5bc00"/>
+                    <stop offset="100%" stop-color="#c99100"/>
+                  </linearGradient>
+                  <path id="volStampCircle" d="M 60, 60 m -41, 0 a 41,41 0 1,1 82,0 a 41,41 0 1,1 -82,0" />
+                </defs>
+                <circle cx="60" cy="60" r="57" fill="url(#volCoinGrad)" stroke="#123a29" stroke-width="3" />
+                <circle cx="60" cy="60" r="30" fill="rgba(255, 255, 255, 0.16)" stroke="#123a29" stroke-width="1.2" opacity="0.55" />
+                <text fill="#112b1f" font-size="11.2" font-weight="800" font-family="Plus Jakarta Sans, sans-serif" letter-spacing="1.4">
+                  <textPath href="#volStampCircle" startOffset="3%">PEOPLE &bull; PURPOSE &bull; PROGRESS &bull;</textPath>
+                </text>
+                <g transform="translate(42, 43)" fill="#123a29">
+                  <circle cx="18" cy="11" r="4.5" />
+                  <path d="M10 26c0-4.4 3.6-8 8-8s8 3.6 8 8" />
+                  <circle cx="7" cy="13.5" r="3.4" />
+                  <path d="M1 26c0-3.2 2.6-5.8 6-5.8" />
+                  <circle cx="29" cy="13.5" r="3.4" />
+                  <path d="M35 26c0-3.2-2.6-5.8-6-5.8" />
+                </g>
+              </svg>
+            </div>
+
+            <!-- 4 Floating Civic Area Badges Overlapping Bottom Right -->
+            <div class="vol-topic-chips" aria-label="Volunteer Focus Areas">
+              <a href="#volunteer-opportunities" class="vol-topic-tag">Conservation</a>
+              <a href="#volunteer-opportunities" class="vol-topic-tag">Outreach</a>
+              <a href="#volunteer-opportunities" class="vol-topic-tag">Education</a>
+              <a href="#volunteer-opportunities" class="vol-topic-tag">Healthcare Support</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Continuous Ticker Ribbon Divider (Preserved) -->
+    <div class="vol-ribbon-divider" aria-hidden="true">
+      <div class="vol-ribbon-track">
+        <span class="vol-ribbon-item"><span class="vol-ribbon-dot"></span> Touching Lives Together</span>
+        <span class="vol-ribbon-item"><span class="vol-ribbon-dot"></span> CivicPulse Volunteers</span>
+        <span class="vol-ribbon-item"><span class="vol-ribbon-dot"></span> Every Neighbor Welcome</span>
+        <span class="vol-ribbon-item"><span class="vol-ribbon-dot"></span> 28 Connected Wards</span>
+        <span class="vol-ribbon-item"><span class="vol-ribbon-dot"></span> Open Shift Registration</span>
+        <span class="vol-ribbon-item"><span class="vol-ribbon-dot"></span> Touching Lives Together</span>
+        <span class="vol-ribbon-item"><span class="vol-ribbon-dot"></span> CivicPulse Volunteers</span>
+        <span class="vol-ribbon-item"><span class="vol-ribbon-dot"></span> Every Neighbor Welcome</span>
+        <span class="vol-ribbon-item"><span class="vol-ribbon-dot"></span> 28 Connected Wards</span>
+        <span class="vol-ribbon-item"><span class="vol-ribbon-dot"></span> Open Shift Registration</span>
+      </div>
+    </div>
+
+    <!-- =====================================================================
+         2. WHY VOLUNTEER WITH US? (Editorial Icons + Photo Collage)
+         ===================================================================== -->
+    <section class="section-pad" id="why-volunteer">
+      <div class="container">
+        <div class="vol-editorial-split">
+          <!-- Warm Marigold-Framed Documentary Collage -->
+          <div class="vol-framed-collage">
+            <div class="vol-framed-photo">
+              <img src="images/hero-volunteers.jpg" alt="Volunteers smiling warmly around a community planning table" />
+            </div>
+            <div class="vol-framed-float">
+              <strong>98% Return Rate</strong>
+              <span>First-time helpers stay active across neighborhood drives</span>
+            </div>
+          </div>
+
+          <!-- Editorial Copy + 4 Clean Open Icon Rows -->
+          <div>
+            <span class="eyebrow"><span class="eyebrow-dot"></span> Why Volunteer With Us?</span>
+            <h2 class="section-title">Make Your Time <em>Matter.</em></h2>
+            <p class="section-subtitle" style="margin-top:12px;">
+              Whether you join for a single weekend morning or lead ongoing initiatives, CivicPulse turns goodwill into organized neighborhood results.
+            </p>
+
+            <div class="vol-benefit-rows">
+              <div class="vol-benefit-row">
+                <span class="vol-benefit-icon" aria-hidden="true">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+                </span>
+                <div>
+                  <h3 class="vol-benefit-title">Make an Impact</h3>
+                  <p class="vol-benefit-desc">Contribute to tangible community outcomesâ€”planted trees, stocked pantries, mentored youth, and safer neighborhood corridors.</p>
+                </div>
+              </div>
+
+              <div class="vol-benefit-row">
+                <span class="vol-benefit-icon" aria-hidden="true">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                </span>
+                <div>
+                  <h3 class="vol-benefit-title">Build Connections</h3>
+                  <p class="vol-benefit-desc">Work alongside welcoming neighbors, educators, nurses, and local organizers who care deeply about your district.</p>
+                </div>
+              </div>
+
+              <div class="vol-benefit-row">
+                <span class="vol-benefit-icon" aria-hidden="true">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                </span>
+                <div>
+                  <h3 class="vol-benefit-title">Develop New Skills</h3>
+                  <p class="vol-benefit-desc">Grow hands-on leadership in civic logistics, community outreach, youth mentoring, and emergency neighborhood preparedness.</p>
+                </div>
+              </div>
+
+              <div class="vol-benefit-row">
+                <span class="vol-benefit-icon" aria-hidden="true">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20.5C12 20.5 3.8 15.1 3.8 9.2C3.8 6.4 5.9 4.3 8.5 4.3C10.1 4.3 11.4 5.1 12 6.4C12.6 5.1 13.9 4.3 15.5 4.3C18.1 4.3 20.2 6.4 20.2 9.2C20.2 15.1 12 20.5 12 20.5Z"/></svg>
+                </span>
+                <div>
+                  <h3 class="vol-benefit-title">Be Part of a Community</h3>
+                  <p class="vol-benefit-desc">Experience true belonging in a non-partisan movement built on openness, shared care, and transparent recognition.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         3. FIND YOUR VOLUNTEER OPPORTUNITY (Curved Forest Band + Medallions)
+         ===================================================================== -->
+    <section class="vol-forest-wave-band" id="volunteer-opportunities">
+      <div class="container">
+        <div class="section-header-center">
+          <span class="eyebrow" style="background:rgba(255,255,255,0.14);color:#f5bc00;border-color:rgba(245,188,0,0.5);">
+            <span class="eyebrow-dot"></span> Find Your Volunteer Opportunity
+          </span>
+          <h2 class="section-title" style="color:#ffffff;">
+            Where Would You Like to <em>Make a Difference?</em>
+          </h2>
+          <p class="section-subtitle" style="color:#d6e9dd;">
+            Choose any focus track below to pre-select your interest in the registration form and get matched immediately.
+          </p>
+        </div>
+
+        <!-- Circular Icon Medallion Quick Bar (Ref 1 Signature Motif) -->
+        <div class="vol-medallion-bar" role="group" aria-label="Quick select volunteer interest area">
+          <button type="button" class="vol-medallion-btn is-selected" data-pick-interest="Education Support">
+            <span class="vol-medallion-circle" aria-hidden="true">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+            </span>
+            <span class="vol-medallion-label">Education</span>
+          </button>
+
+          <button type="button" class="vol-medallion-btn" data-pick-interest="Environmental Activities">
+            <span class="vol-medallion-circle" aria-hidden="true">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></svg>
+            </span>
+            <span class="vol-medallion-label">Environment</span>
+          </button>
+
+          <button type="button" class="vol-medallion-btn" data-pick-interest="Health Awareness">
+            <span class="vol-medallion-circle" aria-hidden="true">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>
+            </span>
+            <span class="vol-medallion-label">Health</span>
+          </button>
+
+          <button type="button" class="vol-medallion-btn" data-pick-interest="Community Welfare">
+            <span class="vol-medallion-circle" aria-hidden="true">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+            </span>
+            <span class="vol-medallion-label">Welfare</span>
+          </button>
+        </div>
+
+        <!-- 4 Photo-Led Volunteer Opportunity Cards -->
+        <div class="vol-opp-grid">
+          <article class="vol-opp-card">
+            <div class="vol-opp-media">
+              <img src="images/campaign-education.jpg" alt="Volunteers mentoring children with study materials" />
+              <span class="vol-opp-badge">42 Slots Open</span>
+            </div>
+            <div class="vol-opp-body">
+              <h3 class="vol-opp-title">Education Support</h3>
+              <p class="vol-opp-desc">Support learning initiatives, after-school reading circles, and youth civic literacy labs.</p>
+              <button type="button" class="vol-opp-select-btn" data-select-interest="Education Support">
+                <span>Apply for Education</span>
+                <span aria-hidden="true">&rarr;</span>
+              </button>
+            </div>
+          </article>
+
+          <article class="vol-opp-card">
+            <div class="vol-opp-media">
+              <img src="images/initiative-community.jpg" alt="Volunteers planting trees and green corridors" />
+              <span class="vol-opp-badge">65 Slots Open</span>
+            </div>
+            <div class="vol-opp-body">
+              <h3 class="vol-opp-title">Environmental Activities</h3>
+              <p class="vol-opp-desc">Participate in green initiatives, park cleanups, native sapling planting, and composting drives.</p>
+              <button type="button" class="vol-opp-select-btn" data-select-interest="Environmental Activities">
+                <span>Apply for Environment</span>
+                <span aria-hidden="true">&rarr;</span>
+              </button>
+            </div>
+          </article>
+
+          <article class="vol-opp-card">
+            <div class="vol-opp-media">
+              <img src="images/campaign-health.jpg" alt="Volunteer nurses welcoming residents at outdoor health tent" />
+              <span class="vol-opp-badge">28 Slots Open</span>
+            </div>
+            <div class="vol-opp-body">
+              <h3 class="vol-opp-title">Health Awareness</h3>
+              <p class="vol-opp-desc">Support public awareness programs, hydration hubs, vaccination outreach, and senior check-ins.</p>
+              <button type="button" class="vol-opp-select-btn" data-select-interest="Health Awareness">
+                <span>Apply for Health</span>
+                <span aria-hidden="true">&rarr;</span>
+              </button>
+            </div>
+          </article>
+
+          <article class="vol-opp-card">
+            <div class="vol-opp-media">
+              <img src="images/hero-greenery.jpg" alt="Volunteers sharing fresh neighborhood harvest baskets" />
+              <span class="vol-opp-badge">54 Slots Open</span>
+            </div>
+            <div class="vol-opp-body">
+              <h3 class="vol-opp-title">Community Welfare</h3>
+              <p class="vol-opp-desc">Help community support programs, weekly produce basket deliveries, and tenant legal aid clinics.</p>
+              <button type="button" class="vol-opp-select-btn" data-select-interest="Community Welfare">
+                <span>Apply for Welfare</span>
+                <span aria-hidden="true">&rarr;</span>
+              </button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         4. HOW IT WORKS â€“ 4-STAGE JOURNEY
+         ===================================================================== -->
+    <section class="section-pad" id="how-it-works">
+      <div class="container">
+        <div class="section-header-center">
+          <span class="eyebrow"><span class="eyebrow-dot"></span> How It Works</span>
+          <h2 class="section-title">Your Journey <em>Starts Here.</em></h2>
+          <p class="section-subtitle">From your first application click to on-the-ground community leadership in four simple steps.</p>
+        </div>
+
+        <div class="vol-four-steps-grid">
+          <article class="vol-step-card">
+            <div class="vol-step-top">
+              <span class="vol-step-pill">Step 01</span>
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--accent-secondary)" stroke-width="2"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+            </div>
+            <h3 class="vol-step-title">Register Your Interest</h3>
+            <p class="vol-step-desc">Complete the volunteer registration form below with your availability, district, and chosen cause areas.</p>
+          </article>
+
+          <article class="vol-step-card">
+            <div class="vol-step-top">
+              <span class="vol-step-pill">Step 02</span>
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--accent-secondary)" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+            </div>
+            <h3 class="vol-step-title">Get Connected</h3>
+            <p class="vol-step-desc">Our coordination team reviews your application within 24 hours and introduces your local ward captain.</p>
+          </article>
+
+          <article class="vol-step-card">
+            <div class="vol-step-top">
+              <span class="vol-step-pill">Step 03</span>
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--accent-secondary)" stroke-width="2"><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+            </div>
+            <h3 class="vol-step-title">Choose Your Activity</h3>
+            <p class="vol-step-desc">Explore available neighborhood campaigns, pick flexible weekend or evening shifts, and unlock digital toolkits.</p>
+          </article>
+
+          <article class="vol-step-card">
+            <div class="vol-step-top">
+              <span class="vol-step-pill">Step 04</span>
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--accent-secondary)" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+            </div>
+            <h3 class="vol-step-title">Make an Impact</h3>
+            <p class="vol-step-desc">Participate side-by-side with neighbors, log verified hours automatically, and watch local milestones grow.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         5. VOLUNTEER REGISTRATION FORM (CENTRAL FEATURE)
+         ===================================================================== -->
+    <section class="section-pad vol-reg-section" id="volunteer-registration">
+      <div class="container">
+        <div class="vol-reg-layout">
+          <!-- Left Sidebar: Trust Assurances + Quick FAQs -->
+          <aside class="vol-reg-sidebar">
+            <div class="vol-trust-card">
+              <span class="eyebrow" style="background:rgba(255,255,255,0.14);color:#f5bc00;border-color:rgba(245,188,0,0.45);">
+                <span class="eyebrow-dot"></span> Coordination Desk
+              </span>
+              <h2 class="section-title" style="color:#ffffff;font-size:2rem;margin-top:14px;">
+                Every Hand Strengthens <em>Our Wards.</em>
+              </h2>
+              <p style="font-size:0.92rem;color:#dfeee5;margin-top:10px;line-height:1.6;">
+                Complete the registration form to join our verified civic volunteer roster. No prior organizing background needed.
+              </p>
+
+              <ul class="vol-trust-list">
+                <li>
+                  <span style="color:#f5bc00;font-weight:800;">&check;</span>
+                  <span>24-hour welcome response from your District Lead</span>
+                </li>
+                <li>
+                  <span style="color:#f5bc00;font-weight:800;">&check;</span>
+                  <span>Zero-fee safety briefings &amp; field toolkits included</span>
+                </li>
+                <li>
+                  <span style="color:#f5bc00;font-weight:800;">&check;</span>
+                  <span>Flexible weekend, evening, or remote roles</span>
+                </li>
+                <li>
+                  <span style="color:#f5bc00;font-weight:800;">&check;</span>
+                  <span>Verified service hour certificates on User Dashboard</span>
+                </li>
+              </ul>
+            </div>
+
+            <div class="vol-mini-faq">
+              <h3 style="font-family:var(--font-serif);font-size:1.3rem;margin-bottom:12px;">Quick Answers</h3>
+              <div class="faq-list" style="gap:8px;">
+                <details class="faq-item" open>
+                  <summary class="faq-summary">Do I need prior experience? <span class="faq-plus">+</span></summary>
+                  <div class="faq-body">
+                    <p class="faq-body-text">Not at all. Every new volunteer joins an introductory orientation with an experienced Ward Captain.</p>
+                  </div>
+                </details>
+                <details class="faq-item">
+                  <summary class="faq-summary">Can I select multiple causes? <span class="faq-plus">+</span></summary>
+                  <div class="faq-body">
+                    <p class="faq-body-text">Yes! Select as many areas of interest as you enjoy, and switch anytime from your User Dashboard.</p>
+                  </div>
+                </details>
+                <details class="faq-item">
+                  <summary class="faq-summary">What age can join? <span class="faq-plus">+</span></summary>
+                  <div class="faq-body">
+                    <p class="faq-body-text">Residents 16+ can volunteer independently; ages 14â€“15 are warmly welcomed alongside a parent or youth group mentor.</p>
+                  </div>
+                </details>
+              </div>
+            </div>
+          </aside>
+
+          <!-- Central Elevated Volunteer Application Form -->
+          <div class="vol-reg-form-card">
+            <span class="eyebrow"><span class="eyebrow-dot"></span> Official Application</span>
+            <h2 class="section-title" style="font-size:clamp(1.85rem,3vw,2.45rem);margin-top:10px;">
+              Start Your Volunteer <em>Journey.</em>
+            </h2>
+            <p style="font-size:0.94rem;color:var(--text-secondary);margin-top:6px;">
+              Tell us a little about yourself so our coordinators can connect you to nearby opportunities.
+            </p>
+
+            <!-- Confirmation Card (shown upon submit) -->
+            <div class="vol-confirm-box" id="volConfirmBox" role="status" aria-live="polite" style="margin-top:24px;">
+              <div class="vol-confirm-icon" aria-hidden="true">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><polyline points="20 6 9 17 4 12"/></svg>
+              </div>
+              <h3 class="section-title" style="font-size:1.8rem;">Application Received!</h3>
+              <p id="volConfirmSummary" style="margin:10px auto 0;max-width:520px;font-size:0.96rem;color:var(--text-secondary);line-height:1.62;">
+                Thank you for stepping forward with CivicPulse. Our local coordination team is reviewing your application and will reach out within 24 hours.
+              </p>
+              <div style="display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:22px;">
+                <a href="campaigns.html" class="btn-pill hero-btn-gold">
+                  <span>Explore Active Campaigns</span>
+                  <span class="btn-pill-arrow" aria-hidden="true">&rarr;</span>
+                </a>
+                <button type="button" class="btn-outline-pill" id="volResetFormBtn">
+                  Submit Another Response
+                </button>
+              </div>
+            </div>
+
+            <!-- Interactive 10-Field Registration Form -->
+            <form id="volunteerApplicationForm" class="vol-form-grid" novalidate>
+              <label class="form-label">
+                Full Name *
+                <input type="text" id="volFullName" class="form-input" required placeholder="e.g. Ananya Krishnan" />
+              </label>
+
+              <label class="form-label">
+                Email Address *
+                <input type="email" id="volEmail" class="form-input" required placeholder="you@domain.org" />
+              </label>
+
+              <label class="form-label">
+                Phone Number *
+                <input type="tel" id="volPhone" class="form-input" required placeholder="+1 (555) 234-5678" />
+              </label>
+
+              <label class="form-label">
+                Age *
+                <input type="number" id="volAge" class="form-input" min="14" max="100" required placeholder="e.g. 24" />
+              </label>
+
+              <label class="form-label">
+                Location (Ward / Neighborhood) *
+                <input type="text" id="volLocation" class="form-input" required placeholder="e.g. Ward 4 Â· Metro Core" />
+              </label>
+
+              <label class="form-label">
+                Occupation *
+                <select id="volOccupation" class="form-input" required>
+                  <option value="">Select occupation...</option>
+                  <option value="Student">Student</option>
+                  <option value="Educator / Teacher">Educator / Teacher</option>
+                  <option value="Healthcare Worker">Healthcare Worker</option>
+                  <option value="Engineer / Tech">Engineer / Technology</option>
+                  <option value="Community Organizer">Community Organizer</option>
+                  <option value="Business / Operations">Business / Operations</option>
+                  <option value="Homemaker / Caregiver">Homemaker / Caregiver</option>
+                  <option value="Retired Citizen">Retired Citizen</option>
+                  <option value="Other">Other</option>
+                </select>
+              </label>
+
+              <!-- Multi-select Area of Interest -->
+              <div class="form-label vol-form-full">
+                Area of Interest (Select one or more) *
+                <div class="vol-interest-pills" id="volInterestGroup" role="group" aria-label="Area of Interest multi-select">
+                  <label class="vol-interest-option">
+                    <input type="checkbox" name="interest" value="Education Support" checked />
+                    <span class="vol-interest-chip">Education Support</span>
+                  </label>
+                  <label class="vol-interest-option">
+                    <input type="checkbox" name="interest" value="Environmental Activities" />
+                    <span class="vol-interest-chip">Environmental Activities</span>
+                  </label>
+                  <label class="vol-interest-option">
+                    <input type="checkbox" name="interest" value="Health Awareness" />
+                    <span class="vol-interest-chip">Health Awareness</span>
+                  </label>
+                  <label class="vol-interest-option">
+                    <input type="checkbox" name="interest" value="Community Welfare" />
+                    <span class="vol-interest-chip">Community Welfare</span>
+                  </label>
+                  <label class="vol-interest-option">
+                    <input type="checkbox" name="interest" value="Safe Streets & Transit" />
+                    <span class="vol-interest-chip">Safe Streets &amp; Transit</span>
+                  </label>
+                  <label class="vol-interest-option">
+                    <input type="checkbox" name="interest" value="Town Hall Events" />
+                    <span class="vol-interest-chip">Town Hall Events</span>
+                  </label>
+                </div>
+              </div>
+
+              <label class="form-label vol-form-full">
+                Availability *
+                <select id="volAvailability" class="form-input" required>
+                  <option value="">Select preferred availability...</option>
+                  <option value="Weekends Only (Sat / Sun)">Weekends Only (Sat / Sun)</option>
+                  <option value="Weekday Mornings">Weekday Mornings</option>
+                  <option value="Weekday Evenings">Weekday Evenings</option>
+                  <option value="4â€“6 Hours Weekly">4â€“6 Hours Weekly</option>
+                  <option value="Flexible / Event Basis">Flexible / Event Basis</option>
+                </select>
+              </label>
+
+              <label class="form-label vol-form-full">
+                Skills &amp; Experience
+                <textarea id="volSkills" class="form-input" rows="3" placeholder="Teaching, first aid, multilingual communication, driving, photography, logistics, etc. (optional)"></textarea>
+              </label>
+
+              <label class="form-label vol-form-full">
+                Why do you want to volunteer? *
+                <textarea id="volMotivation" class="form-input" rows="3" required placeholder="Share what inspires you to contribute to your neighborhood..."></textarea>
+              </label>
+
+              <div class="vol-form-full" style="margin-top:6px;">
+                <button type="submit" class="btn-pill hero-btn-gold" style="width:100%;justify-content:space-between;padding:14px 22px;font-size:1rem;">
+                  <span>Submit Application</span>
+                  <span class="btn-pill-arrow" aria-hidden="true">&rarr;</span>
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         6A. VOLUNTEER IMPACT SHOWCASE + MISSION/VISION SWITCHER (Ref 1 Bottom & Ref 2 Top)
+         ===================================================================== -->
+    <section class="section-pad" id="volunteer-stories">
+      <div class="container">
+        <!-- Interactive Mission / Vision / Support Split Card + Team Photo -->
+        <div class="vol-spotlight-showcase">
+          <div class="vol-spotlight-kpis">
+            <div class="vol-kpi-card">
+              <span class="vol-kpi-badge">01</span>
+              <strong data-count="48200" data-suffix="+">48,200+</strong>
+              <span>Active Citizens Mobilized</span>
+            </div>
+
+            <div class="vol-kpi-card is-featured">
+              <span class="vol-kpi-badge">02</span>
+              <strong data-count="28">28</strong>
+              <span>District Wards Connected</span>
+            </div>
+
+            <div class="vol-kpi-card">
+              <span class="vol-kpi-badge">03</span>
+              <strong data-count="124">124</strong>
+              <span>Annual Ward Drives Run</span>
+            </div>
+
+            <div class="vol-kpi-card">
+              <span class="vol-kpi-badge">04</span>
+              <strong data-count="98" data-suffix="%">98%</strong>
+              <span>Volunteer Return Rate</span>
+            </div>
+          </div>
+
+          <div class="vol-spotlight-content">
+            <span class="eyebrow"><span class="eyebrow-dot"></span> Shared Civic Purpose</span>
+            <h2 class="section-title" style="margin-top:10px;">
+              Dedicated Neighbors Organizing <em>Stronger Communities.</em>
+            </h2>
+
+            <div class="vol-pillar-tabs" role="tablist" aria-label="Volunteer purpose focus">
+              <button type="button" class="vol-pillar-tab active" data-vol-tab="mission">Our Mission</button>
+              <button type="button" class="vol-pillar-tab" data-vol-tab="vision">Our Vision</button>
+              <button type="button" class="vol-pillar-tab" data-vol-tab="support">Our Support</button>
+            </div>
+
+            <p class="vol-pillar-copy" id="volPillarCopy">
+              Our mission is to connect everyday citizens into welcoming ward teams with clear shift coordination, safety briefings, and transparent measurable civic progress.
+            </p>
+
+            <div class="vol-spotlight-photo-frame">
+              <img src="images/hero-huddle.jpg" alt="CivicPulse volunteers uniting hands in green shirts outdoors" />
+            </div>
+          </div>
+        </div>
+
+        <!-- Dark Botanical Coalition Focus Strip -->
+        <div class="vol-coalition-strip">
+          <span>Clean Transit</span>
+          <span>Youth Literacy</span>
+          <span>Senior Aid</span>
+          <span>Green Canopy</span>
+          <span>Ward Assemblies</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         6B. MEET OUR DEDICATED VOLUNTEER TEAM LEADERS (Ref 2 Middle Lineup)
+         ===================================================================== -->
+    <section class="section-pad" id="meet-volunteers" style="padding-top:26px;">
+      <div class="container">
+        <div class="section-header-center" style="margin-bottom:38px;">
+          <span class="eyebrow"><span class="eyebrow-dot"></span> Team Leaders</span>
+          <h2 class="section-title" style="margin-top:10px;">
+            Meet Our Optimistic <em>Volunteer Leaders</em>
+          </h2>
+          <p class="section-subtitle" style="margin:10px auto 0;max-width:580px;">
+            Select or hover any coordinator below to explore their ward focus and mentorship hours.
+          </p>
+        </div>
+
+        <div class="vol-team-lineup" id="volTeamLineup">
+          <article class="vol-team-member" data-member-idx="0">
+            <div class="vol-team-photo">
+              <img src="images/person-volunteer.jpg" alt="Tariq Rahman, Environmental Lead" />
+            </div>
+            <div class="vol-team-badge">
+              <strong>Tariq Rahman</strong>
+              <span>Ward 4 &middot; Environmental Lead</span>
+            </div>
+          </article>
+
+          <article class="vol-team-member" data-member-idx="1">
+            <div class="vol-team-photo">
+              <img src="images/person-campaign.jpg" alt="Liam O'Connor, Youth Literacy Mentor" />
+            </div>
+            <div class="vol-team-badge">
+              <strong>Liam O&rsquo;Connor</strong>
+              <span>Ward 7 &middot; Literacy Mentor</span>
+            </div>
+          </article>
+
+          <article class="vol-team-member is-active" data-member-idx="2">
+            <div class="vol-team-photo">
+              <img src="images/person-leadership.jpg" alt="Maya Deshmukh, Volunteer Director" />
+            </div>
+            <div class="vol-team-badge">
+              <strong>Maya Deshmukh</strong>
+              <span>All Wards &middot; Civic Director</span>
+            </div>
+          </article>
+
+          <article class="vol-team-member" data-member-idx="3">
+            <div class="vol-team-photo">
+              <img src="images/person-representative.jpg" alt="Elena Rostova, Welfare Coordinator" />
+            </div>
+            <div class="vol-team-badge">
+              <strong>Elena Rostova</strong>
+              <span>Ward 9 &middot; Welfare Lead</span>
+            </div>
+          </article>
+
+          <article class="vol-team-member" data-member-idx="4">
+            <div class="vol-team-photo">
+              <img src="images/about-orbit-gathering.jpg" alt="Ananya Krishnan, Community Captain" />
+            </div>
+            <div class="vol-team-badge">
+              <strong>Ananya Krishnan</strong>
+              <span>Ward 5 &middot; Outreach Captain</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         6C. JOIN OUR COMMUNITY COUNTER BANNER (Ref 2 Bottom Marigold & Forest)
+         ===================================================================== -->
+    <section class="section-pad" id="join-community-counter" style="padding-top:16px;">
+      <div class="container">
+        <div class="vol-counter-banner">
+          <div class="vol-counter-copy">
+            <span class="eyebrow" style="background:rgba(245,188,0,0.18);color:#f5bc00;border-color:rgba(245,188,0,0.55);">
+              <span class="eyebrow-dot"></span> Join Our Community
+            </span>
+            <h2 class="vol-counter-heading">
+              Join Our Community to Support <em>Positive Change</em>
+            </h2>
+            <div class="vol-big-counter-box">
+              <strong data-count="48200" data-suffix="+">48,200+</strong>
+              <span>Active CivicPulse Neighbors &amp; Field Volunteers</span>
+            </div>
+            <a href="#volunteer-registration" class="btn-pill hero-btn-gold" style="margin-top:24px;">
+              <span>Become a Volunteer Today</span>
+              <span class="btn-pill-arrow" aria-hidden="true">&rarr;</span>
+            </a>
+          </div>
+
+          <figure class="vol-counter-hero-media">
+            <img src="images/initiative-community.jpg" alt="Volunteers and neighbors collaborating together on a sunlit community project" />
+            <figcaption class="vol-counter-media-badge">28 Municipal Wards &middot; Active Field Action</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         7. FINAL CTA â€“ BE PART OF SOMETHING BIGGER
+         ===================================================================== -->
+    <section class="section-pad" id="volunteer-cta" style="padding-top:16px;">
+      <div class="container">
+        <div class="about-curved-cta">
+          <div>
+            <span class="eyebrow" style="background:rgba(255,255,255,0.14);color:#ffffff;border-color:#f5bc00;margin-bottom:14px;">
+              <span class="eyebrow-dot"></span> Join CivicPulse Today
+            </span>
+            <h2>Be Part of Something <em>Bigger.</em></h2>
+            <p>
+              One person can make a difference. A community can create lasting change.
+            </p>
+          </div>
+
+          <div>
+            <a href="#volunteer-registration" class="btn-pill hero-btn-gold">
+              <span>Join CivicPulse Today</span>
+              <span class="btn-pill-arrow" aria-hidden="true">&rarr;</span>
+            </a>
+          </div>
+
+          <div class="about-cta-portrait">
+            <img src="images/volunteer-hero.jpg" alt="Smiling CivicPulse volunteers united in community park" />
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- =======================================================================
+       FOOTER (Identical across Pages)
+       ======================================================================= -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a href="index.html" class="brand-link">
+            <span class="brand-mark" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
+                <circle cx="12" cy="6.2" r="2.4"/>
+                <path d="M6.8 19.2c0-2.9 2.3-5.2 5.2-5.2s5.2 2.3 5.2 5.2H6.8z"/>
+                <circle cx="5.2" cy="9.2" r="1.9"/>
+                <path d="M1.6 18.6c0-2.1 1.6-3.9 3.6-3.9.6 0 1.2.2 1.7.4-.6.9-1 2.2-1 3.5H1.6z"/>
+                <circle cx="18.8" cy="9.2" r="1.9"/>
+                <path d="M22.4 18.6h-4.3c0-1.3-.4-2.6-1-3.5.5-.2 1.1-.4 1.7-.4 2 0 3.6 1.8 3.6 3.9z"/>
+              </svg>
+            </span>
+            <span class="brand-name">CivicPulse</span>
+          </a>
+          <p class="footer-desc">
+            Transparent campaign management, volunteer mobilization, and civic assemblies designed for communities that lead together.
+          </p>
+          <div class="footer-socials" aria-label="Social Media Links">
+            <a href="https://facebook.com" target="_blank" rel="noopener" class="footer-social-btn" aria-label="Facebook">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M14 13.5h2.5l1-4H14v-2c0-1.03 0-2 2-2h1.5V2.14c-.326-.043-1.557-.14-2.857-.14C11.928 2 10 3.657 10 6.7v2.8H7v4h3V22h4v-8.5z"/></svg>
+            </a>
+            <a href="https://instagram.com" target="_blank" rel="noopener" class="footer-social-btn" aria-label="Instagram">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.5" cy="6.5" r="1.1" fill="currentColor" stroke="none"/></svg>
+            </a>
+            <a href="https://x.com" target="_blank" rel="noopener" class="footer-social-btn" aria-label="X Twitter">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+            </a>
+            <a href="https://linkedin.com" target="_blank" rel="noopener" class="footer-social-btn" aria-label="LinkedIn">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M6.94 5a2 2 0 1 1-4-.002 2 2 0 0 1 4 .002zM7 8.48H3V21h4V8.48zm6.32 0H9.34V21h3.94v-6.57c0-3.66 4.77-4 4.77 0V21H22v-7.93c0-6.17-7.06-5.94-8.72-2.91l.04-1.68z"/></svg>
+            </a>
+            <a href="https://youtube.com" target="_blank" rel="noopener" class="footer-social-btn" aria-label="YouTube">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2 31.4 31.4 0 0 0 0 12a31.4 31.4 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1A31.4 31.4 0 0 0 24 12a31.4 31.4 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/></svg>
+            </a>
+          </div>
+        </div>
+
+        <div>
+          <h3 class="footer-heading">Platform &middot; Quick Links</h3>
+          <ul class="footer-links footer-links-two-col">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="campaigns.html">Campaigns</a></li>
+            <li><a href="volunteer.html">Volunteer</a></li>
+            <li><a href="events.html">Events</a></li>
+            <li><a href="initiatives.html">Initiatives</a></li>
+            <li><a href="news.html">News</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="footer-heading">Support &amp; Trust</h3>
+          <ul class="footer-links">
+            <li><a href="faq.html">FAQs &amp; Help</a></li>
+            <li><a href="privacy-policy.html">Privacy Policy</a></li>
+            <li><a href="terms-and-conditions.html">Terms &amp; Conditions</a></li>
+            <li><button type="button" data-open-auth="login">Member &amp; Admin Portal</button></li>
+            <li><a href="volunteer.html#volunteer-registration">Volunteer Guidelines</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="footer-heading">Connect With Us</h3>
+          <ul class="footer-contact-list">
+            <li>
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+              <a href="tel:+15552348910">+1 (555) 234-8910</a>
+            </li>
+            <li>
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+              <a href="mailto:hello@civicpulse.org">hello@civicpulse.org</a>
+            </li>
+            <li>
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+              <span>240 Civic Commons Way, Suite 4B</span>
+            </li>
+          </ul>
+          <form class="newsletter-box" id="newsletterForm">
+            <input type="email" class="newsletter-input" placeholder="you@domain.org" required aria-label="Newsletter email" />
+            <button type="submit" class="newsletter-btn">Subscribe</button>
+          </form>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>&copy; 2026 CivicPulse Organization. All rights reserved.</span>
+        <span>Non-partisan Civic Mobilization &amp; Public Welfare Platform</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Auth Modal -->
+  <div class="modal-backdrop" id="authModal" role="dialog" aria-modal="true" aria-labelledby="authModalTitle">
+    <div class="modal-card">
+      <button type="button" class="modal-close" data-close-modal="authModal" aria-label="Close modal">&times;</button>
+      <div class="mission-tabs" style="margin-top:0;margin-bottom:14px;">
+        <button type="button" class="mission-tab-btn active" data-auth-mode="login">Login</button>
+        <button type="button" class="mission-tab-btn" data-auth-mode="register">Register</button>
+      </div>
+      <h3 class="modal-title" id="authModalTitle">Welcome Back</h3>
+      <p class="modal-sub" id="authModalSub">Sign in to access your Volunteer or Campaign Admin portal.</p>
+
+      <form class="modal-form" id="authForm">
+        <label class="form-label" id="authNameWrap" style="display:none;">
+          Full Name
+          <input type="text" class="form-input" id="authNameInput" placeholder="e.g. Ananya Krishnan" />
+        </label>
+        <label class="form-label">
+          Email Address
+          <input type="email" class="form-input" required placeholder="citizen@civicpulse.org" />
+        </label>
+        <label class="form-label" id="authDistrictWrap" style="display:none;">
+          Preferred Ward / District
+          <select class="form-input">
+            <option>Ward 4 &middot; Metro</option>
+            <option>Ward 7 &middot; River</option>
+            <option>Ward 9 &middot; North</option>
+          </select>
+        </label>
+        <label class="form-label">
+          Password
+          <input type="password" class="form-input" required placeholder="Enter password" />
+        </label>
+        <button type="submit" class="btn-pill" style="width:100%;justify-content:space-between;margin-top:6px;">
+          <span id="authSubmitText">Sign In to CivicPulse</span>
+          <span class="btn-pill-arrow">&rarr;</span>
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="js/framer-motion.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

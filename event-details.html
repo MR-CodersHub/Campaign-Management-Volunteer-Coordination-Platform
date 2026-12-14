@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Event Details â€” CivicPulse</title>
+  <link rel="icon" type="image/svg+xml" href="images/favicon.svg" />
+  <meta
+    name="description"
+    content="Explore full agenda, activities, venue map, organizing team, and registration details for CivicPulse public events."
+  />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Prevent theme flash on load -->
+  <script>
+    (function () {
+      var saved = localStorage.getItem("civicpulse-theme");
+      var preferred = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      document.documentElement.setAttribute("data-theme", saved || preferred);
+    })();
+  </script>
+
+  <link rel="stylesheet" href="css/themes.css" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <!-- =======================================================================
+       FLOATING NAVBAR
+       ======================================================================= -->
+  <header class="site-header is-scrolled" id="siteHeader">
+    <nav class="navbar-inner" aria-label="Primary Navigation">
+      <a href="index.html" class="brand-link" aria-label="CivicPulse Home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
+            <circle cx="12" cy="6.2" r="2.4"/>
+            <path d="M6.8 19.2c0-2.9 2.3-5.2 5.2-5.2s5.2 2.3 5.2 5.2H6.8z"/>
+            <circle cx="5.2" cy="9.2" r="1.9"/>
+            <path d="M1.6 18.6c0-2.1 1.6-3.9 3.6-3.9.6 0 1.2.2 1.7.4-.6.9-1 2.2-1 3.5H1.6z"/>
+            <circle cx="18.8" cy="9.2" r="1.9"/>
+            <path d="M22.4 18.6h-4.3c0-1.3-.4-2.6-1-3.5.5-.2 1.1-.4 1.7-.4 2 0 3.6 1.8 3.6 3.9z"/>
+          </svg>
+        </span>
+        <span class="brand-divider" aria-hidden="true"></span>
+        <span class="brand-name">CivicPulse</span>
+      </a>
+
+      <div class="nav-pill-dock" role="navigation" aria-label="Main Sections">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="about.html" class="nav-link">About</a>
+        <a href="campaigns.html" class="nav-link">Campaigns</a>
+        <a href="volunteer.html" class="nav-link">Volunteer</a>
+        <a href="events.html" class="nav-link active" aria-current="page">Events</a>
+        <a href="initiatives.html" class="nav-link">Initiatives</a>
+        <a href="news.html" class="nav-link">News</a>
+        <a href="contact.html" class="nav-link">Contact</a>
+      </div>
+
+      <div class="nav-actions">
+        <button type="button" class="icon-circle-btn theme-toggle-btn" id="themeToggle" aria-label="Toggle dark and light theme" title="Switch Light / Dark Theme">
+          <svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" /></svg>
+          <svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4" /><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" /></svg>
+        </button>
+
+        <div class="profile-menu-wrap">
+          <button type="button" class="icon-circle-btn" id="profileToggle" aria-haspopup="true" aria-expanded="false" aria-label="Account and Dashboard Menu" title="Account &amp; Dashboards">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2" /><circle cx="12" cy="7" r="4" /></svg>
+          </button>
+          <div class="profile-dropdown" id="profileDropdown" role="menu">
+            <div class="profile-dropdown-header">
+              <div class="profile-dropdown-title">CivicPulse Portal</div>
+              <div class="profile-dropdown-sub">Access Accounts &amp; Tools</div>
+            </div>
+            <a href="login.html" class="dropdown-item" role="menuitem"><span class="dropdown-item-left">Login</span></a>
+            <a href="register.html" class="dropdown-item" role="menuitem"><span class="dropdown-item-left">Register</span></a>
+            <div class="dropdown-divider"></div>
+            <button type="button" class="dropdown-item" role="menuitem" data-jump-dashboard="admin"><span class="dropdown-item-left">Admin Dashboard</span><span class="dropdown-badge">Lead</span></button>
+            <button type="button" class="dropdown-item" role="menuitem" data-jump-dashboard="user"><span class="dropdown-item-left">User Dashboard</span><span class="dropdown-badge">Vol</span></button>
+          </div>
+        </div>
+
+        <a href="#eventRegisterForm" class="btn-pill nav-cta-btn">
+          <span>Register Now</span>
+          <span class="btn-pill-arrow" aria-hidden="true">&darr;</span>
+        </a>
+
+        <button type="button" class="icon-circle-btn mobile-menu-btn" id="mobileMenuBtn" aria-label="Open menu">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="4" x2="20" y1="7" y2="7"/><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="17" y2="17"/></svg>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <div class="mobile-drawer" id="mobileDrawer" aria-hidden="true">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+      <span class="brand-name" style="color:var(--text-primary);">CivicPulse</span>
+      <button type="button" class="icon-circle-btn" id="closeMobileDrawer" aria-label="Close menu">&times;</button>
+    </div>
+    <a href="index.html" class="nav-link">Home</a>
+    <a href="about.html" class="nav-link">About</a>
+    <a href="campaigns.html" class="nav-link">Campaigns</a>
+    <a href="volunteer.html" class="nav-link">Volunteer</a>
+    <a href="events.html" class="nav-link active">Events</a>
+    <a href="initiatives.html" class="nav-link">Initiatives</a>
+    <a href="news.html" class="nav-link">News</a>
+    <a href="contact.html" class="nav-link">Contact</a>
+  </div>
+
+  <main>
+    <!-- =====================================================================
+         1. EVENT DETAIL COVER HERO
+         ===================================================================== -->
+    <section class="detail-hero">
+      <div class="container">
+        <nav class="breadcrumb" style="color:#f5bc00;">
+          <a href="index.html" style="color:#d7e7dd;">Home</a>
+          <span>/</span>
+          <a href="events.html" style="color:#d7e7dd;">Events</a>
+          <span>/</span>
+          <span id="evDetailBreadcrumb">Event Details</span>
+        </nav>
+
+        <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px;">
+          <span class="role-badge" id="evDetailCategory">Environment</span>
+          <span class="status-chip" style="background:rgba(255,255,255,0.16);color:#ffffff;" id="evDetailStatus">Upcoming</span>
+        </div>
+
+        <h1 class="about-hero-title" style="color:#ffffff;max-width:880px;" id="evDetailTitle">
+          Green Community Day
+        </h1>
+        <p class="about-hero-sub" id="evDetailTagline">
+          Community environmental awareness, tree planting, zero-waste repair booths, and ward stewardship.
+        </p>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         2. EVENT COVER PHOTO, DESCRIPTION, OBJECTIVES, AGENDA, HIGHLIGHTS + REGISTRATION FORM
+         ===================================================================== -->
+    <section class="section-pad">
+      <div class="container">
+        <div class="detail-layout">
+          <!-- Left Column -->
+          <div>
+            <div class="detail-main-photo">
+              <img id="evDetailPhoto" src="images/initiative-community.jpg" alt="CivicPulse Community Event" />
+            </div>
+
+            <!-- Event Description & Objectives -->
+            <span class="eyebrow"><span class="eyebrow-dot"></span> About This Gathering</span>
+            <h2 class="section-title" style="font-size:2rem;margin-bottom:14px;">Description &amp; Purpose</h2>
+            <p class="mission-copy" id="evDetailDescription">
+              Green Community Day welcomes families, youth fellows, and ward stewards together for a full morning of outdoor environmental workshops, community garden beds, and practical neighborhood sustainability tools.
+            </p>
+
+            <h3 class="section-title" style="font-size:1.55rem;margin-top:34px;">Event Objectives</h3>
+            <ul class="detail-objectives-list" id="evDetailObjectives">
+              <!-- Populated dynamically -->
+            </ul>
+
+            <!-- Event Agenda & Schedule -->
+            <h3 class="section-title" style="font-size:1.55rem;margin-top:42px;">Event Agenda &amp; Schedule</h3>
+            <div class="event-agenda-list" id="evDetailAgenda">
+              <!-- Populated dynamically -->
+            </div>
+
+            <!-- Activities & Highlights -->
+            <h3 class="section-title" style="font-size:1.55rem;margin-top:42px;">Activities &amp; Highlights</h3>
+            <div class="event-highlights-grid" id="evDetailHighlights">
+              <!-- Populated dynamically -->
+            </div>
+
+            <!-- Organizing Team Info -->
+            <h3 class="section-title" style="font-size:1.55rem;margin-top:42px;">Organizing Team</h3>
+            <div class="story-signature-row" style="margin-top:16px;padding:22px;border-radius:20px;background:var(--bg-surface);border:1px solid var(--border-hairline);">
+              <div class="story-person">
+                <img id="evDetailTeamImg" src="images/person-volunteer.jpg" alt="Event Organizer" style="width:62px;height:62px;border-radius:50%;object-fit:cover;border:2px solid #f5bc00;" />
+                <div>
+                  <div class="story-person-name" id="evDetailTeamName">Tariq Rahman</div>
+                  <div class="story-person-role" id="evDetailTeamRole">CivicPulse Ward Coordination Desk</div>
+                </div>
+              </div>
+              <p style="font-size:0.88rem;color:var(--text-secondary);max-width:340px;" id="evDetailTeamBio">
+                Supported by 18 trained ward hosts, bilingual welcome guides, and accessibility volunteers on site.
+              </p>
+            </div>
+
+            <!-- Interactive Venue Map & Directions -->
+            <h3 class="section-title" style="font-size:1.55rem;margin-top:42px;">Location &amp; Venue Map</h3>
+            <div class="event-venue-map-box">
+              <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:12px;">
+                <strong id="evDetailMapTitle" style="font-size:1rem;color:var(--text-primary);">Riverfront Commons Pavilion &middot; Ward 4</strong>
+                <span class="role-badge" id="evDetailTransitNote">Metro Line 2 &middot; Bike Valet Available</span>
+              </div>
+              <svg viewBox="0 0 560 200" style="width:100%;height:auto;border-radius:14px;background:var(--bg-surface);border:1px solid var(--border-hairline);" role="img" aria-label="Event venue location map">
+                <path d="M 0 138 Q 160 112 310 132 T 560 96" fill="none" stroke="rgba(87, 199, 133, 0.28)" stroke-width="18" />
+                <line x1="60" y1="0" x2="60" y2="200" stroke="var(--border-hairline)" stroke-width="2" />
+                <line x1="280" y1="0" x2="280" y2="200" stroke="var(--border-hairline)" stroke-width="2" stroke-dasharray="5 5" />
+                <line x1="0" y1="75" x2="560" y2="75" stroke="var(--border-hairline)" stroke-width="2" />
+                <circle cx="280" cy="96" r="28" fill="rgba(245, 188, 0, 0.22)" stroke="#f5bc00" stroke-width="2" />
+                <circle cx="280" cy="96" r="10" fill="#184d37" stroke="#f5bc00" stroke-width="3" />
+                <text x="298" y="92" fill="var(--text-primary)" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="700" id="evDetailMapPinLabel">Venue Main Check-In Gate</text>
+                <text x="298" y="108" fill="var(--text-secondary)" font-family="JetBrains Mono, monospace" font-size="10">Accessible Ramp &amp; Water Refill Station</text>
+              </svg>
+            </div>
+          </div>
+
+          <!-- Right Sticky Event Registration Card & Metadata -->
+          <aside class="detail-sidebar-card">
+            <div>
+              <span class="eyebrow"><span class="eyebrow-dot"></span> Event Details &amp; RSVP</span>
+              <div class="featured-meta-grid" style="grid-template-columns:1fr;gap:12px;margin-top:14px;">
+                <div class="featured-meta-item">
+                  <small>Date</small>
+                  <strong id="evDetailDate">18 January 2027</strong>
+                </div>
+                <div class="featured-meta-item">
+                  <small>Time</small>
+                  <strong id="evDetailTime">9:00 AM &ndash; 1:30 PM</strong>
+                </div>
+                <div class="featured-meta-item">
+                  <small>Venue</small>
+                  <strong id="evDetailVenue">Riverfront Commons Plaza, Ward 4</strong>
+                </div>
+                <div class="featured-meta-item">
+                  <small>Expected Attendance</small>
+                  <strong id="evDetailCapacity">310 / 400 Seats Reserved</strong>
+                </div>
+              </div>
+            </div>
+
+            <!-- Inline Event Registration Form -->
+            <div id="evRegSuccess" class="vol-confirm-box" style="padding:18px;">
+              <h4 class="section-title" style="font-size:1.35rem;">Spot Confirmed!</h4>
+              <p id="evRegSuccessText" style="font-size:0.86rem;color:var(--text-secondary);margin-top:6px;">
+                Your seat pass has been reserved. Check your email for event check-in directions.
+              </p>
+              <button type="button" class="btn-outline-pill" id="evRegAgainBtn" style="margin-top:12px;font-size:0.8rem;padding:8px 14px;">
+                Register Another Guest
+              </button>
+            </div>
+
+            <form id="eventRegisterForm" class="modal-form" style="gap:12px;">
+              <h3 style="font-family:var(--font-serif);font-size:1.3rem;">Register for This Event</h3>
+              <label class="form-label">
+                Full Name *
+                <input type="text" id="evRegName" class="form-input" required placeholder="e.g. Aarav Nair" />
+              </label>
+              <label class="form-label">
+                Email Address *
+                <input type="email" id="evRegEmail" class="form-input" required placeholder="you@domain.org" />
+              </label>
+              <label class="form-label">
+                Participation Role
+                <select id="evRegRole" class="form-input">
+                  <option>General Attendee</option>
+                  <option>Event Setup &amp; Check-In Volunteer</option>
+                  <option>Workshop Participant</option>
+                  <option>Youth / Community Group</option>
+                </select>
+              </label>
+              <button type="submit" class="btn-pill hero-btn-gold" style="width:100%;justify-content:space-between;margin-top:4px;">
+                <span>Register Now</span>
+                <span class="btn-pill-arrow" aria-hidden="true">&rarr;</span>
+              </button>
+            </form>
+
+            <a href="events.html" class="btn-outline-pill" style="justify-content:center;">
+              &larr; Back to All Events
+            </a>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         3. RELATED UPCOMING EVENTS
+         ===================================================================== -->
+    <section class="section-pad campaigns-section" id="related-events">
+      <div class="container">
+        <div class="section-header" style="margin-bottom:26px;">
+          <div>
+            <span class="eyebrow"><span class="eyebrow-dot"></span> Explore More</span>
+            <h2 class="section-title" style="font-size:2rem;">Related Upcoming <em>Events</em></h2>
+          </div>
+          <a href="events.html" class="campaign-action-link">View Full Calendar &rarr;</a>
+        </div>
+
+        <div class="stories-three-grid" id="evRelatedGrid" style="margin-top:0;">
+          <!-- Populated dynamically with 3 other upcoming events -->
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a href="index.html" class="brand-link">
+            <span class="brand-mark" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
+                <circle cx="12" cy="6.2" r="2.4"/>
+                <path d="M6.8 19.2c0-2.9 2.3-5.2 5.2-5.2s5.2 2.3 5.2 5.2H6.8z"/>
+                <circle cx="5.2" cy="9.2" r="1.9"/>
+                <path d="M1.6 18.6c0-2.1 1.6-3.9 3.6-3.9.6 0 1.2.2 1.7.4-.6.9-1 2.2-1 3.5H1.6z"/>
+                <circle cx="18.8" cy="9.2" r="1.9"/>
+                <path d="M22.4 18.6h-4.3c0-1.3-.4-2.6-1-3.5.5-.2 1.1-.4 1.7-.4 2 0 3.6 1.8 3.6 3.9z"/>
+              </svg>
+            </span>
+            <span class="brand-name">CivicPulse</span>
+          </a>
+          <p class="footer-desc">
+            Transparent campaign management, volunteer mobilization, and civic assemblies designed for communities that lead together.
+          </p>
+          <div class="footer-socials" aria-label="Social Media Links">
+            <a href="https://facebook.com" target="_blank" rel="noopener" class="footer-social-btn" aria-label="Facebook">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M14 13.5h2.5l1-4H14v-2c0-1.03 0-2 2-2h1.5V2.14c-.326-.043-1.557-.14-2.857-.14C11.928 2 10 3.657 10 6.7v2.8H7v4h3V22h4v-8.5z"/></svg>
+            </a>
+            <a href="https://instagram.com" target="_blank" rel="noopener" class="footer-social-btn" aria-label="Instagram">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.5" cy="6.5" r="1.1" fill="currentColor" stroke="none"/></svg>
+            </a>
+            <a href="https://x.com" target="_blank" rel="noopener" class="footer-social-btn" aria-label="X Twitter">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+            </a>
+            <a href="https://linkedin.com" target="_blank" rel="noopener" class="footer-social-btn" aria-label="LinkedIn">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M6.94 5a2 2 0 1 1-4-.002 2 2 0 0 1 4 .002zM7 8.48H3V21h4V8.48zm6.32 0H9.34V21h3.94v-6.57c0-3.66 4.77-4 4.77 0V21H22v-7.93c0-6.17-7.06-5.94-8.72-2.91l.04-1.68z"/></svg>
+            </a>
+            <a href="https://youtube.com" target="_blank" rel="noopener" class="footer-social-btn" aria-label="YouTube">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2 31.4 31.4 0 0 0 0 12a31.4 31.4 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1A31.4 31.4 0 0 0 24 12a31.4 31.4 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/></svg>
+            </a>
+          </div>
+        </div>
+
+        <div>
+          <h3 class="footer-heading">Platform &middot; Quick Links</h3>
+          <ul class="footer-links footer-links-two-col">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="campaigns.html">Campaigns</a></li>
+            <li><a href="volunteer.html">Volunteer</a></li>
+            <li><a href="events.html">Events</a></li>
+            <li><a href="initiatives.html">Initiatives</a></li>
+            <li><a href="news.html">News</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="footer-heading">Support &amp; Trust</h3>
+          <ul class="footer-links">
+            <li><a href="faq.html">FAQs &amp; Help</a></li>
+            <li><a href="privacy-policy.html">Privacy Policy</a></li>
+            <li><a href="terms-and-conditions.html">Terms &amp; Conditions</a></li>
+            <li><button type="button" data-open-auth="login">Member &amp; Admin Portal</button></li>
+            <li><a href="volunteer.html#volunteer-registration">Volunteer Guidelines</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="footer-heading">Connect With Us</h3>
+          <ul class="footer-contact-list">
+            <li>
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+              <a href="tel:+15552348910">+1 (555) 234-8910</a>
+            </li>
+            <li>
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+              <a href="mailto:hello@civicpulse.org">hello@civicpulse.org</a>
+            </li>
+            <li>
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+              <span>240 Civic Commons Way, Suite 4B</span>
+            </li>
+          </ul>
+          <form class="newsletter-box" id="newsletterForm">
+            <input type="email" class="newsletter-input" placeholder="you@domain.org" required aria-label="Newsletter email" />
+            <button type="submit" class="newsletter-btn">Subscribe</button>
+          </form>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>&copy; 2026 CivicPulse Organization. All rights reserved.</span>
+        <span>Non-partisan Civic Mobilization &amp; Public Welfare Platform</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Auth Modal -->
+  <div class="modal-backdrop" id="authModal" role="dialog" aria-modal="true" aria-labelledby="authModalTitle">
+    <div class="modal-card">
+      <button type="button" class="modal-close" data-close-modal="authModal" aria-label="Close modal">&times;</button>
+      <div class="mission-tabs" style="margin-top:0;margin-bottom:14px;">
+        <button type="button" class="mission-tab-btn active" data-auth-mode="login">Login</button>
+        <button type="button" class="mission-tab-btn" data-auth-mode="register">Register</button>
+      </div>
+      <h3 class="modal-title" id="authModalTitle">Welcome Back</h3>
+      <p class="modal-sub" id="authModalSub">Sign in to access your Volunteer or Campaign Admin portal.</p>
+      <form class="modal-form" id="authForm">
+        <label class="form-label" id="authNameWrap" style="display:none;">
+          Full Name
+          <input type="text" class="form-input" id="authNameInput" placeholder="e.g. Ananya Krishnan" />
+        </label>
+        <label class="form-label">Email Address <input type="email" class="form-input" required placeholder="citizen@civicpulse.org" /></label>
+        <label class="form-label" id="authDistrictWrap" style="display:none;">
+          Preferred Ward / District
+          <select class="form-input"><option>Ward 4 &middot; Metro</option><option>Ward 7 &middot; River</option><option>Ward 9 &middot; North</option></select>
+        </label>
+        <label class="form-label">Password <input type="password" class="form-input" required placeholder="Enter password" /></label>
+        <button type="submit" class="btn-pill" style="width:100%;justify-content:space-between;margin-top:6px;">
+          <span id="authSubmitText">Sign In to CivicPulse</span>
+          <span class="btn-pill-arrow">&rarr;</span>
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="js/framer-motion.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

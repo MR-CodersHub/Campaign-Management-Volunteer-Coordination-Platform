@@ -1,0 +1,131 @@
+/* ==========================================================================
+   CivicPulse — Design Tokens & Harmonized Botanical Forest + Marigold Palette
+   Light Theme: "Natural Evergreen, Warm Ivory & Sunlit Marigold"
+   Dark Theme:  "Deep Moss Night, Soft Leaf & Luminous Marigold"
+   ========================================================================== */
+
+:root,
+[data-theme="light"] {
+  color-scheme: light;
+
+  /* Core Surfaces (Warm organic ivory & soft sage-stone to flow naturally from hero) */
+  --bg-page: #faf9f4;
+  --bg-surface: #ffffff;
+  --bg-surface-soft: #eef3ee;
+  --bg-surface-elevated: #ffffff;
+  --bg-glass: rgba(255, 255, 255, 0.86);
+  --bg-glass-strong: rgba(255, 255, 255, 0.96);
+  --bg-pill-dock: rgba(255, 255, 255, 0.95);
+
+  /* Typography & Ink */
+  --text-primary: #13261c;
+  --text-secondary: #3f574a;
+  --text-muted: #687f72;
+  --text-on-accent: #ffffff;
+  --text-on-gold: #13261c;
+  --text-italic-accent: #184d37;
+
+  /* Brand Forest & Signature Marigold Yellow Accents */
+  --accent-primary: #184d37;
+  --accent-primary-hover: #113a29;
+  --accent-secondary: #22684b;
+  --accent-gold: #f5bc00;
+  --accent-gold-hover: #ffcb1f;
+  --accent-gold-soft: rgba(245, 188, 0, 0.36);
+  --accent-gold-glow: rgba(245, 188, 0, 0.55);
+  --accent-tint: rgba(24, 77, 55, 0.08);
+  --accent-tint-strong: rgba(24, 77, 55, 0.15);
+
+  /* Status & Civic Accents */
+  --status-live: #184d37;
+  --status-live-bg: rgba(24, 77, 55, 0.11);
+  --status-warm: #734c00;
+  --status-warm-bg: #ffefb0;
+
+  /* Borders & Dividers */
+  --border-hairline: rgba(24, 77, 55, 0.11);
+  --border-glass: rgba(255, 255, 255, 0.88);
+  --border-strong: rgba(24, 77, 55, 0.22);
+
+  /* Shadows */
+  --shadow-sm: 0 4px 16px rgba(15, 36, 25, 0.05);
+  --shadow-md: 0 12px 34px rgba(15, 36, 25, 0.08);
+  --shadow-lg: 0 24px 60px rgba(15, 36, 25, 0.13);
+  --shadow-pill: 0 10px 30px rgba(12, 30, 20, 0.12);
+
+  /* Closing CTA Banner */
+  --banner-bg: linear-gradient(135deg, #103324 0%, #184d37 56%, #22664a 100%);
+  --banner-text: #ffffff;
+  --banner-subtext: #d7e7dd;
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+
+  /* Core Surfaces (Deep natural forest-moss night) */
+  --bg-page: #09110d;
+  --bg-surface: #101c16;
+  --bg-surface-soft: #16261e;
+  --bg-surface-elevated: #1b2e25;
+  --bg-glass: rgba(16, 28, 22, 0.82);
+  --bg-glass-strong: rgba(20, 36, 28, 0.94);
+  --bg-pill-dock: rgba(16, 28, 22, 0.92);
+
+  /* Typography & Ink */
+  --text-primary: #f3f7f3;
+  --text-secondary: #c0d1c5;
+  --text-muted: #849c8e;
+  --text-on-accent: #091710;
+  --text-on-gold: #112218;
+  --text-italic-accent: #f7d943;
+
+  /* Brand Leaf & Signature Marigold Yellow Accents */
+  --accent-primary: #57c785;
+  --accent-primary-hover: #74db9e;
+  --accent-secondary: #68d391;
+  --accent-gold: #f7d943;
+  --accent-gold-hover: #ffe564;
+  --accent-gold-soft: rgba(247, 217, 67, 0.2);
+  --accent-gold-glow: rgba(247, 217, 67, 0.34);
+  --accent-tint: rgba(87, 199, 133, 0.12);
+  --accent-tint-strong: rgba(87, 199, 133, 0.22);
+
+  /* Status & Civic Accents */
+  --status-live: #68d391;
+  --status-live-bg: rgba(104, 211, 145, 0.15);
+  --status-warm: #f7d943;
+  --status-warm-bg: rgba(247, 217, 67, 0.17);
+
+  /* Borders & Dividers */
+  --border-hairline: rgba(192, 209, 197, 0.13);
+  --border-glass: rgba(192, 209, 197, 0.2);
+  --border-strong: rgba(192, 209, 197, 0.26);
+
+  /* Shadows */
+  --shadow-sm: 0 4px 18px rgba(0, 0, 0, 0.38);
+  --shadow-md: 0 14px 38px rgba(0, 0, 0, 0.48);
+  --shadow-lg: 0 28px 68px rgba(0, 0, 0, 0.62);
+  --shadow-pill: 0 10px 30px rgba(0, 0, 0, 0.52);
+
+  /* Closing CTA Banner */
+  --banner-bg: linear-gradient(135deg, #0d261b 0%, #153c2b 58%, #1d503a 100%);
+  --banner-text: #f3f7f3;
+  --banner-subtext: #c0d1c5;
+}
+
+/* Shared Typography & Spacing Tokens */
+:root {
+  --font-serif: "Playfair Display", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+
+  --radius-sm: 12px;
+  --radius-md: 18px;
+  --radius-lg: 26px;
+  --radius-xl: 34px;
+  --radius-pill: 999px;
+
+  --container-max: 1320px;
+  --transition-fast: 0.2s cubic-bezier(0.2, 0.8, 0.2, 1);
+  --transition-smooth: 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}

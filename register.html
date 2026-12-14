@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Create Account &mdash; CivicPulse &middot; Your Community Starts Here</title>
+  <link rel="icon" type="image/svg+xml" href="images/favicon.svg" />
+  <meta name="description" content="Join CivicPulse and become part of a community working towards meaningful civic change." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="css/themes.css" />
+  <link rel="stylesheet" href="css/style.css" />
+  <script>
+    (function () {
+      var saved = localStorage.getItem("civicpulse-theme");
+      if (saved === "dark" || saved === "light") {
+        document.documentElement.setAttribute("data-theme", saved);
+      }
+    })();
+  </script>
+</head>
+<body class="cp-auth-body is-register-page">
+  <!-- Minimal Clickable Top Logo Only (No Navbar, Links Home) -->
+  <header class="auth-top-brand">
+    <a href="index.html" class="brand-link" aria-label="CivicPulse Home">
+      <span class="brand-mark" aria-hidden="true">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
+          <circle cx="12" cy="6.2" r="2.4"/>
+          <path d="M6.8 19.2c0-2.9 2.3-5.2 5.2-5.2s5.2 2.3 5.2 5.2H6.8z"/>
+          <circle cx="5.2" cy="9.2" r="1.9"/>
+          <path d="M1.6 18.6c0-2.1 1.6-3.9 3.6-3.9.6 0 1.2.2 1.7.4-.6.9-1 2.2-1 3.5H1.6z"/>
+          <circle cx="18.8" cy="9.2" r="1.9"/>
+          <path d="M22.4 18.6h-4.3c0-1.3-.4-2.6-1-3.5.5-.2 1.1-.4 1.7-.4 2 0 3.6 1.8 3.6 3.9z"/>
+        </svg>
+      </span>
+      <span class="brand-divider" aria-hidden="true"></span>
+      <span class="brand-name">CivicPulse</span>
+    </a>
+    <span class="auth-tagline-pill is-dark-pill">Your Community Starts Here</span>
+  </header>
+
+  <main class="auth-stage-main">
+    <section class="auth-register-sheet" aria-labelledby="registerHeadline">
+      <!-- Expressive Bauhaus Forest Green Header Banner -->
+      <div class="reg-sheet-banner">
+        <div class="reg-bauhaus-ribbon" aria-hidden="true">
+          <span class="r-gold"></span>
+          <span class="r-sage"></span>
+          <span class="r-cream"></span>
+        </div>
+        <span class="auth-kicker-tag is-banner-tag">CREATE YOUR CIVICPULSE ACCOUNT</span>
+        <h1 id="registerHeadline" class="auth-display-title is-on-dark">There&rsquo;s a Place<br /><em>for You Here.</em></h1>
+        <p class="auth-lead-copy is-on-dark">
+          Join CivicPulse and become part of a community working towards meaningful change.
+        </p>
+      </div>
+
+      <div class="reg-sheet-body">
+        <!-- Dummy Social Sign-Up Buttons -->
+        <div class="auth-social-stack is-two-col">
+          <button type="button" class="auth-social-btn" data-dummy-oauth="Google" data-oauth-page="register">
+            <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
+              <path fill="#EA4335" d="M12 10.2v3.9h5.5c-.24 1.27-.97 2.35-2.06 3.07l3.33 2.58c1.94-1.79 3.06-4.43 3.06-7.55 0-.72-.06-1.42-.19-2.09H12z"/>
+              <path fill="#34A853" d="M12 22c2.77 0 5.1-.92 6.8-2.49l-3.33-2.58c-.92.62-2.1.99-3.47.99-2.67 0-4.94-1.8-5.75-4.23H2.8v2.66C4.49 19.72 7.97 22 12 22z"/>
+              <path fill="#4A90E2" d="M6.25 13.69c-.21-.62-.33-1.29-.33-1.99s.12-1.37.33-1.99V7.05H2.8A10 10 0 0 0 2 11.7c0 1.61.39 3.13 1.07 4.48l3.18-2.49z"/>
+              <path fill="#FBBC05" d="M12 5.48c1.51 0 2.86.52 3.93 1.54l2.94-2.94C17.09 2.43 14.77 1.4 12 1.4 7.97 1.4 4.49 3.68 2.8 7.05l3.45 2.66C7.06 7.28 9.33 5.48 12 5.48z"/>
+            </svg>
+            <span>Continue with Google</span>
+          </button>
+
+          <button type="button" class="auth-social-btn" data-dummy-oauth="Apple" data-oauth-page="register">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M16.365 1.43c0 1.14-.493 2.27-1.177 3.08-.744.9-1.99 1.57-2.987 1.57-.12 0-.23-.02-.3-.03-.01-.06-.04-.22-.04-.39 0-1.15.572-2.27 1.206-2.98.804-.94 2.142-1.64 3.248-1.68.03.13.05.28.05.43zm4.565 15.71c-.03.07-.463 1.58-1.518 3.12-.945 1.34-1.94 2.71-3.43 2.71-1.517 0-1.9-.88-3.63-.88-1.698 0-2.302.91-3.67.91-1.377 0-2.332-1.26-3.428-2.8-1.287-1.82-2.323-4.63-2.323-7.28 0-4.28 2.797-6.55 5.552-6.55 1.448 0 2.675.95 3.6.95.865 0 2.222-1.01 3.902-1.01.613 0 2.886.06 4.374 2.19-.13.09-2.383 1.37-2.383 4.19 0 3.26 2.854 4.42 2.955 4.45z"/>
+            </svg>
+            <span>Continue with Apple</span>
+          </button>
+        </div>
+
+        <div class="auth-or-divider" aria-hidden="true">
+          <span>or create account in 2 steps</span>
+        </div>
+
+        <!-- Two-Stage Progress Header -->
+        <div class="reg-progress-head" id="regProgressHeader">
+          <div class="reg-step-meta">
+            <strong id="regStepBadge">Step 1 of 2</strong>
+            <span id="regStepCaption">Let&rsquo;s get to know you</span>
+          </div>
+          <div class="reg-step-bars" aria-hidden="true">
+            <span class="reg-bar-seg is-filled" id="regBar1"></span>
+            <span class="reg-bar-seg" id="regBar2"></span>
+          </div>
+        </div>
+
+        <!-- Dummy Registration Success View -->
+        <div class="auth-demo-success" id="registerSuccessState" role="status" aria-live="polite">
+          <span class="auth-success-check" aria-hidden="true">&#10003;</span>
+          <h2>Welcome to CivicPulse!</h2>
+          <p id="registerSuccessCopy">Your demo CivicPulse account has been created.</p>
+          <div class="auth-success-actions">
+            <a href="login.html" class="auth-primary-btn">Proceed to Sign In &rarr;</a>
+            <a href="index.html" class="auth-ghost-btn">Return to Homepage</a>
+          </div>
+        </div>
+
+        <!-- Two-Stage Interactive Registration Form -->
+        <form id="civicRegisterForm" novalidate>
+          <!-- STEP 1 OF 2 -->
+          <div class="reg-step-pane is-active" id="regStep1">
+            <p class="reg-stage-subtitle">Start with your basic account information.</p>
+
+            <div class="reg-fields-stack">
+              <label class="auth-field">
+                <span>Full Name</span>
+                <input type="text" id="regFullName" class="auth-input" required placeholder="e.g. Ananya Krishnan" />
+              </label>
+
+              <label class="auth-field">
+                <span>Email Address</span>
+                <input type="email" id="regEmail" class="auth-input" required placeholder="you@domain.org" />
+              </label>
+
+              <label class="auth-field">
+                <span>Phone Number</span>
+                <input type="tel" id="regPhone" class="auth-input" required placeholder="+91 98400 00000" />
+              </label>
+            </div>
+
+            <button type="button" class="auth-primary-btn" id="regContinueBtn" style="margin-top:18px;">
+              <span>Continue</span>
+              <span aria-hidden="true">&rarr;</span>
+            </button>
+          </div>
+
+          <!-- STEP 2 OF 2 -->
+          <div class="reg-step-pane" id="regStep2">
+            <p class="reg-stage-subtitle">Tell us your civic interest and secure your password.</p>
+
+            <div class="reg-fields-stack">
+              <div class="reg-two-col">
+                <label class="auth-field">
+                  <span>Area of Interest</span>
+                  <select id="regInterest" class="auth-input" required>
+                    <option value="Community Campaigns">Community Campaigns</option>
+                    <option value="Public Awareness">Public Awareness</option>
+                    <option value="Education Initiatives">Education Initiatives</option>
+                    <option value="Environmental Activities">Environmental Activities</option>
+                    <option value="Community Events">Community Events</option>
+                  </select>
+                </label>
+
+                <label class="auth-field">
+                  <span>Location</span>
+                  <input type="text" id="regLocation" class="auth-input" required placeholder="e.g. Chennai, Ward 113" />
+                </label>
+              </div>
+
+              <label class="auth-field">
+                <span>Password</span>
+                <div class="auth-pass-wrap">
+                  <input type="password" id="regPassword" class="auth-input" required placeholder="Create a strong password" />
+                  <button type="button" class="auth-eye-btn" data-toggle-password="regPassword" aria-label="Show password">
+                    <svg class="eye-open" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+                    <svg class="eye-closed" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9.88 9.88a3 3 0 1 0 4.24 4.24"/><path d="M10.73 5.08A10.43 10.43 0 0 1 12 5c7 0 10 7 10 7a13.16 13.16 0 0 1-1.67 2.68"/><path d="M6.61 6.61A13.526 13.526 0 0 0 2 12s3 7 10 7a9.74 9.74 0 0 0 5.39-1.61"/><line x1="2" x2="22" y1="2" y2="22"/></svg>
+                  </button>
+                </div>
+              </label>
+
+              <label class="auth-field">
+                <span>Confirm Password</span>
+                <div class="auth-pass-wrap">
+                  <input type="password" id="regConfirmPassword" class="auth-input" required placeholder="Re-enter your password" />
+                  <button type="button" class="auth-eye-btn" data-toggle-password="regConfirmPassword" aria-label="Show password">
+                    <svg class="eye-open" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+                    <svg class="eye-closed" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9.88 9.88a3 3 0 1 0 4.24 4.24"/><path d="M10.73 5.08A10.43 10.43 0 0 1 12 5c7 0 10 7 10 7a13.16 13.16 0 0 1-1.67 2.68"/><path d="M6.61 6.61A13.526 13.526 0 0 0 2 12s3 7 10 7a9.74 9.74 0 0 0 5.39-1.61"/><line x1="2" x2="22" y1="2" y2="22"/></svg>
+                  </button>
+                </div>
+              </label>
+            </div>
+
+            <div class="reg-step2-actions">
+              <button type="button" class="auth-ghost-btn" id="regBackBtn">&larr; Back</button>
+              <button type="submit" class="auth-primary-btn">
+                <span>Create My Account</span>
+                <span aria-hidden="true">&rarr;</span>
+              </button>
+            </div>
+          </div>
+        </form>
+
+        <div class="auth-switch-foot">
+          <span>Already registered?</span>
+          <a href="login.html">Sign In.</a>
+        </div>
+
+        <p class="reg-demo-disclaimer">
+          Illustrative community member account flow &mdash; separate from <a href="volunteer.html#volunteer-registration">volunteer activity registration</a>.
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="js/framer-motion.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,961 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact &amp; Public Coordination Hub &mdash; CivicPulse</title>
+  <link rel="icon" type="image/svg+xml" href="images/favicon.svg" />
+  <meta
+    name="description"
+    content="Reach the CivicPulse coordination desk, locate regional ward offices on our live map, explore drop-in citizen hours, or partner with community programs."
+  />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link
+    rel="stylesheet"
+    href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+    crossorigin=""
+  />
+
+  <!-- Prevent theme flash on load -->
+  <script>
+    (function () {
+      var saved = localStorage.getItem("civicpulse-theme");
+      var preferred = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      document.documentElement.setAttribute("data-theme", saved || preferred);
+    })();
+  </script>
+
+  <link rel="stylesheet" href="css/themes.css" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <!-- =======================================================================
+       FLOATING NAVBAR (Shared & Consistent Across CivicPulse)
+       ======================================================================= -->
+  <header class="site-header is-scrolled" id="siteHeader">
+    <nav class="navbar-inner" aria-label="Primary Navigation">
+      <a href="index.html" class="brand-link" aria-label="CivicPulse Home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
+            <circle cx="12" cy="6.2" r="2.4"/>
+            <path d="M6.8 19.2c0-2.9 2.3-5.2 5.2-5.2s5.2 2.3 5.2 5.2H6.8z"/>
+            <circle cx="5.2" cy="9.2" r="1.9"/>
+            <path d="M1.6 18.6c0-2.1 1.6-3.9 3.6-3.9.6 0 1.2.2 1.7.4-.6.9-1 2.2-1 3.5H1.6z"/>
+            <circle cx="18.8" cy="9.2" r="1.9"/>
+            <path d="M22.4 18.6h-4.3c0-1.3-.4-2.6-1-3.5.5-.2 1.1-.4 1.7-.4 2 0 3.6 1.8 3.6 3.9z"/>
+          </svg>
+        </span>
+        <span class="brand-divider" aria-hidden="true"></span>
+        <span class="brand-name">CivicPulse</span>
+      </a>
+
+      <div class="nav-pill-dock" role="navigation" aria-label="Main Sections">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="about.html" class="nav-link">About</a>
+        <a href="campaigns.html" class="nav-link">Campaigns</a>
+        <a href="volunteer.html" class="nav-link">Volunteer</a>
+        <a href="events.html" class="nav-link">Events</a>
+        <a href="initiatives.html" class="nav-link">Initiatives</a>
+        <a href="news.html" class="nav-link">News</a>
+        <a href="contact.html" class="nav-link active" aria-current="page">Contact</a>
+      </div>
+
+      <div class="nav-actions">
+        <button type="button" class="icon-circle-btn theme-toggle-btn" id="themeToggle" aria-label="Toggle dark and light theme" title="Switch Light / Dark Theme">
+          <svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" /></svg>
+          <svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4" /><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" /></svg>
+        </button>
+
+        <div class="profile-menu-wrap">
+          <button type="button" class="icon-circle-btn" id="profileToggle" aria-haspopup="true" aria-expanded="false" aria-label="Account and Dashboard Menu" title="Account &amp; Dashboards">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2" /><circle cx="12" cy="7" r="4" /></svg>
+          </button>
+          <div class="profile-dropdown" id="profileDropdown" role="menu">
+            <div class="profile-dropdown-header">
+              <div class="profile-dropdown-title">CivicPulse Portal</div>
+              <div class="profile-dropdown-sub">Access Accounts &amp; Tools</div>
+            </div>
+            <a href="login.html" class="dropdown-item" role="menuitem"><span class="dropdown-item-left">Login</span></a>
+            <a href="register.html" class="dropdown-item" role="menuitem"><span class="dropdown-item-left">Register</span></a>
+            <div class="dropdown-divider"></div>
+            <button type="button" class="dropdown-item" role="menuitem" data-jump-dashboard="admin"><span class="dropdown-item-left">Admin Dashboard</span><span class="dropdown-badge">Lead</span></button>
+            <button type="button" class="dropdown-item" role="menuitem" data-jump-dashboard="user"><span class="dropdown-item-left">User Dashboard</span><span class="dropdown-badge">Vol</span></button>
+          </div>
+        </div>
+
+        <a href="#contact-workspace" class="btn-pill nav-cta-btn">
+          <span>Message Desk</span>
+          <span class="btn-pill-arrow" aria-hidden="true">&darr;</span>
+        </a>
+
+        <button type="button" class="icon-circle-btn mobile-menu-btn" id="mobileMenuBtn" aria-label="Open menu">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="4" x2="20" y1="7" y2="7"/><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="17" y2="17"/></svg>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <div class="mobile-drawer" id="mobileDrawer" aria-hidden="true">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+      <span class="brand-name" style="color:var(--text-primary);">CivicPulse</span>
+      <button type="button" class="icon-circle-btn" id="closeMobileDrawer" aria-label="Close menu">&times;</button>
+    </div>
+    <a href="index.html" class="nav-link">Home</a>
+    <a href="about.html" class="nav-link">About</a>
+    <a href="campaigns.html" class="nav-link">Campaigns</a>
+    <a href="volunteer.html" class="nav-link">Volunteer</a>
+    <a href="events.html" class="nav-link">Events</a>
+    <a href="initiatives.html" class="nav-link">Initiatives</a>
+    <a href="news.html" class="nav-link">News</a>
+    <a href="contact.html" class="nav-link active">Contact</a>
+    <hr style="border:none;border-top:1px solid var(--border-hairline);margin:8px 0;" />
+    <a href="volunteer.html#volunteer-registration" class="btn-pill" style="width:100%;justify-content:space-between;">
+      <span>Become a Volunteer</span>
+      <span class="btn-pill-arrow">&rarr;</span>
+    </a>
+  </div>
+
+  <main class="contact-hub-main">
+    <!-- =====================================================================
+         01. CONTACT HERO - EDITORIAL HEADLINE, 3 QUICK CARDS & OVERLAPPING FORM
+         ===================================================================== -->
+    <section class="contact-stage-hero" id="contact-hero">
+      <div class="container contact-stage-inner">
+        <div class="contact-stage-grid">
+          <!-- Left Editorial Column + 3 Contact Quick-Access Glass Cards -->
+          <div class="contact-stage-left">
+            <div class="contact-stage-eyebrow">
+              <span class="hero-gold-dash" aria-hidden="true"></span>
+              <span>GET IN TOUCH &middot; PUBLIC ENQUIRIES &amp; COORDINATION</span>
+            </div>
+
+            <h1 class="contact-stage-headline">
+              Let&rsquo;s build<br />
+              <em>change together.</em>
+            </h1>
+
+            <p class="contact-stage-sub">
+              Have questions about campaigns, volunteer coordination, or community initiatives? Reach out to our team, ward coordinators, or local Chennai hubs today.
+            </p>
+
+            <!-- 3 Frosted Quick Contact Cards -->
+            <div class="contact-hero-trio">
+              <a href="tel:+914428154900" class="contact-trio-card">
+                <span class="trio-icon-box" aria-hidden="true">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                </span>
+                <strong>Direct Helpline</strong>
+                <span class="trio-val">+91 44 2815 4900</span>
+                <span class="trio-chip">Mon&ndash;Fri, 9am&ndash;6pm</span>
+              </a>
+
+              <a href="mailto:hello@civicpulse.org" class="contact-trio-card">
+                <span class="trio-icon-box" aria-hidden="true">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+                </span>
+                <strong>General &amp; Press Desk</strong>
+                <span class="trio-val">hello@civicpulse.org</span>
+                <span class="trio-chip">Response &lt; 24h</span>
+              </a>
+
+              <a href="#contact-workspace" class="contact-trio-card">
+                <span class="trio-icon-box" aria-hidden="true">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                </span>
+                <strong>Chennai Central Hub</strong>
+                <span class="trio-val">240 Anna Salai, Suite 4B</span>
+                <span class="trio-chip">Ward 113 HQ</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Right Coordinator Team Photo + Overlapping Send Us a Message Card -->
+          <div class="contact-stage-visual">
+            <figure class="contact-photo-box">
+              <img
+                src="images/hero-volunteers.jpg"
+                alt="CivicPulse coordinators assisting residents around an outdoor consultation table"
+              />
+            </figure>
+
+            <!-- Overlapping Frosted Message Workspace Form -->
+            <form class="contact-hero-form-card" id="contactHeroQuickForm">
+              <div class="contact-hf-head">
+                <h2>Send Us a Message</h2>
+                <p>We typically respond within a few hours</p>
+              </div>
+
+              <div class="contact-hf-fields">
+                <input type="text" id="contactHeroName" class="contact-hf-input" placeholder="Full Name" aria-label="Full Name" required />
+                <input type="email" id="contactHeroEmail" class="contact-hf-input" placeholder="Email Address" aria-label="Email Address" required />
+                <select id="contactHeroTopic" class="contact-hf-input" aria-label="Select Topic" required>
+                  <option value="" disabled selected>Topic (e.g., Volunteer Coordination, Campaign Inquiry, General Support)</option>
+                  <option value="Volunteer Enquiries">Volunteer Coordination</option>
+                  <option value="Campaign Enquiries">Campaign Inquiry</option>
+                  <option value="Partnerships">Institutional Partnership</option>
+                  <option value="General Enquiries">General &amp; Press Support</option>
+                </select>
+                <textarea id="contactHeroMessage" class="contact-hf-input contact-hf-area" rows="3" placeholder="Your Message" aria-label="Your Message" required></textarea>
+              </div>
+
+              <button type="submit" class="contact-hf-submit">
+                <span>Send Message</span>
+                <span aria-hidden="true">&rarr;</span>
+              </button>
+            </form>
+
+            <!-- Metallic Gold Connect-Collaborate-Serve Stamp -->
+            <div class="hero-circle-stamp contact-stage-coin" aria-label="Connect, Collaborate, Serve">
+              <svg viewBox="0 0 120 120" class="hero-stamp-svg">
+                <defs>
+                  <linearGradient id="contactCoinGrad" x1="0" y1="0" x2="120" y2="120" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="#ffe78a"/>
+                    <stop offset="52%" stop-color="#f5bc00"/>
+                    <stop offset="100%" stop-color="#c99100"/>
+                  </linearGradient>
+                  <path id="contactStampCircle" d="M 60, 60 m -41, 0 a 41,41 0 1,1 82,0 a 41,41 0 1,1 -82,0" />
+                </defs>
+                <circle cx="60" cy="60" r="57" fill="url(#contactCoinGrad)" stroke="#123a29" stroke-width="3" />
+                <circle cx="60" cy="60" r="30" fill="rgba(255, 255, 255, 0.16)" stroke="#123a29" stroke-width="1.2" opacity="0.55" />
+                <text fill="#112b1f" font-size="9.5" font-weight="800" font-family="Plus Jakarta Sans, sans-serif" letter-spacing="1.15">
+                  <textPath href="#contactStampCircle" startOffset="2%">CONNECT &bull; COLLABORATE &bull; SERVE &bull;</textPath>
+                </text>
+                <g transform="translate(42, 43)" fill="#123a29">
+                  <circle cx="18" cy="11" r="4.5" />
+                  <path d="M10 26c0-4.4 3.6-8 8-8s8 3.6 8 8" />
+                  <circle cx="7" cy="13.5" r="3.4" />
+                  <path d="M1 26c0-3.2 2.6-5.8 6-5.8" />
+                  <circle cx="29" cy="13.5" r="3.4" />
+                  <path d="M35 26c0-3.2-2.6-5.8-6-5.8" />
+                </g>
+              </svg>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         02. CHOOSE YOUR CONNECTION - DIRECT DEPARTMENT ROUTING
+         ===================================================================== -->
+    <section class="section-pad contact-paths-section" id="connection-paths">
+      <div class="container">
+        <div class="events-section-intro">
+          <div>
+            <span class="eyebrow"><span class="eyebrow-dot"></span> 02 &middot; Direct Desk Routing</span>
+            <h2 class="section-title">Choose Your <em>Connection Desk.</em></h2>
+          </div>
+          <p class="events-intro-note">
+            Select a coordination channel below to pre-configure the message workspace with the right department lead and expected turnaround time.
+          </p>
+        </div>
+
+        <div class="contact-paths-grid">
+          <button type="button" class="conn-path-card is-gold" data-pick-enquiry="Volunteer Enquiries">
+            <div class="conn-card-top">
+              <span class="conn-icon-badge" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+              </span>
+              <span class="conn-sla-chip">SLA: &lt; 12 hrs</span>
+            </div>
+            <h3>Volunteer Enquiries</h3>
+            <p>Weekly neighborhood shifts, youth civic service hours, team orientation dates, and accessibility requests.</p>
+            <span class="conn-cta-link">Route to Volunteer Desk &#8599;</span>
+          </button>
+
+          <button type="button" class="conn-path-card is-forest" data-pick-enquiry="Campaign Enquiries">
+            <div class="conn-card-top">
+              <span class="conn-icon-badge" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m3 11 18-5v12L3 14v-3z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/></svg>
+              </span>
+              <span class="conn-sla-chip">SLA: &lt; 24 hrs</span>
+            </div>
+            <h3>Campaign Enquiries</h3>
+            <p>Active ward drives, printed canvassing kits, petition verification logs, and block captain coordination.</p>
+            <span class="conn-cta-link">Route to Campaign Ops &#8599;</span>
+          </button>
+
+          <button type="button" class="conn-path-card is-cream" data-pick-enquiry="Partnerships">
+            <div class="conn-card-top">
+              <span class="conn-icon-badge" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg>
+              </span>
+              <span class="conn-sla-chip">SLA: 1&ndash;2 Days</span>
+            </div>
+            <h3>Institutional Partnerships</h3>
+            <p>Library venues, public school alliances, community clinics, and municipal working group proposals.</p>
+            <span class="conn-cta-link">Route to Alliances Team &#8599;</span>
+          </button>
+
+          <button type="button" class="conn-path-card is-emerald" data-pick-enquiry="General Enquiries">
+            <div class="conn-card-top">
+              <span class="conn-icon-badge" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+              </span>
+              <span class="conn-sla-chip">SLA: Same Day</span>
+            </div>
+            <h3>Press &amp; General Support</h3>
+            <p>Media requests, town hall accessibility accommodations, citizen feedback, and official public records.</p>
+            <span class="conn-cta-link">Route to Public Desk &#8599;</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         03. SEND US A MESSAGE & INTEGRATED ORIGINAL LIVE MAP WORKSPACE
+         ===================================================================== -->
+    <section class="section-pad contact-integrated-section" id="contact-workspace">
+      <div class="container">
+        <div class="events-section-intro" style="margin-bottom:28px;">
+          <div>
+            <span class="eyebrow"><span class="eyebrow-dot"></span> 03 &middot; Message &amp; Location Workspace</span>
+            <h2 class="section-title">Send Us a Message &amp; <em>Locate Our Hubs.</em></h2>
+          </div>
+          <p class="events-intro-note">
+            Write directly to any department while exploring live street directions across all four CivicPulse drop-in centers.
+          </p>
+        </div>
+
+        <div class="contact-workspace-grid">
+          <!-- LEFT: Integrated Message Form -->
+          <div class="conversation-desk-card">
+            <div class="desk-top-banner">
+              <div>
+                <span class="desk-kicker">OFFICIAL COORDINATION DESK</span>
+                <h3>Direct Citizen &amp; Partner Message</h3>
+              </div>
+              <span class="desk-status-pill">
+                <span class="desk-live-dot" aria-hidden="true"></span>
+                Desk Online &middot; Mon&ndash;Sat
+              </span>
+            </div>
+
+            <!-- Success Confirmation Overlay Panel -->
+            <div class="desk-success-panel" id="contactDeskSuccess">
+              <div class="desk-success-icon" aria-hidden="true">
+                <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><polyline points="20 6 9 17 4 12"/></svg>
+              </div>
+              <h3>Message Logged &amp; Routed!</h3>
+              <p id="contactDeskSuccessText">
+                Thank you for reaching out. Your ticket reference ID has been assigned to your selected ward coordinator.
+              </p>
+              <button type="button" class="btn-outline-pill events-btn-cream" id="resetContactDeskBtn" style="margin:6px auto 0;">
+                Send Another Inquiry
+              </button>
+            </div>
+
+            <form class="conversation-desk-form" id="conversationDeskForm">
+              <div class="desk-form-row">
+                <label class="desk-field">
+                  <span>Full Name *</span>
+                  <input type="text" id="deskFullName" class="desk-input" required placeholder="e.g. Ananya Krishnan" />
+                </label>
+
+                <label class="desk-field">
+                  <span>Email Address *</span>
+                  <input type="email" id="deskEmail" class="desk-input" required placeholder="you@domain.org" />
+                </label>
+              </div>
+
+              <div class="desk-form-row">
+                <label class="desk-field">
+                  <span>Phone (Optional)</span>
+                  <input type="tel" id="deskPhone" class="desk-input" placeholder="+91 98400 00000" />
+                </label>
+
+                <label class="desk-field">
+                  <span>Target Chennai Hub / Ward</span>
+                  <select id="contactWardHub" class="desk-input">
+                    <option value="central-hq">Chennai HQ &middot; Anna Salai (Ward 113)</option>
+                    <option value="mylapore-ward125">Marina &amp; Mylapore &middot; Ward 125</option>
+                    <option value="annanagar-ward101">Anna Nagar West &middot; Ward 101</option>
+                    <option value="adyar-ward172">Adyar &amp; Velachery &middot; Ward 172</option>
+                  </select>
+                </label>
+              </div>
+
+              <div class="desk-form-row">
+                <label class="desk-field">
+                  <span>Enquiry Type *</span>
+                  <select id="contactEnquiryType" class="desk-input">
+                    <option value="Volunteer Enquiries">Volunteer Enquiries</option>
+                    <option value="Campaign Enquiries">Campaign Enquiries</option>
+                    <option value="Partnerships">Partnerships</option>
+                    <option value="General Enquiries">General Enquiries</option>
+                  </select>
+                </label>
+
+                <label class="desk-field">
+                  <span>Subject *</span>
+                  <input type="text" id="deskSubject" class="desk-input" required placeholder="Topic of your enquiry" />
+                </label>
+              </div>
+
+              <label class="desk-field">
+                <span>Your Message *</span>
+                <textarea id="deskMessage" class="desk-input desk-textarea" rows="4" required placeholder="Share your question, ward suggestion, venue request, or campaign collaboration details..."></textarea>
+              </label>
+
+              <label class="desk-consent-check">
+                <input type="checkbox" id="deskPriorityCallback" />
+                <span>Request callback or accessibility assistance (ASL / multilingual support)</span>
+              </label>
+
+              <div class="desk-submit-row">
+                <span class="desk-response-note">Assigned an instant CP-XXXX tracking reference</span>
+                <button type="submit" class="btn-pill hero-btn-gold" id="contactDeskSubmitBtn">
+                  <span>Send Your Message</span>
+                  <span class="btn-pill-arrow" aria-hidden="true">&#8599;</span>
+                </button>
+              </div>
+            </form>
+          </div>
+
+          <!-- RIGHT: Integrated Original Live Interactive Map + Hub Telemetry -->
+          <aside class="integrated-map-panel" aria-label="Integrated CivicPulse Office Locations Map">
+            <div class="map-toolbar-header">
+              <div>
+                <span class="desk-kicker">CHENNAI INTERACTIVE STREET MAP</span>
+                <strong id="activeHubLabel" class="active-hub-title">Chennai Central HQ &middot; 240 Anna Salai</strong>
+              </div>
+
+              <div class="map-engine-tabs" role="tablist" aria-label="Switch map view">
+                <button type="button" class="map-engine-tab is-active" data-map-engine="leaflet" role="tab" aria-selected="true">Interactive Pins</button>
+                <button type="button" class="map-engine-tab" data-map-engine="google" role="tab" aria-selected="false">Google Maps</button>
+              </div>
+            </div>
+
+            <!-- Interactive Chennai Hub Selector Pills -->
+            <div class="map-hub-pills" role="group" aria-label="Select Chennai CivicPulse Hub">
+              <button type="button" class="map-hub-chip is-active" data-hub-id="central-hq">Anna Salai HQ</button>
+              <button type="button" class="map-hub-chip" data-hub-id="mylapore-ward125">Mylapore &middot; Ward 125</button>
+              <button type="button" class="map-hub-chip" data-hub-id="annanagar-ward101">Anna Nagar &middot; Ward 101</button>
+              <button type="button" class="map-hub-chip" data-hub-id="adyar-ward172">Adyar &middot; Ward 172</button>
+            </div>
+
+            <!-- Live Map Viewport (Chennai Street Map + Toggleable Google Maps) -->
+            <div class="live-map-viewport">
+              <div id="civicPulseLiveMap" class="civic-leaflet-canvas" aria-label="Interactive Chennai street map showing CivicPulse Ward Hubs"></div>
+              <iframe
+                id="civicPulseGoogleFrame"
+                class="civic-google-iframe"
+                title="CivicPulse Chennai Google Maps Location"
+                src="https://maps.google.com/maps?q=Chennai,+Tamil+Nadu&ll=13.0604,80.2528&z=14&output=embed"
+                loading="lazy"
+                referrerpolicy="no-referrer-when-downgrade"
+              ></iframe>
+            </div>
+
+            <!-- Synchronized Active Chennai Hub Details Card -->
+            <div class="hub-live-details">
+              <div class="hub-detail-grid">
+                <div>
+                  <small>STREET ADDRESS</small>
+                  <strong id="hubAddressOut">240 Anna Salai, Thousand Lights, Chennai 600006</strong>
+                </div>
+                <div>
+                  <small>DROP-IN OFFICE HOURS</small>
+                  <strong id="hubHoursOut">Mon&ndash;Fri 9:00 AM&ndash;6:30 PM &middot; Sat 10:00 AM&ndash;2:00 PM</strong>
+                </div>
+                <div>
+                  <small>TRANSIT &amp; METRO ACCESS</small>
+                  <strong id="hubTransitOut">Thousand Lights Metro (3 min walk) &middot; Step-Free Entry</strong>
+                </div>
+                <div>
+                  <small>DESK PHONE &amp; COORDINATOR</small>
+                  <strong id="hubPhoneOut">+91 44 2815 4900 &middot; Kavitha Ramanathan (HQ Lead)</strong>
+                </div>
+              </div>
+
+              <div class="hub-map-actions">
+                <a
+                  id="hubGoogleMapsLink"
+                  href="https://www.google.com/maps/search/?api=1&query=13.0604,80.2528"
+                  target="_blank"
+                  rel="noopener"
+                  class="btn-pill hero-btn-gold"
+                >
+                  <span>Open Chennai Map Directions</span>
+                  <span class="btn-pill-arrow" aria-hidden="true">&#8599;</span>
+                </a>
+                <button type="button" id="hubDirectionsBtn" class="btn-outline-pill events-btn-cream">
+                  Metro &amp; Bus Guide
+                </button>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         04. REGIONAL WARD LIAISON DIRECTORY (NEW PROFESSIONAL SECTION)
+         ===================================================================== -->
+    <section class="section-pad contact-ward-dir-section" id="ward-desks">
+      <div class="container">
+        <div class="events-section-intro">
+          <div>
+            <span class="eyebrow"><span class="eyebrow-dot"></span> 04 &middot; Neighborhood Presence</span>
+            <h2 class="section-title">Regional Ward <em>Liaison Directory.</em></h2>
+          </div>
+          <p class="events-intro-note">
+            Every ward desk operates independently for local walk-ins while staying synced to the central CivicPulse platform. Click any card to locate on the map.
+          </p>
+        </div>
+
+        <div class="ward-liaison-grid">
+          <article class="ward-liaison-card">
+            <div class="ward-card-head">
+              <img src="images/person-leadership.jpg" alt="Kavitha Ramanathan, Chennai Central HQ Lead" class="ward-lead-avatar" />
+              <div>
+                <span class="ward-badge-tag">ANNA SALAI HQ &middot; WARD 113</span>
+                <h3>Kavitha Ramanathan</h3>
+                <small>Chennai Director of Coordination</small>
+              </div>
+            </div>
+            <ul class="ward-spec-list">
+              <li><strong>Address:</strong> 240 Anna Salai, Thousand Lights, Chennai</li>
+              <li><strong>Direct Email:</strong> <a href="mailto:chennaihq@civicpulse.org">chennaihq@civicpulse.org</a></li>
+              <li><strong>Desk Hours:</strong> Mon&ndash;Sat &middot; 9:00 AM &ndash; 6:30 PM</li>
+            </ul>
+            <button type="button" class="ward-locate-btn" data-focus-hub="central-hq">Focus on Chennai Map &amp; Message &rarr;</button>
+          </article>
+
+          <article class="ward-liaison-card">
+            <div class="ward-card-head">
+              <img src="images/person-campaign.jpg" alt="Arjun Subramanian, Mylapore Ward 125 Lead" class="ward-lead-avatar" />
+              <div>
+                <span class="ward-badge-tag">MYLAPORE &middot; WARD 125</span>
+                <h3>Arjun Subramanian</h3>
+                <small>Coastal Cleanups &amp; Transit Liaison</small>
+              </div>
+            </div>
+            <ul class="ward-spec-list">
+              <li><strong>Address:</strong> 88 Kamarajar Salai, Mylapore, Chennai</li>
+              <li><strong>Direct Email:</strong> <a href="mailto:mylapore@civicpulse.org">mylapore@civicpulse.org</a></li>
+              <li><strong>Desk Hours:</strong> Tue&ndash;Sat &middot; 10:00 AM &ndash; 5:30 PM</li>
+            </ul>
+            <button type="button" class="ward-locate-btn" data-focus-hub="mylapore-ward125">Focus on Chennai Map &amp; Message &rarr;</button>
+          </article>
+
+          <article class="ward-liaison-card">
+            <div class="ward-card-head">
+              <img src="images/person-volunteer.jpg" alt="Priya Nair, Anna Nagar Ward 101 Lead" class="ward-lead-avatar" />
+              <div>
+                <span class="ward-badge-tag">ANNA NAGAR &middot; WARD 101</span>
+                <h3>Priya Nair</h3>
+                <small>Health &amp; Library Outreach Lead</small>
+              </div>
+            </div>
+            <ul class="ward-spec-list">
+              <li><strong>Address:</strong> 415 2nd Avenue, Anna Nagar, Chennai</li>
+              <li><strong>Direct Email:</strong> <a href="mailto:annanagar@civicpulse.org">annanagar@civicpulse.org</a></li>
+              <li><strong>Desk Hours:</strong> Mon&ndash;Fri &middot; 9:30 AM &ndash; 6:00 PM</li>
+            </ul>
+            <button type="button" class="ward-locate-btn" data-focus-hub="annanagar-ward101">Focus on Chennai Map &amp; Message &rarr;</button>
+          </article>
+
+          <article class="ward-liaison-card">
+            <div class="ward-card-head">
+              <img src="images/person-representative.jpg" alt="Karthik Venkataraman, Adyar Ward 172 Lead" class="ward-lead-avatar" />
+              <div>
+                <span class="ward-badge-tag">ADYAR &middot; WARD 172</span>
+                <h3>Karthik Venkataraman</h3>
+                <small>Youth &amp; Assembly Representative</small>
+              </div>
+            </div>
+            <ul class="ward-spec-list">
+              <li><strong>Address:</strong> 120 Sardar Patel Rd, Adyar, Chennai</li>
+              <li><strong>Direct Email:</strong> <a href="mailto:adyar@civicpulse.org">adyar@civicpulse.org</a></li>
+              <li><strong>Desk Hours:</strong> Wed&ndash;Sun &middot; 10:00 AM &ndash; 5:00 PM</li>
+            </ul>
+            <button type="button" class="ward-locate-btn" data-focus-hub="adyar-ward172">Focus on Chennai Map &amp; Message &rarr;</button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         05. PUBLIC RESPONSE CHARTER & INTAKE PIPELINE (NEW PROFESSIONAL SECTION)
+         ===================================================================== -->
+    <section class="section-pad contact-charter-section" id="response-charter">
+      <div class="container">
+        <div class="section-header-center">
+          <span class="eyebrow"><span class="eyebrow-dot"></span> 05 &middot; Accountability &amp; Service Standards</span>
+          <h2 class="section-title">How Every Message Moves <em>Through CivicPulse.</em></h2>
+          <p class="section-subtitle">Transparent timelines and zero black-hole inboxes. Every citizen enquiry receives an auditable tracking number and clear next action.</p>
+        </div>
+
+        <div class="charter-pipeline-grid">
+          <article class="charter-step-card">
+            <span class="charter-step-num">01</span>
+            <h3>Ticket Logged &amp; Routed</h3>
+            <p>Your inquiry receives a live `CP-XXXX` reference ID and routes immediately to your chosen ward desk without generic auto-responders.</p>
+            <span class="charter-sla-pill">Instant Receipt</span>
+          </article>
+
+          <article class="charter-step-card">
+            <span class="charter-step-num">02</span>
+            <h3>Coordinator Review</h3>
+            <p>Each morning at 8:30 AM, ward captains triage active requests by community priority, event urgency, and language needs.</p>
+            <span class="charter-sla-pill">Under 12 Hours</span>
+          </article>
+
+          <article class="charter-step-card">
+            <span class="charter-step-num">03</span>
+            <h3>Direct Action or Callback</h3>
+            <p>Volunteers receive onboarding shifts, partners receive briefing packets, and residents get named contacts for follow-up.</p>
+            <span class="charter-sla-pill">Named Liaison</span>
+          </article>
+
+          <article class="charter-step-card">
+            <span class="charter-step-num">04</span>
+            <h3>Assembly Transparency Log</h3>
+            <p>Recurring neighborhood questions are aggregated quarterly into public agenda items for open-floor municipal town halls.</p>
+            <span class="charter-sla-pill">Public Record</span>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         06. CITIZEN DROP-IN HOURS & PRESS / MEDIA DESK (NEW PROFESSIONAL SECTION)
+         ===================================================================== -->
+    <section class="section-pad contact-press-section" id="press-dropin">
+      <div class="container">
+        <div class="press-dropin-grid">
+          <!-- Left: Weekly Open-Door Drop-In Clinics -->
+          <div class="dropin-schedule-card">
+            <span class="eyebrow"><span class="eyebrow-dot"></span> 06 &middot; Walk-In Citizen Support</span>
+            <h2 class="section-title" style="margin-top:8px;">Open-Door Hub <em>Consultations.</em></h2>
+            <p style="font-size:0.95rem;color:var(--text-secondary);line-height:1.6;">
+              No appointment required for basic civic registration, printed campaign kits, or accessible voting &amp; assembly briefings.
+            </p>
+
+            <div class="dropin-table">
+              <div class="dropin-row">
+                <div>
+                  <strong>Monday &amp; Wednesday Clinics</strong>
+                  <small>Volunteer ID Checks &amp; Campaign Material Pickups</small>
+                </div>
+                <span class="dropin-time">10:00 AM &ndash; 4:00 PM</span>
+              </div>
+              <div class="dropin-row">
+                <div>
+                  <strong>Thursday Evening Town-Hall Intake</strong>
+                  <small>Submit Written Agenda Motions &amp; Accessibility Requests</small>
+                </div>
+                <span class="dropin-time">5:00 PM &ndash; 7:30 PM</span>
+              </div>
+              <div class="dropin-row">
+                <div>
+                  <strong>Saturday Neighborhood Briefing</strong>
+                  <small>Weekend Crew Deployment &amp; New Resident Orientation</small>
+                </div>
+                <span class="dropin-time">10:00 AM &ndash; 2:00 PM</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: Press, Media & Official Records Desk -->
+          <div class="press-briefing-card">
+            <span class="press-dark-badge">PRESS, MEDIA &amp; INSTITUTIONAL BRIEFINGS</span>
+            <h3>Official Spokesperson &amp; Media Kit Desk</h3>
+            <p>
+              Journalists, researchers, and municipal policy analysts can request verified volunteer audits, ward participation reports, and high-resolution photographic press assets.
+            </p>
+
+            <div class="press-meta-boxes">
+              <div>
+                <small>MEDIA DESK EMAIL</small>
+                <strong><a href="mailto:press@civicpulse.org">press@civicpulse.org</a></strong>
+              </div>
+              <div>
+                <small>CHENNAI PRESS LINE</small>
+                <strong><a href="tel:+914428154999">+91 44 2815 4999</a></strong>
+              </div>
+            </div>
+
+            <div class="press-card-actions">
+              <button type="button" id="downloadPressBriefBtn" class="btn-pill hero-btn-gold">
+                <span>Request 2026 Press Dossier</span>
+                <span class="btn-pill-arrow" aria-hidden="true">&#8595;</span>
+              </button>
+              <a href="news.html" class="hero-btn-glass-play">
+                <span>View Newsroom Releases &rarr;</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         07. FREQUENTLY ASKED QUESTIONS - INTERACTIVE ACCORDION
+         ===================================================================== -->
+    <section class="section-pad contact-faq-section" id="contact-faqs">
+      <div class="container">
+        <div class="section-header-center">
+          <span class="eyebrow"><span class="eyebrow-dot"></span> 07 &middot; Before You Reach Out</span>
+          <h2 class="section-title">Frequently Asked <em>Questions.</em></h2>
+          <p class="section-subtitle">Quick answers on volunteering, campaign action, community collaborations, and bulletin updates.</p>
+        </div>
+
+        <div class="contact-faq-list" id="contactFaqList">
+          <article class="contact-faq-item is-open">
+            <button type="button" class="contact-faq-trigger" aria-expanded="true">
+              <span>How can I become a CivicPulse volunteer?</span>
+              <span class="faq-plus" aria-hidden="true">&minus;</span>
+            </button>
+            <div class="contact-faq-answer">
+              <p>Visit the <a href="volunteer.html#volunteer-registration">Volunteer Registration page</a> to pick your cause, weekly availability, and neighborhood ward. Coordinators confirm your onboarding shift within 24 hours.</p>
+            </div>
+          </article>
+
+          <article class="contact-faq-item">
+            <button type="button" class="contact-faq-trigger" aria-expanded="false">
+              <span>How do I participate in ongoing campaigns?</span>
+              <span class="faq-plus" aria-hidden="true">+</span>
+            </button>
+            <div class="contact-faq-answer">
+              <p>Explore active initiatives on our <a href="campaigns.html">Campaigns page</a>, filter by Environment, Education, Health, or Welfare, and click View Campaign Details to join a local neighborhood crew.</p>
+            </div>
+          </article>
+
+          <article class="contact-faq-item">
+            <button type="button" class="contact-faq-trigger" aria-expanded="false">
+              <span>Can organizations collaborate with CivicPulse?</span>
+              <span class="faq-plus" aria-hidden="true">+</span>
+            </button>
+            <div class="contact-faq-answer">
+              <p>Yes! Neighborhood clinics, libraries, student unions, and nonprofits regularly co-host programs. Select <strong>Partnerships</strong> in the workspace above to connect with our alliance team.</p>
+            </div>
+          </article>
+
+          <article class="contact-faq-item">
+            <button type="button" class="contact-faq-trigger" aria-expanded="false">
+              <span>Where can I find upcoming community events?</span>
+              <span class="faq-plus" aria-hidden="true">+</span>
+            </button>
+            <div class="contact-faq-answer">
+              <p>Browse the interactive monthly calendar and living ward map on our <a href="events.html">Events page</a>, covering town halls, city cleanups, blood donation camps, and workshops.</p>
+            </div>
+          </article>
+
+          <article class="contact-faq-item">
+            <button type="button" class="contact-faq-trigger" aria-expanded="false">
+              <span>How can I share a community initiative?</span>
+              <span class="faq-plus" aria-hidden="true">+</span>
+            </button>
+            <div class="contact-faq-answer">
+              <p>Submit your neighborhood proposal using the Message Desk above or bring it directly to our Thursday Open Floor intake session highlighted on the <a href="initiatives.html">Community Initiatives page</a>.</p>
+            </div>
+          </article>
+
+          <article class="contact-faq-item">
+            <button type="button" class="contact-faq-trigger" aria-expanded="false">
+              <span>How do I receive organizational updates?</span>
+              <span class="faq-plus" aria-hidden="true">+</span>
+            </button>
+            <div class="contact-faq-answer">
+              <p>Follow weekly dispatches inside our <a href="news.html">Newsroom Bulletin</a> or subscribe in the Stay Connected banner below for Friday digest notes.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         08. STAY CONNECTED - THE COMMUNITY CONTINUES CTA
+         ===================================================================== -->
+    <section class="section-pad" id="stay-connected" style="padding-top:26px;">
+      <div class="container">
+        <div class="contact-stay-hub">
+          <div class="contact-stay-left">
+            <span class="eyebrow" style="background:rgba(255,255,255,0.14);color:#f5bc00;border-color:rgba(245,188,0,0.45);margin-bottom:14px;">
+              <span class="eyebrow-dot"></span> 08 &middot; The Community Continues
+            </span>
+            <h2>Stay Connected.<br /><em>Stay Involved.</em></h2>
+            <p>
+              Follow live field updates, subscribe to our weekly bulletin, or step straight into active neighborhood volunteering.
+            </p>
+
+            <div class="contact-social-row" aria-label="CivicPulse Social Channels">
+              <a href="https://facebook.com" target="_blank" rel="noopener" class="contact-social-pill">Facebook</a>
+              <a href="https://instagram.com" target="_blank" rel="noopener" class="contact-social-pill">Instagram</a>
+              <a href="https://x.com" target="_blank" rel="noopener" class="contact-social-pill">X / Twitter</a>
+              <a href="https://linkedin.com" target="_blank" rel="noopener" class="contact-social-pill">LinkedIn</a>
+            </div>
+
+            <div class="contact-stay-actions">
+              <a href="volunteer.html#volunteer-registration" class="btn-pill hero-btn-gold">
+                <span>Become a Volunteer</span>
+                <span class="btn-pill-arrow" aria-hidden="true">&rarr;</span>
+              </a>
+              <a href="news.html" class="hero-btn-glass-play">
+                <span>Read Latest Announcements &rarr;</span>
+              </a>
+            </div>
+          </div>
+
+          <div class="contact-stay-right">
+            <div class="contact-mini-dispatch">
+              <small>LATEST ANNOUNCEMENT &middot; BULLETIN ISSUE 48</small>
+              <strong>East Corridor Petition Clears 15,600 Verified Signatures</strong>
+              <a href="news-details.html?id=east-corridor-petition" style="color:#f5bc00;font-weight:800;font-size:0.84rem;">Read Dispatch &rarr;</a>
+            </div>
+
+            <form class="contact-hub-subscribe" id="contactNewsletterForm">
+              <label for="contactNewsletterEmail" style="font-weight:700;font-size:0.9rem;color:#ffffff;">Subscribe to Weekly Bulletin Updates</label>
+              <div class="contact-sub-row">
+                <input type="email" id="contactNewsletterEmail" class="news-cta-input" placeholder="you@domain.org" required />
+                <button type="submit" class="btn-pill hero-btn-gold">
+                  <span>Subscribe</span>
+                  <span class="btn-pill-arrow" aria-hidden="true">&rarr;</span>
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Unified Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a href="index.html" class="brand-link">
+            <span class="brand-mark" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
+                <circle cx="12" cy="6.2" r="2.4"/>
+                <path d="M6.8 19.2c0-2.9 2.3-5.2 5.2-5.2s5.2 2.3 5.2 5.2H6.8z"/>
+                <circle cx="5.2" cy="9.2" r="1.9"/>
+                <path d="M1.6 18.6c0-2.1 1.6-3.9 3.6-3.9.6 0 1.2.2 1.7.4-.6.9-1 2.2-1 3.5H1.6z"/>
+                <circle cx="18.8" cy="9.2" r="1.9"/>
+                <path d="M22.4 18.6h-4.3c0-1.3-.4-2.6-1-3.5.5-.2 1.1-.4 1.7-.4 2 0 3.6 1.8 3.6 3.9z"/>
+              </svg>
+            </span>
+            <span class="brand-name">CivicPulse</span>
+          </a>
+          <p class="footer-desc">
+            Transparent campaign management, volunteer mobilization, and civic assemblies designed for communities that lead together.
+          </p>
+          <div class="footer-socials" aria-label="Social Media Links">
+            <a href="https://facebook.com" target="_blank" rel="noopener" class="footer-social-btn" aria-label="Facebook">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M14 13.5h2.5l1-4H14v-2c0-1.03 0-2 2-2h1.5V2.14c-.326-.043-1.557-.14-2.857-.14C11.928 2 10 3.657 10 6.7v2.8H7v4h3V22h4v-8.5z"/></svg>
+            </a>
+            <a href="https://instagram.com" target="_blank" rel="noopener" class="footer-social-btn" aria-label="Instagram">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.5" cy="6.5" r="1.1" fill="currentColor" stroke="none"/></svg>
+            </a>
+            <a href="https://x.com" target="_blank" rel="noopener" class="footer-social-btn" aria-label="X Twitter">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+            </a>
+            <a href="https://linkedin.com" target="_blank" rel="noopener" class="footer-social-btn" aria-label="LinkedIn">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M6.94 5a2 2 0 1 1-4-.002 2 2 0 0 1 4 .002zM7 8.48H3V21h4V8.48zm6.32 0H9.34V21h3.94v-6.57c0-3.66 4.77-4 4.77 0V21H22v-7.93c0-6.17-7.06-5.94-8.72-2.91l.04-1.68z"/></svg>
+            </a>
+            <a href="https://youtube.com" target="_blank" rel="noopener" class="footer-social-btn" aria-label="YouTube">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2 31.4 31.4 0 0 0 0 12a31.4 31.4 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1A31.4 31.4 0 0 0 24 12a31.4 31.4 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/></svg>
+            </a>
+          </div>
+        </div>
+
+        <div>
+          <h3 class="footer-heading">Platform &middot; Quick Links</h3>
+          <ul class="footer-links footer-links-two-col">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="campaigns.html">Campaigns</a></li>
+            <li><a href="volunteer.html">Volunteer</a></li>
+            <li><a href="events.html">Events</a></li>
+            <li><a href="initiatives.html">Initiatives</a></li>
+            <li><a href="news.html">News</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="footer-heading">Support &amp; Trust</h3>
+          <ul class="footer-links">
+            <li><a href="faq.html">FAQs &amp; Help</a></li>
+            <li><a href="privacy-policy.html">Privacy Policy</a></li>
+            <li><a href="terms-and-conditions.html">Terms &amp; Conditions</a></li>
+            <li><button type="button" data-open-auth="login">Member &amp; Admin Portal</button></li>
+            <li><a href="volunteer.html#volunteer-registration">Volunteer Guidelines</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="footer-heading">Connect With Us</h3>
+          <ul class="footer-contact-list">
+            <li>
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+              <a href="tel:+914428154900">+91 44 2815 4900</a>
+            </li>
+            <li>
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+              <a href="mailto:hello@civicpulse.org">hello@civicpulse.org</a>
+            </li>
+            <li>
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+              <span>240 Anna Salai, Thousand Lights, Chennai</span>
+            </li>
+          </ul>
+          <form class="newsletter-box" id="newsletterForm">
+            <input type="email" class="newsletter-input" placeholder="you@domain.org" required aria-label="Newsletter email" />
+            <button type="submit" class="newsletter-btn">Subscribe</button>
+          </form>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>&copy; 2026 CivicPulse Organization. All rights reserved.</span>
+        <span>Non-partisan Civic Mobilization &amp; Public Welfare Platform</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Auth Modal -->
+  <div class="modal-backdrop" id="authModal" role="dialog" aria-modal="true" aria-labelledby="authModalTitle">
+    <div class="modal-card">
+      <button type="button" class="modal-close" data-close-modal="authModal" aria-label="Close modal">&times;</button>
+      <div class="mission-tabs" style="margin-top:0;margin-bottom:14px;">
+        <button type="button" class="mission-tab-btn active" data-auth-mode="login">Login</button>
+        <button type="button" class="mission-tab-btn" data-auth-mode="register">Register</button>
+      </div>
+      <h3 class="modal-title" id="authModalTitle">Welcome Back</h3>
+      <p class="modal-sub" id="authModalSub">Sign in to access your Volunteer or Campaign Admin portal.</p>
+      <form class="modal-form" id="authForm">
+        <label class="form-label" id="authNameWrap" style="display:none;">
+          Full Name
+          <input type="text" class="form-input" id="authNameInput" placeholder="e.g. Ananya Krishnan" />
+        </label>
+        <label class="form-label">Email Address <input type="email" class="form-input" required placeholder="citizen@civicpulse.org" /></label>
+        <label class="form-label" id="authDistrictWrap" style="display:none;">
+          Preferred Ward / District
+          <select class="form-input"><option>Ward 4 &middot; Metro</option><option>Ward 7 &middot; River</option><option>Ward 9 &middot; North</option></select>
+        </label>
+        <label class="form-label">Password <input type="password" class="form-input" required placeholder="Enter password" /></label>
+        <button type="submit" class="btn-pill" style="width:100%;justify-content:space-between;margin-top:6px;">
+          <span id="authSubmitText">Sign In to CivicPulse</span>
+          <span class="btn-pill-arrow">&rarr;</span>
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+  <script src="js/framer-motion.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

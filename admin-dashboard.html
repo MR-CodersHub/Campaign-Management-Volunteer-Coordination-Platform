@@ -1,0 +1,764 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Civic Operations Command Center &mdash; CivicPulse Admin</title>
+  <link rel="icon" type="image/svg+xml" href="images/favicon.svg" />
+  <meta name="description" content="CivicPulse Admin Command Center for campaign analytics, volunteer coordination, event scheduling, Kanban task tracking, and community initiatives." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="css/admin.css" />
+  <script>
+    (function () {
+      var saved = localStorage.getItem("civicpulse-theme");
+      if (saved === "dark" || saved === "light") {
+        document.documentElement.setAttribute("data-theme", saved);
+      }
+    })();
+  </script>
+</head>
+<body class="cmd-body">
+  <!-- Mobile Sidebar Backdrop -->
+  <div class="cmd-sidebar-backdrop" id="cmdSidebarBackdrop" aria-hidden="true"></div>
+
+  <!-- =======================================================================
+       01. FIXED DEEP FOREST GREEN SIDEBAR NAVIGATION (Isolated Section Switching)
+       ======================================================================= -->
+  <aside class="cmd-sidebar" id="cmdSidebar" aria-label="Admin Navigation">
+    <div class="cmd-brand-wrap">
+      <a href="index.html" class="cmd-brand-link" title="Return to CivicPulse Public Website">
+        <span class="cmd-brand-mark" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+            <circle cx="12" cy="6.2" r="2.4"/>
+            <path d="M6.8 19.2c0-2.9 2.3-5.2 5.2-5.2s5.2 2.3 5.2 5.2H6.8z"/>
+            <circle cx="5.2" cy="9.2" r="1.9"/>
+            <path d="M1.6 18.6c0-2.1 1.6-3.9 3.6-3.9.6 0 1.2.2 1.7.4-.6.9-1 2.2-1 3.5H1.6z"/>
+            <circle cx="18.8" cy="9.2" r="1.9"/>
+            <path d="M22.4 18.6h-4.3c0-1.3-.4-2.6-1-3.5.5-.2 1.1-.4 1.7-.4 2 0 3.6 1.8 3.6 3.9z"/>
+          </svg>
+        </span>
+        <span class="cmd-brand-divider" aria-hidden="true"></span>
+        <div>
+          <span class="cmd-brand-name">CivicPulse</span>
+          <small class="cmd-brand-sub">Command Center</small>
+        </div>
+      </a>
+      <button type="button" class="cmd-sidebar-close" id="cmdSidebarClose" aria-label="Close sidebar">&times;</button>
+    </div>
+
+    <nav class="cmd-nav-scroll">
+      <div class="cmd-nav-group">
+        <span class="cmd-group-label">OVERVIEW</span>
+        <button type="button" class="cmd-nav-item is-active" data-cmd-view="dashboard">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="7" height="9" x="3" y="3" rx="1"/><rect width="7" height="5" x="14" y="3" rx="1"/><rect width="7" height="9" x="14" y="12" rx="1"/><rect width="7" height="5" x="3" y="16" rx="1"/></svg>
+          <span>Dashboard</span>
+        </button>
+        <button type="button" class="cmd-nav-item" data-cmd-view="analytics">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg>
+          <span>Analytics</span>
+        </button>
+      </div>
+
+      <div class="cmd-nav-group">
+        <span class="cmd-group-label">MANAGEMENT</span>
+        <button type="button" class="cmd-nav-item" data-cmd-view="campaigns">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m3 11 18-5v12L3 14v-3z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/></svg>
+          <span>Campaigns</span>
+          <span class="cmd-nav-pill" id="sidebarCampBadge">18</span>
+        </button>
+        <button type="button" class="cmd-nav-item" data-cmd-view="volunteers">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/></svg>
+          <span>Volunteers</span>
+          <span class="cmd-nav-pill is-gold" id="sidebarPendingBadge">2</span>
+        </button>
+        <button type="button" class="cmd-nav-item" data-cmd-view="events">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+          <span>Events</span>
+        </button>
+        <button type="button" class="cmd-nav-item" data-cmd-view="initiatives">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/></svg>
+          <span>Community Initiatives</span>
+        </button>
+        <button type="button" class="cmd-nav-item" data-cmd-view="news">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-2 2Zm0 0a2 2 0 0 1-2-2v-9c0-1.1.9-2 2-2h2"/></svg>
+          <span>News &amp; Updates</span>
+        </button>
+      </div>
+
+      <div class="cmd-nav-group">
+        <span class="cmd-group-label">OPERATIONS</span>
+        <button type="button" class="cmd-nav-item" data-cmd-view="kanban">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="6" height="14" x="3" y="5" rx="1"/><rect width="6" height="10" x="9" y="5" rx="1"/><rect width="6" height="16" x="15" y="5" rx="1"/></svg>
+          <span>Volunteer Assignments</span>
+        </button>
+        <button type="button" class="cmd-nav-item" data-cmd-view="outreach">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a14.5 14.5 0 0 0 0 20"/></svg>
+          <span>Outreach Programs</span>
+        </button>
+        <button type="button" class="cmd-nav-item" data-cmd-view="reports">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+          <span>Reports</span>
+        </button>
+      </div>
+
+      <div class="cmd-nav-group">
+        <span class="cmd-group-label">SYSTEM</span>
+        <button type="button" class="cmd-nav-item" data-cmd-view="messages">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+          <span>Messages</span>
+        </button>
+        <button type="button" class="cmd-nav-item" data-cmd-view="settings">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 0 1 0 4h-.09c-.658.003-1.25.396-1.51 1z"/></svg>
+          <span>Settings</span>
+        </button>
+        <button type="button" class="cmd-nav-item" data-cmd-view="profile">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+          <span>Profile</span>
+        </button>
+        <a href="login.html" class="cmd-nav-item is-logout">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" x2="9" y1="12" y2="12"/></svg>
+          <span>Logout</span>
+        </a>
+      </div>
+    </nav>
+
+    <!-- Role-Based Access Switcher -->
+    <div class="cmd-role-box">
+      <small>ACTIVE ACCESS ROLE</small>
+      <select id="adminRoleSelect" aria-label="Switch Admin Role">
+        <option value="Lead Administrator">Lead Administrator</option>
+        <option value="Ward Coordinator">Ward Coordinator</option>
+        <option value="Outreach Officer">Outreach Officer</option>
+      </select>
+    </div>
+  </aside>
+
+  <!-- =======================================================================
+       MAIN COMMAND CENTER WORKSPACE (Persistent Topbar + Isolated View Panels)
+       ======================================================================= -->
+  <div class="cmd-workspace">
+    <!-- Persistent Single-Row App Header Bar -->
+    <header class="cmd-topbar">
+      <div class="cmd-topbar-left">
+        <button type="button" class="cmd-hamburger" id="cmdMenuToggle" aria-label="Open Navigation Menu">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="4" x2="20" y1="7" y2="7"/><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="17" y2="17"/></svg>
+        </button>
+
+        <a href="index.html" class="cmd-brand-link cmd-mobile-logo" title="CivicPulse Home">
+          <span class="cmd-brand-mark" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+              <circle cx="12" cy="6.2" r="2.4"/>
+              <path d="M6.8 19.2c0-2.9 2.3-5.2 5.2-5.2s5.2 2.3 5.2 5.2H6.8z"/>
+              <circle cx="5.2" cy="9.2" r="1.9"/>
+              <path d="M1.6 18.6c0-2.1 1.6-3.9 3.6-3.9.6 0 1.2.2 1.7.4-.6.9-1 2.2-1 3.5H1.6z"/>
+              <circle cx="18.8" cy="9.2" r="1.9"/>
+              <path d="M22.4 18.6h-4.3c0-1.3-.4-2.6-1-3.5.5-.2 1.1-.4 1.7-.4 2 0 3.6 1.8 3.6 3.9z"/>
+            </svg>
+          </span>
+          <span class="cmd-brand-divider" aria-hidden="true"></span>
+          <span class="cmd-brand-name">CivicPulse</span>
+        </a>
+
+        <div class="cmd-desktop-meta">
+          <span class="cmd-portal-pill">
+            <span class="cmd-live-indicator" aria-hidden="true"></span>
+            <span>Civic Operations Command Center</span>
+          </span>
+        </div>
+      </div>
+
+      <div class="cmd-topbar-right">
+        <div class="cmd-search-wrap">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          <input type="search" id="adminGlobalSearch" placeholder="Search current workspace..." aria-label="Global dashboard search" />
+        </div>
+
+        <button type="button" class="cmd-icon-btn cmd-mobile-search-btn" id="cmdMobileSearchBtn" aria-label="Toggle workspace search" aria-expanded="false">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        </button>
+
+        <button type="button" class="cmd-icon-btn cmd-theme-toggle" id="cmdThemeToggle" aria-label="Toggle Light and Dark Theme" title="Toggle Light / Dark Mode">
+          <svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+          <svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+        </button>
+
+        <div class="cmd-notif-wrap">
+          <button type="button" class="cmd-icon-btn" id="cmdNotifBtn" aria-label="Pending volunteer notifications" aria-expanded="false">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>
+            <span class="cmd-notif-dot" id="cmdNotifCount">2</span>
+          </button>
+
+          <div class="cmd-notif-popover" id="cmdNotifPopover" role="region" aria-label="Notifications">
+            <div class="cmd-popover-head">
+              <strong>Pending Approvals</strong>
+              <button type="button" id="cmdApproveAllBtn">Approve All</button>
+            </div>
+            <div id="cmdNotifList" class="cmd-notif-list"></div>
+          </div>
+        </div>
+
+        <button type="button" class="cmd-profile-chip" id="cmdTopProfileBtn" aria-label="Open Administrator Profile">
+          <img src="images/person-leadership.jpg" alt="Kavitha Ramanathan, Lead Administrator" />
+          <div>
+            <strong>Kavitha R.</strong>
+            <small>Ward 113 HQ</small>
+          </div>
+        </button>
+
+        <button type="button" class="cmd-btn-gold" id="openCreateCampaignTop">
+          <span>+ Create Campaign</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Collapsible Mobile Search Drawer -->
+    <div class="cmd-mobile-search-drawer" id="cmdMobileSearchDrawer">
+      <div class="cmd-search-wrap" style="width:100%;">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        <input type="search" id="adminMobileSearchInput" placeholder="Search volunteers, campaigns, tasks..." aria-label="Mobile workspace search" />
+      </div>
+    </div>
+
+    <main class="cmd-main-sections">
+      <div class="cmd-view-intro">
+        <div class="cmd-date-line">
+          <span class="cmd-live-indicator" aria-hidden="true"></span>
+          <span id="cmdCurrentDate">Monday, 14 December 2026</span>
+          <span class="cmd-role-chip" id="cmdActiveRoleChip">Lead Administrator</span>
+        </div>
+        <h1 class="cmd-welcome-title" id="cmdViewHeading">Good Morning, Administrator!</h1>
+        <p class="cmd-welcome-sub" id="cmdViewSubheading">Here&rsquo;s what&rsquo;s happening across your CivicPulse community today.</p>
+      </div>
+      <!-- =================================================================
+           VIEW 1: DASHBOARD OVERVIEW (KPIs + Quick Actions + Recent Log)
+           ================================================================= -->
+      <section class="cmd-view-pane is-active" data-view-panel="dashboard">
+        <div class="cmd-kpi-strip" aria-label="Community Overview Statistics">
+          <article class="cmd-kpi-box is-gold-highlight">
+            <div class="cmd-kpi-top">
+              <span>TOTAL VOLUNTEERS</span>
+              <span class="cmd-kpi-trend">+12% this month</span>
+            </div>
+            <strong class="cmd-kpi-val" id="kpiTotalVols">2,480</strong>
+            <p class="cmd-kpi-foot">Active verified citizens across 28 wards</p>
+            <button type="button" class="cmd-kpi-jump" data-cmd-view="volunteers">Open Volunteer Table &rarr;</button>
+          </article>
+
+          <article class="cmd-kpi-box is-forest">
+            <div class="cmd-kpi-top">
+              <span>ACTIVE CAMPAIGNS</span>
+              <span class="cmd-kpi-pill">Live Ops</span>
+            </div>
+            <strong class="cmd-kpi-val" id="kpiActiveCamps">18</strong>
+            <p class="cmd-kpi-foot">Across communities &amp; civic zones</p>
+            <button type="button" class="cmd-kpi-jump is-light" data-cmd-view="campaigns">Manage Campaigns &rarr;</button>
+          </article>
+
+          <article class="cmd-kpi-box is-white">
+            <div class="cmd-kpi-top">
+              <span>UPCOMING EVENTS</span>
+              <span class="cmd-kpi-pill is-sage">This Month</span>
+            </div>
+            <strong class="cmd-kpi-val" id="kpiUpcomingEvents">32</strong>
+            <p class="cmd-kpi-foot">Scheduled town halls, drives &amp; camps</p>
+            <button type="button" class="cmd-kpi-jump" data-cmd-view="events">Open Schedule Calendar &rarr;</button>
+          </article>
+
+          <article class="cmd-kpi-box is-sage-card">
+            <div class="cmd-kpi-top">
+              <span>ACTIVE INITIATIVES</span>
+              <span class="cmd-kpi-pill">Ongoing</span>
+            </div>
+            <strong class="cmd-kpi-val">14</strong>
+            <p class="cmd-kpi-foot">Sustained neighborhood welfare programs</p>
+            <button type="button" class="cmd-kpi-jump" data-cmd-view="initiatives">Track Initiatives &rarr;</button>
+          </article>
+        </div>
+
+        <!-- Overview Highlights Split: Compact Activity Timeline + Quick Operational Shortcuts (SVG Icons, Zero Emojis) -->
+        <div class="cmd-dash-split">
+          <div class="cmd-overview-log-card">
+            <div class="cmd-sec-head" style="margin-bottom:14px;">
+              <div>
+                <span class="cmd-eyebrow-dark">RECENT ACTIVITIES &amp; NOTIFICATIONS</span>
+                <h2>Live Operations Timeline</h2>
+              </div>
+              <button type="button" class="cmd-btn-outline-dark" data-cmd-view="news">All Updates &rarr;</button>
+            </div>
+            <ol class="cmd-activity-timeline" id="cmdOverviewActivityList"></ol>
+          </div>
+
+          <aside class="cmd-quick-dock is-compact" aria-label="Quick Operational Actions">
+            <div class="cmd-quick-head">
+              <div>
+                <span class="cmd-eyebrow-gold">COMMAND SHORTCUTS</span>
+                <h2>Quick Actions</h2>
+              </div>
+            </div>
+
+            <div class="cmd-quick-grid is-two-col">
+              <button type="button" class="cmd-shortcut-btn is-gold" id="qaNewCampaign">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 5v14M5 12h14"/></svg>
+                <strong>New Campaign</strong>
+              </button>
+              <button type="button" class="cmd-shortcut-btn" id="qaAddVolunteer">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><line x1="19" x2="19" y1="8" y2="14"/><line x1="22" x2="16" y1="11" y2="11"/></svg>
+                <strong>Add Volunteer</strong>
+              </button>
+              <button type="button" class="cmd-shortcut-btn" id="qaCreateEvent">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+                <strong>Create Event</strong>
+              </button>
+              <button type="button" class="cmd-shortcut-btn" id="qaAssignTask">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+                <strong>Assign Task</strong>
+              </button>
+              <button type="button" class="cmd-shortcut-btn" id="qaPublishNews">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-2 2Z"/><path d="M10 6h8M10 10h8M10 14h4"/></svg>
+                <strong>Publish News</strong>
+              </button>
+              <button type="button" class="cmd-shortcut-btn" data-cmd-view="reports">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18"/><rect width="4" height="7" x="7" y="10" rx="1"/><rect width="4" height="12" x="15" y="5" rx="1"/></svg>
+                <strong>View Reports</strong>
+              </button>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <!-- =================================================================
+           VIEW 2: ANALYTICS COMMAND VIEW (Dedicated Charts & Ward Metrics)
+           ================================================================= -->
+      <section class="cmd-view-pane" data-view-panel="analytics">
+        <div class="cmd-analytics-band">
+          <div class="cmd-band-header">
+            <div>
+              <span class="cmd-eyebrow-gold">CAMPAIGN PERFORMANCE ANALYTICS</span>
+              <h2>Community Participation &amp; <em>Engagement Telemetry.</em></h2>
+            </div>
+
+            <div class="cmd-analytics-controls">
+              <div class="cmd-range-pills" role="group" aria-label="Analytics timeframe filter">
+                <button type="button" class="cmd-range-btn" data-range="30d">Last 30 Days</button>
+                <button type="button" class="cmd-range-btn is-active" data-range="quarter">Quarterly</button>
+                <button type="button" class="cmd-range-btn" data-range="year">Annual 2026</button>
+              </div>
+              <button type="button" class="cmd-btn-outline-light" id="exportAnalyticsBtn">Export CSV Report &darr;</button>
+            </div>
+          </div>
+
+          <div class="cmd-charts-grid">
+            <div class="cmd-chart-panel">
+              <div class="cmd-chart-head">
+                <div>
+                  <h3>Participation &amp; Engagement Trend</h3>
+                  <small id="lineChartSubtitle">Campaign Participation (Gold) vs Volunteer Engagement (Sage)</small>
+                </div>
+                <div class="cmd-chart-legend">
+                  <span><i style="background:#F9CC24;"></i> Participation</span>
+                  <span><i style="background:#B7C6A5;"></i> Engagement</span>
+                </div>
+              </div>
+              <div class="cmd-svg-stage">
+                <svg id="cmdLineChartSvg" viewBox="0 0 640 230" class="cmd-chart-svg" role="img" aria-label="Campaign participation and volunteer engagement line chart"></svg>
+              </div>
+            </div>
+
+            <div class="cmd-chart-panel">
+              <div class="cmd-chart-head">
+                <div>
+                  <h3>Monthly Activity &amp; Completion</h3>
+                  <small>Completion Rate &middot; <strong style="color:#F9CC24;" id="completionRateVal">89.4%</strong></small>
+                </div>
+                <span class="cmd-badge-gold">+18.4% MoM</span>
+              </div>
+              <div class="cmd-svg-stage">
+                <svg id="cmdBarChartSvg" viewBox="0 0 520 230" class="cmd-chart-svg" role="img" aria-label="Monthly activity comparison bar chart"></svg>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="cmd-analytics-summary-grid">
+          <div class="cmd-kpi-box is-white">
+            <span class="cmd-eyebrow-dark">WARD MOBILIZATION</span>
+            <strong class="cmd-kpi-val">28 Wards</strong>
+            <p class="cmd-kpi-foot">100% active field coordinator coverage across Chennai zones</p>
+          </div>
+          <div class="cmd-kpi-box is-sage-card">
+            <span class="cmd-eyebrow-dark">VOLUNTEER RETENTION</span>
+            <strong class="cmd-kpi-val">91.2%</strong>
+            <p class="cmd-kpi-foot">Returning multi-campaign contributors this quarter</p>
+          </div>
+          <div class="cmd-kpi-box is-white">
+            <span class="cmd-eyebrow-dark">AVG RESPONSE SLA</span>
+            <strong class="cmd-kpi-val">6.4 hrs</strong>
+            <p class="cmd-kpi-foot">Average intake review time for new applications</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================
+           VIEW 3: CAMPAIGNS ONLY (Campaign Control Center)
+           ================================================================= -->
+      <section class="cmd-view-pane" data-view-panel="campaigns">
+        <div class="cmd-sec-head">
+          <div>
+            <span class="cmd-eyebrow-dark">CAMPAIGN CONTROL CENTER</span>
+            <h2>Active Campaigns &amp; Progress Indicators</h2>
+          </div>
+          <button type="button" class="cmd-btn-gold" id="openCreateCampaignBtn">+ Create New Campaign</button>
+        </div>
+
+        <div class="cmd-campaign-rows" id="campaignControlList"></div>
+      </section>
+
+      <!-- =================================================================
+           VIEW 4: VOLUNTEERS ONLY (Volunteer Management Overview)
+           ================================================================= -->
+      <section class="cmd-view-pane" data-view-panel="volunteers">
+        <div class="cmd-sec-head">
+          <div>
+            <span class="cmd-eyebrow-dark">VOLUNTEER MANAGEMENT OVERVIEW</span>
+            <h2>Volunteer Roster &amp; Registrations</h2>
+          </div>
+
+          <div class="cmd-filter-bar">
+            <div class="cmd-status-tabs" role="group" aria-label="Filter volunteers by status">
+              <button type="button" class="cmd-tab is-active" data-vol-status="all">All</button>
+              <button type="button" class="cmd-tab" data-vol-status="Approved">Approved</button>
+              <button type="button" class="cmd-tab" data-vol-status="Pending">Pending</button>
+              <button type="button" class="cmd-tab" data-vol-status="Review">Review</button>
+            </div>
+            <button type="button" class="cmd-btn-forest" id="openAddVolunteerModal">+ Add Volunteer</button>
+          </div>
+        </div>
+
+        <div class="cmd-table-wrap">
+          <table class="cmd-data-table" id="volunteerTable">
+            <thead>
+              <tr>
+                <th>Volunteer</th>
+                <th>Area of Interest</th>
+                <th>Ward Assignment</th>
+                <th>Status</th>
+                <th>Admin Actions</th>
+              </tr>
+            </thead>
+            <tbody id="volunteerTableBody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- =================================================================
+           VIEW 5: EVENTS ONLY (Interactive Calendar & Editable Schedule)
+           ================================================================= -->
+      <section class="cmd-view-pane" data-view-panel="events">
+        <div class="cmd-sec-head">
+          <div>
+            <span class="cmd-eyebrow-dark">UPCOMING EVENTS &amp; SCHEDULE</span>
+            <h2>Living Calendar &amp; Attendance Control</h2>
+          </div>
+          <button type="button" class="cmd-btn-forest" id="openCreateEventModal">+ Create Event</button>
+        </div>
+
+        <div class="cmd-events-split">
+          <div class="cmd-cal-panel">
+            <div class="cmd-cal-top">
+              <strong>December 2026</strong>
+              <span class="cmd-cal-note">Click gold dates to filter</span>
+            </div>
+            <div class="cmd-cal-weekdays">
+              <span>SU</span><span>MO</span><span>TU</span><span>WE</span><span>TH</span><span>FR</span><span>SA</span>
+            </div>
+            <div class="cmd-cal-grid" id="cmdCalGrid"></div>
+            <button type="button" class="cmd-cal-reset" id="cmdResetCalFilter">Show All Scheduled Events</button>
+          </div>
+
+          <div class="cmd-agenda-stack" id="cmdEventAgenda"></div>
+        </div>
+      </section>
+
+      <!-- =================================================================
+           VIEW 6: COMMUNITY INITIATIVES & OUTREACH PROGRAMS ONLY
+           ================================================================= -->
+      <section class="cmd-view-pane" data-view-panel="initiatives">
+        <div class="cmd-initiatives-band">
+          <div class="cmd-sec-head">
+            <div>
+              <span class="cmd-eyebrow-dark">COMMUNITY INITIATIVE &amp; OUTREACH TRACKER</span>
+              <h2>Ongoing Civic Program Outcomes</h2>
+            </div>
+            <a href="initiatives.html" class="cmd-btn-outline-dark">View Public Initiatives &rarr;</a>
+          </div>
+
+          <div class="cmd-init-list">
+            <div class="cmd-init-row">
+              <div class="cmd-init-meta">
+                <span class="cmd-init-badge">Education Support</span>
+                <strong>After-School Community Literacy Hubs</strong>
+                <p>Objective: Free evening tutoring &amp; digital reading access for 320+ neighborhood students.</p>
+              </div>
+              <div class="cmd-init-team">
+                <small>ASSIGNED TEAM</small>
+                <strong>Priya N. &middot; 24 Tutors</strong>
+              </div>
+              <div class="cmd-init-progress-col">
+                <div class="cmd-prog-top"><span>82% Complete</span><em class="status-tag">On Track</em></div>
+                <div class="cmd-prog-track"><span style="width:82%"></span></div>
+              </div>
+            </div>
+
+            <div class="cmd-init-row">
+              <div class="cmd-init-meta">
+                <span class="cmd-init-badge">Environmental Awareness</span>
+                <strong>Zero-Waste Street &amp; Canopy Restoration</strong>
+                <p>Objective: Native tree corridors, compost units &amp; plastic-free ward market education.</p>
+              </div>
+              <div class="cmd-init-team">
+                <small>ASSIGNED TEAM</small>
+                <strong>Rahul K. &middot; 38 Stewards</strong>
+              </div>
+              <div class="cmd-init-progress-col">
+                <div class="cmd-prog-top"><span>74% Complete</span><em class="status-tag">Active</em></div>
+                <div class="cmd-prog-track"><span style="width:74%"></span></div>
+              </div>
+            </div>
+
+            <div class="cmd-init-row">
+              <div class="cmd-init-meta">
+                <span class="cmd-init-badge">Health Programs</span>
+                <strong>Mobile Preventative Health &amp; Wellness Camps</strong>
+                <p>Objective: Bi-weekly blood donation camps, nutrition kits, and elder check-up clinics.</p>
+              </div>
+              <div class="cmd-init-team">
+                <small>ASSIGNED TEAM</small>
+                <strong>Meenakshi V. &middot; 19 Medics</strong>
+              </div>
+              <div class="cmd-init-progress-col">
+                <div class="cmd-prog-top"><span>91% Complete</span><em class="status-tag">Near Goal</em></div>
+                <div class="cmd-prog-track"><span style="width:91%"></span></div>
+              </div>
+            </div>
+
+            <div class="cmd-init-row">
+              <div class="cmd-init-meta">
+                <span class="cmd-init-badge">Youth Development</span>
+                <strong>Civic Leadership &amp; Public Policy Fellows</strong>
+                <p>Objective: Workshops on municipal budgeting, debate, and neighborhood governance.</p>
+              </div>
+              <div class="cmd-init-team">
+                <small>ASSIGNED TEAM</small>
+                <strong>Karthik V. &middot; 16 Mentors</strong>
+              </div>
+              <div class="cmd-init-progress-col">
+                <div class="cmd-prog-top"><span>64% Complete</span><em class="status-tag">Phase 2</em></div>
+                <div class="cmd-prog-track"><span style="width:64%"></span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================
+           VIEW 7: VOLUNTEER ASSIGNMENTS KANBAN ONLY
+           ================================================================= -->
+      <section class="cmd-view-pane" data-view-panel="kanban">
+        <div class="cmd-sec-head">
+          <div>
+            <span class="cmd-eyebrow-dark">VOLUNTEER ASSIGNMENT TRACKER</span>
+            <h2>Field Responsibilities Kanban Board</h2>
+          </div>
+          <button type="button" class="cmd-btn-gold" id="openAssignTaskModal">+ Assign Task</button>
+        </div>
+
+        <div class="cmd-kanban-board" id="cmdKanbanBoard">
+          <div class="kanban-col" data-col="Unassigned">
+            <div class="kanban-col-head"><strong>Unassigned</strong><span class="kanban-count" data-count-for="Unassigned">0</span></div>
+            <div class="kanban-cards" data-lane="Unassigned"></div>
+          </div>
+          <div class="kanban-col" data-col="Assigned">
+            <div class="kanban-col-head"><strong>Assigned</strong><span class="kanban-count" data-count-for="Assigned">0</span></div>
+            <div class="kanban-cards" data-lane="Assigned"></div>
+          </div>
+          <div class="kanban-col" data-col="In Progress">
+            <div class="kanban-col-head is-gold-col"><strong>In Progress</strong><span class="kanban-count" data-count-for="In Progress">0</span></div>
+            <div class="kanban-cards" data-lane="In Progress"></div>
+          </div>
+          <div class="kanban-col" data-col="Completed">
+            <div class="kanban-col-head is-done-col"><strong>Completed</strong><span class="kanban-count" data-count-for="Completed">0</span></div>
+            <div class="kanban-cards" data-lane="Completed"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================
+           VIEW 8: NEWS & UPDATES ONLY (Timeline & Publish Dispatches)
+           ================================================================= -->
+      <section class="cmd-view-pane" data-view-panel="news">
+        <div class="cmd-sec-head">
+          <div>
+            <span class="cmd-eyebrow-dark">ORGANIZATIONAL NEWS &amp; ACTIVITY FEED</span>
+            <h2>Bulletins, Dispatches &amp; Audit Timeline</h2>
+          </div>
+          <div class="cmd-row-actions">
+            <a href="news.html" class="cmd-btn-outline-dark">Open Public Newsroom &rarr;</a>
+            <button type="button" class="cmd-btn-gold" id="openPublishNewsModal">+ Publish Update</button>
+          </div>
+        </div>
+
+        <ol class="cmd-activity-timeline" id="cmdActivityTimeline"></ol>
+      </section>
+
+      <!-- =================================================================
+           VIEW 9: REPORTS CENTER ONLY
+           ================================================================= -->
+      <section class="cmd-view-pane" data-view-panel="reports">
+        <div class="cmd-sec-head">
+          <div>
+            <span class="cmd-eyebrow-dark">EXPORTABLE OPERATIONS REPORTS</span>
+            <h2>Audit Logs &amp; CSV Campaign Summaries</h2>
+          </div>
+          <button type="button" class="cmd-btn-gold" id="reportsDownloadBtn">Download Full CSV Report &darr;</button>
+        </div>
+
+        <div class="cmd-reports-grid">
+          <article class="cmd-kpi-box is-white">
+            <span class="cmd-eyebrow-dark">VOLUNTEER ROSTER</span>
+            <strong>2026 Q4 Registered Volunteers</strong>
+            <p class="cmd-kpi-foot">Includes ward assignments, verified service hours, and approval status.</p>
+            <button type="button" class="cmd-btn-forest" id="exportVolCsvBtn" style="margin-top:8px;">Export Volunteer CSV</button>
+          </article>
+          <article class="cmd-kpi-box is-sage-card">
+            <span class="cmd-eyebrow-dark">CAMPAIGN METRICS</span>
+            <strong>Active Campaigns Progress Pack</strong>
+            <p class="cmd-kpi-foot">Completion rates, participant counts, start/end milestones across 18 drives.</p>
+            <button type="button" class="cmd-btn-forest" id="exportCampCsvBtn" style="margin-top:8px;">Export Campaign CSV</button>
+          </article>
+        </div>
+      </section>
+
+      <!-- =================================================================
+           VIEW 10: PUBLIC ENQUIRY MESSAGES ONLY
+           ================================================================= -->
+      <section class="cmd-view-pane" data-view-panel="messages">
+        <div class="cmd-sec-head">
+          <div>
+            <span class="cmd-eyebrow-dark">CITIZEN INBOX &amp; WARD ENQUIRIES</span>
+            <h2>Recent Public Messages &amp; Coordination Desk</h2>
+          </div>
+          <a href="contact.html#contact-workspace" class="cmd-btn-outline-dark">Public Contact Hub &rarr;</a>
+        </div>
+
+        <div class="cmd-table-wrap">
+          <table class="cmd-data-table">
+            <thead>
+              <tr>
+                <th>Ref ID</th>
+                <th>Sender</th>
+                <th>Enquiry Type</th>
+                <th>Target Ward</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>CP-8412</strong></td>
+                <td>Lakshmi Narayanan</td>
+                <td>Partnerships &middot; Library Venue</td>
+                <td>Ward 101 &middot; Anna Nagar</td>
+                <td><span class="status-badge is-pending">Needs Reply</span></td>
+              </tr>
+              <tr>
+                <td><strong>CP-8409</strong></td>
+                <td>Senthil Kumar</td>
+                <td>Volunteer Enquiries &middot; Cleanups</td>
+                <td>Ward 125 &middot; Mylapore</td>
+                <td><span class="status-badge is-approved">Responded</span></td>
+              </tr>
+              <tr>
+                <td><strong>CP-8403</strong></td>
+                <td>Aishwarya Ravi</td>
+                <td>Campaign Enquiries &middot; Clean Transit</td>
+                <td>Ward 113 &middot; Anna Salai</td>
+                <td><span class="status-badge is-review">In Review</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- =================================================================
+           VIEW 11: SETTINGS & ADMIN PROFILE PANELS
+           ================================================================= -->
+      <section class="cmd-view-pane" data-view-panel="settings">
+        <div class="cmd-sec-head">
+          <div>
+            <span class="cmd-eyebrow-dark">SYSTEM CONFIGURATION</span>
+            <h2>Dashboard Notifications &amp; Access Controls</h2>
+          </div>
+        </div>
+        <div class="cmd-settings-card">
+          <label class="cmd-setting-row">
+            <span><strong>Dark Mode Lighting</strong><small>Switch between Forest Night Dark lighting and Warm Cream Light mode</small></span>
+            <input type="checkbox" id="adminDarkSettingToggle" />
+          </label>
+          <label class="cmd-setting-row">
+            <span><strong>Pending Volunteer Alerts</strong><small>Show topbar badge when new citizen applications arrive</small></span>
+            <input type="checkbox" checked />
+          </label>
+          <label class="cmd-setting-row">
+            <span><strong>Weekly Automatic CSV Digest</strong><small>Prepare campaign completion reports every Friday morning</small></span>
+            <input type="checkbox" checked />
+          </label>
+          <label class="cmd-setting-row">
+            <span><strong>Role-Scoped Ward Editing</strong><small>Restrict cross-ward edits for non-Lead coordinators</small></span>
+            <input type="checkbox" />
+          </label>
+        </div>
+      </section>
+
+      <section class="cmd-view-pane" data-view-panel="profile">
+        <div class="cmd-sec-head">
+          <div>
+            <span class="cmd-eyebrow-dark">ADMINISTRATOR PROFILE</span>
+            <h2>Account &amp; Regional HQ Credentials</h2>
+          </div>
+        </div>
+        <div class="cmd-profile-panel">
+          <img src="images/person-leadership.jpg" alt="Kavitha Ramanathan" />
+          <div>
+            <h3>Kavitha Ramanathan</h3>
+            <p>Director of Public Coordination &middot; Chennai Central HQ (Ward 113)</p>
+            <p>Email: <strong>chennaihq@civicpulse.org</strong> &middot; Helpline: <strong>+91 44 2815 4900</strong></p>
+            <span class="cmd-role-chip" id="profileRoleMirrored" style="display:inline-block;margin-top:8px;">Lead Administrator</span>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Interactive Modal Workspace -->
+  <div class="cmd-modal-backdrop" id="cmdModal" role="dialog" aria-modal="true" aria-labelledby="cmdModalTitle">
+    <div class="cmd-modal-card">
+      <div class="cmd-modal-head">
+        <h3 id="cmdModalTitle">Command Action</h3>
+        <button type="button" class="cmd-modal-close" id="cmdModalClose" aria-label="Close modal">&times;</button>
+      </div>
+      <div id="cmdModalBody"></div>
+    </div>
+  </div>
+
+  <div class="cmd-toast" id="cmdToast" role="status" aria-live="polite"></div>
+
+  <script src="js/framer-motion.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>

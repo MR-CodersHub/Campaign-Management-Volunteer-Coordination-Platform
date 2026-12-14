@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Privacy Policy &mdash; CivicPulse</title>
+  <link rel="icon" type="image/svg+xml" href="images/favicon.svg" />
+  <meta name="description" content="CivicPulse Privacy Policy explaining how citizen, volunteer, campaign, and event information is protected with complete transparency." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+
+  <script>
+    (function () {
+      var saved = localStorage.getItem("civicpulse-theme");
+      var preferred = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      document.documentElement.setAttribute("data-theme", saved || preferred);
+    })();
+  </script>
+
+  <link rel="stylesheet" href="css/themes.css" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <header class="site-header" id="siteHeader">
+    <nav class="navbar-inner" aria-label="Primary Navigation">
+      <a href="index.html" class="brand-link" aria-label="CivicPulse Home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
+            <circle cx="12" cy="6.2" r="2.4"/>
+            <path d="M6.8 19.2c0-2.9 2.3-5.2 5.2-5.2s5.2 2.3 5.2 5.2H6.8z"/>
+            <circle cx="5.2" cy="9.2" r="1.9"/>
+            <path d="M1.6 18.6c0-2.1 1.6-3.9 3.6-3.9.6 0 1.2.2 1.7.4-.6.9-1 2.2-1 3.5H1.6z"/>
+            <circle cx="18.8" cy="9.2" r="1.9"/>
+            <path d="M22.4 18.6h-4.3c0-1.3-.4-2.6-1-3.5.5-.2 1.1-.4 1.7-.4 2 0 3.6 1.8 3.6 3.9z"/>
+          </svg>
+        </span>
+        <span class="brand-divider" aria-hidden="true"></span>
+        <span class="brand-name">CivicPulse</span>
+      </a>
+
+      <div class="nav-pill-dock" role="navigation" aria-label="Main Sections">
+        <a href="index.html" class="nav-link" data-nav="home">Home</a>
+        <a href="about.html" class="nav-link" data-nav="about-page">About</a>
+        <a href="campaigns.html" class="nav-link" data-nav="campaigns-page">Campaigns</a>
+        <a href="volunteer.html" class="nav-link" data-nav="volunteer">Volunteer</a>
+        <a href="events.html" class="nav-link" data-nav="events">Events</a>
+        <a href="initiatives.html" class="nav-link" data-nav="initiatives">Initiatives</a>
+        <a href="news.html" class="nav-link" data-nav="news">News</a>
+        <a href="contact.html" class="nav-link" data-nav="contact">Contact</a>
+      </div>
+
+      <div class="nav-actions">
+        <button type="button" class="icon-circle-btn theme-toggle-btn" id="themeToggle" aria-label="Toggle dark and light theme" title="Switch Light / Dark Theme">
+          <svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" /></svg>
+          <svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4" /><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" /></svg>
+        </button>
+
+        <div class="profile-menu-wrap">
+          <button type="button" class="icon-circle-btn" id="profileToggle" aria-haspopup="true" aria-expanded="false" aria-label="Account and Dashboard Menu" title="Account &amp; Dashboards">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2" /><circle cx="12" cy="7" r="4" /></svg>
+          </button>
+
+          <div class="profile-dropdown" id="profileDropdown" role="menu">
+            <div class="profile-dropdown-header">
+              <div class="profile-dropdown-title">CivicPulse Portal</div>
+              <div class="profile-dropdown-sub">Access Accounts &amp; Tools</div>
+            </div>
+            <a href="login.html" class="dropdown-item" role="menuitem"><span class="dropdown-item-left">Login</span></a>
+            <a href="register.html" class="dropdown-item" role="menuitem"><span class="dropdown-item-left">Register</span></a>
+            <div class="dropdown-divider"></div>
+            <button type="button" class="dropdown-item" role="menuitem" data-jump-dashboard="admin">
+              <span class="dropdown-item-left">Admin Dashboard</span>
+              <span class="dropdown-badge">Lead</span>
+            </button>
+            <button type="button" class="dropdown-item" role="menuitem" data-jump-dashboard="user">
+              <span class="dropdown-item-left">User Dashboard</span>
+              <span class="dropdown-badge">Vol</span>
+            </button>
+          </div>
+        </div>
+
+        <a href="volunteer.html" class="btn-pill nav-cta-btn">
+          <span>Join Movement</span>
+          <span class="btn-pill-arrow" aria-hidden="true">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M13 5l7 7-7 7" /></svg>
+          </span>
+        </a>
+
+        <button type="button" class="icon-circle-btn mobile-menu-btn" id="mobileMenuBtn" aria-label="Open menu">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="4" x2="20" y1="7" y2="7"/><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="17" y2="17"/></svg>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <div class="mobile-drawer" id="mobileDrawer" aria-hidden="true">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+      <span class="brand-name">CivicPulse</span>
+      <button type="button" class="icon-circle-btn" id="closeMobileDrawer" aria-label="Close menu">&times;</button>
+    </div>
+    <a href="index.html" class="nav-link">Home</a>
+    <a href="about.html" class="nav-link">About</a>
+    <a href="campaigns.html" class="nav-link">Campaigns</a>
+    <a href="volunteer.html" class="nav-link">Volunteer</a>
+    <a href="events.html" class="nav-link">Events</a>
+    <a href="initiatives.html" class="nav-link">Initiatives</a>
+    <a href="news.html" class="nav-link">News</a>
+    <a href="contact.html" class="nav-link">Contact</a>
+  </div>
+
+  <main>
+    <section class="trust-hero-band">
+      <div class="container">
+        <div class="trust-hero-inner">
+          <span class="trust-hero-kicker">PRIVACY POLICY &middot; CITIZEN DATA CHARTER</span>
+          <h1 class="trust-hero-title">Your Trust. <em>Protected Clearly.</em></h1>
+          <p class="trust-hero-lead">
+            CivicPulse operates for public good and grassroots neighborhood coordination. We collect only the details necessary to assign volunteer shifts, coordinate ward events, and track civic impact &mdash; never for advertising or commercial resale.
+          </p>
+          <div class="trust-meta-strip">
+            <span class="trust-meta-chip">Effective: December 14, 2026</span>
+            <span class="trust-meta-chip">Zero Third-Party Ad Tracking</span>
+            <span class="trust-meta-chip">Full Export &amp; Erasure Rights</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="trust-body-section">
+      <div class="container trust-layout">
+        <aside class="trust-toc-card" aria-label="Privacy Policy Sections">
+          <h2>Policy Contents</h2>
+          <ul class="trust-toc-list">
+            <li><a href="#pp-collect">01. Information We Collect</a></li>
+            <li><a href="#pp-use">02. How We Use Details</a></li>
+            <li><a href="#pp-sharing">03. Ward Coordination Scope</a></li>
+            <li><a href="#pp-cookies">04. Storage &amp; Preferences</a></li>
+            <li><a href="#pp-rights">05. Your Privacy Rights</a></li>
+            <li><a href="#pp-contact">06. Data Protection Desk</a></li>
+          </ul>
+        </aside>
+
+        <div class="trust-article-stack">
+          <article class="trust-article-card" id="pp-collect">
+            <span class="trust-article-num">SECTION 01</span>
+            <h2>Information We Collect</h2>
+            <p>When you register an account, apply as a volunteer, RSVP to a public town hall, or submit an enquiry through our Contact Hub, we may collect:</p>
+            <ul>
+              <li><strong>Contact &amp; Identity Details:</strong> Full name, email address, phone number, neighborhood/ward, and emergency contact details for field safety.</li>
+              <li><strong>Participation Preferences:</strong> Selected civic focus areas (Education, Environment, Health, Welfare), weekly availability, and self-reported volunteer skills.</li>
+              <li><strong>Service Records:</strong> Checked-in campaign shifts, verified civic hours, event RSVPs, and coordinator notes recorded in your dashboard.</li>
+            </ul>
+          </article>
+
+          <article class="trust-article-card" id="pp-use">
+            <span class="trust-article-num">SECTION 02</span>
+            <h2>How CivicPulse Uses Your Information</h2>
+            <p>Your information is used strictly to support neighborhood organization and volunteer coordination:</p>
+            <ul>
+              <li>Assigning appropriate local ward shifts and preparing volunteer check-in rosters.</li>
+              <li>Sending requested event updates, town hall reminders, and organizational bulletins.</li>
+              <li>Generating verified community service certificates and anonymized aggregate ward impact metrics.</li>
+            </ul>
+          </article>
+
+          <article class="trust-article-card" id="pp-sharing">
+            <span class="trust-article-num">SECTION 03</span>
+            <h2>Ward Coordination &amp; Data Visibility</h2>
+            <p>CivicPulse never sells, rents, or trades citizen or volunteer contact lists with commercial brokers or third-party advertisers. Only authorized Ward Coordinators assigned to your specific campaign or shift can view your coordination details, strictly for safety and scheduling.</p>
+          </article>
+
+          <article class="trust-article-card" id="pp-cookies">
+            <span class="trust-article-num">SECTION 04</span>
+            <h2>Local Storage &amp; Theme Preferences</h2>
+            <p>CivicPulse uses lightweight browser storage (`localStorage`) exclusively to preserve interface preferences such as your Light or Dark lighting choice (`civicpulse-theme`) across pages. We do not deploy invasive cross-site behavioral advertising cookies.</p>
+          </article>
+
+          <article class="trust-article-card" id="pp-rights">
+            <span class="trust-article-num">SECTION 05</span>
+            <h2>Your Rights to Access, Export &amp; Removal</h2>
+            <p>You can view and update your personal volunteer fields directly inside your <a href="user-dashboard.html" style="text-decoration:underline;font-weight:700;">User Dashboard</a>, download your verified civic hours log as CSV at any time, or request complete account removal by contacting our team.</p>
+          </article>
+
+          <article class="trust-article-card" id="pp-contact">
+            <span class="trust-article-num">SECTION 06</span>
+            <h2>Contact Our Data &amp; Trust Officer</h2>
+            <p>For questions about volunteer data stewardship or to request record deletion, email <strong>hello@civicpulse.org</strong> or visit Central Hub HQ at <strong>240 Civic Commons Way, Suite 4B</strong>.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a href="index.html" class="brand-link" style="background:rgba(255,255,255,0.08);border-color:rgba(255,255,255,0.16);color:#ffffff;">
+            <span class="brand-mark" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
+                <circle cx="12" cy="6.2" r="2.4"/>
+                <path d="M6.8 19.2c0-2.9 2.3-5.2 5.2-5.2s5.2 2.3 5.2 5.2H6.8z"/>
+                <circle cx="5.2" cy="9.2" r="1.9"/>
+                <path d="M1.6 18.6c0-2.1 1.6-3.9 3.6-3.9.6 0 1.2.2 1.7.4-.6.9-1 2.2-1 3.5H1.6z"/>
+                <circle cx="18.8" cy="9.2" r="1.9"/>
+                <path d="M22.4 18.6h-4.3c0-1.3-.4-2.6-1-3.5.5-.2 1.1-.4 1.7-.4 2 0 3.6 1.8 3.6 3.9z"/>
+              </svg>
+            </span>
+            <span class="brand-name">CivicPulse</span>
+          </a>
+          <p class="footer-desc">
+            Transparent campaign management, volunteer mobilization, and civic assemblies designed for communities that lead together.
+          </p>
+        </div>
+
+        <div>
+          <h3 class="footer-heading">Platform &middot; Quick Links</h3>
+          <ul class="footer-links footer-links-two-col">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="campaigns.html">Campaigns</a></li>
+            <li><a href="volunteer.html">Volunteer</a></li>
+            <li><a href="events.html">Events</a></li>
+            <li><a href="initiatives.html">Initiatives</a></li>
+            <li><a href="news.html">News</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="footer-heading">Support &amp; Trust</h3>
+          <ul class="footer-links">
+            <li><a href="faq.html">FAQs &amp; Help</a></li>
+            <li><a href="privacy-policy.html">Privacy Policy</a></li>
+            <li><a href="terms-and-conditions.html">Terms &amp; Conditions</a></li>
+            <li><a href="login.html">Member &amp; Admin Portal</a></li>
+            <li><a href="volunteer.html#volunteer-registration">Volunteer Guidelines</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="footer-heading">Connect With Us</h3>
+          <ul class="footer-contact-list">
+            <li><a href="tel:+15552348910">+1 (555) 234-8910</a></li>
+            <li><a href="mailto:hello@civicpulse.org">hello@civicpulse.org</a></li>
+            <li><span>240 Civic Commons Way, Suite 4B</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>&copy; 2026 CivicPulse Organization. All rights reserved.</span>
+        <span>Non-partisan Civic Mobilization &amp; Public Welfare Platform</span>
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="js/framer-motion.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

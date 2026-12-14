@@ -1,0 +1,1023 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Community Initiatives â€” CivicPulse</title>
+  <link rel="icon" type="image/svg+xml" href="images/favicon.svg" />
+  <meta
+    name="description"
+    content="Together, We Build a Better Community. Explore CivicPulse community development initiatives, education labs, environmental care, public health, and interactive ward impact maps."
+  />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Prevent theme flash on load -->
+  <script>
+    (function () {
+      var saved = localStorage.getItem("civicpulse-theme");
+      var preferred = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      document.documentElement.setAttribute("data-theme", saved || preferred);
+    })();
+  </script>
+
+  <link rel="stylesheet" href="css/themes.css" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <!-- =======================================================================
+       FLOATING NAVBAR (Shared & Consistent)
+       ======================================================================= -->
+  <header class="site-header is-scrolled" id="siteHeader">
+    <nav class="navbar-inner" aria-label="Primary Navigation">
+      <a href="index.html" class="brand-link" aria-label="CivicPulse Home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
+            <circle cx="12" cy="6.2" r="2.4"/>
+            <path d="M6.8 19.2c0-2.9 2.3-5.2 5.2-5.2s5.2 2.3 5.2 5.2H6.8z"/>
+            <circle cx="5.2" cy="9.2" r="1.9"/>
+            <path d="M1.6 18.6c0-2.1 1.6-3.9 3.6-3.9.6 0 1.2.2 1.7.4-.6.9-1 2.2-1 3.5H1.6z"/>
+            <circle cx="18.8" cy="9.2" r="1.9"/>
+            <path d="M22.4 18.6h-4.3c0-1.3-.4-2.6-1-3.5.5-.2 1.1-.4 1.7-.4 2 0 3.6 1.8 3.6 3.9z"/>
+          </svg>
+        </span>
+        <span class="brand-divider" aria-hidden="true"></span>
+        <span class="brand-name">CivicPulse</span>
+      </a>
+
+      <div class="nav-pill-dock" role="navigation" aria-label="Main Sections">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="about.html" class="nav-link">About</a>
+        <a href="campaigns.html" class="nav-link">Campaigns</a>
+        <a href="volunteer.html" class="nav-link">Volunteer</a>
+        <a href="events.html" class="nav-link">Events</a>
+        <a href="initiatives.html" class="nav-link active" aria-current="page">Initiatives</a>
+        <a href="news.html" class="nav-link">News</a>
+        <a href="contact.html" class="nav-link">Contact</a>
+      </div>
+
+      <div class="nav-actions">
+        <button
+          type="button"
+          class="icon-circle-btn theme-toggle-btn"
+          id="themeToggle"
+          aria-label="Toggle dark and light theme"
+          title="Switch Light / Dark Theme"
+        >
+          <svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
+          </svg>
+          <svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="4" />
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
+          </svg>
+        </button>
+
+        <div class="profile-menu-wrap">
+          <button
+            type="button"
+            class="icon-circle-btn"
+            id="profileToggle"
+            aria-haspopup="true"
+            aria-expanded="false"
+            aria-label="Account and Dashboard Menu"
+            title="Account &amp; Dashboards"
+          >
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2" />
+              <circle cx="12" cy="7" r="4" />
+            </svg>
+          </button>
+
+          <div class="profile-dropdown" id="profileDropdown" role="menu">
+            <div class="profile-dropdown-header">
+              <div class="profile-dropdown-title">CivicPulse Portal</div>
+              <div class="profile-dropdown-sub">Access Accounts &amp; Tools</div>
+            </div>
+            <a href="login.html" class="dropdown-item" role="menuitem">
+              <span class="dropdown-item-left">Login</span>
+            </a>
+            <a href="register.html" class="dropdown-item" role="menuitem">
+              <span class="dropdown-item-left">Register</span>
+            </a>
+            <div class="dropdown-divider"></div>
+            <button type="button" class="dropdown-item" role="menuitem" data-jump-dashboard="admin">
+              <span class="dropdown-item-left">Admin Dashboard</span>
+              <span class="dropdown-badge">Lead</span>
+            </button>
+            <button type="button" class="dropdown-item" role="menuitem" data-jump-dashboard="user">
+              <span class="dropdown-item-left">User Dashboard</span>
+              <span class="dropdown-badge">Vol</span>
+            </button>
+          </div>
+        </div>
+
+        <a href="#impact-areas" class="btn-pill nav-cta-btn">
+          <span>Explore Programs</span>
+          <span class="btn-pill-arrow" aria-hidden="true">&darr;</span>
+        </a>
+
+        <button type="button" class="icon-circle-btn mobile-menu-btn" id="mobileMenuBtn" aria-label="Open menu">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="4" x2="20" y1="7" y2="7"/><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="17" y2="17"/></svg>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Mobile Drawer -->
+  <div class="mobile-drawer" id="mobileDrawer" aria-hidden="true">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+      <span class="brand-name" style="color:var(--text-primary);">CivicPulse</span>
+      <button type="button" class="icon-circle-btn" id="closeMobileDrawer" aria-label="Close menu">&times;</button>
+    </div>
+    <a href="index.html" class="nav-link">Home</a>
+    <a href="about.html" class="nav-link">About</a>
+    <a href="campaigns.html" class="nav-link">Campaigns</a>
+    <a href="volunteer.html" class="nav-link">Volunteer</a>
+    <a href="events.html" class="nav-link">Events</a>
+    <a href="initiatives.html" class="nav-link active">Initiatives</a>
+    <a href="news.html" class="nav-link">News</a>
+    <a href="contact.html" class="nav-link">Contact</a>
+  </div>
+
+  <main class="initiatives-main">
+    <!-- =====================================================================
+         01. HERO - COMMUNITY INITIATIVES STAGE & LIVE IMPACT OVERLAYS
+         ===================================================================== -->
+    <section class="init-stage-hero" id="initiatives-hero">
+      <div class="container init-stage-inner">
+        <div class="init-stage-grid">
+          <!-- Left Editorial Column -->
+          <div class="init-stage-left">
+            <div class="init-stage-eyebrow">
+              <span class="hero-gold-dash" aria-hidden="true"></span>
+              <span>CIVICPULSE COMMUNITY INITIATIVES &amp; GRASSROOTS IMPACT</span>
+            </div>
+
+            <h1 class="init-stage-headline">
+              Action on the ground.<br />
+              <em>Impact in our</em><br />
+              <em>neighborhoods.</em>
+            </h1>
+
+            <p class="init-stage-sub">
+              Explore 14+ live, citizen-driven initiatives transforming our cities. From urban greening and public welfare to community health networks, we empower neighborhoods to design, fund, and lead their own progress.
+            </p>
+
+            <!-- 5 Interactive Initiative Topic Pills -->
+            <div class="init-topic-pills" aria-label="Explore Initiative Focus Areas">
+              <a href="initiative-details.html?id=urban-canopy-commons" class="init-topic-chip">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#6ee7b7" stroke-width="2.2" aria-hidden="true"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></svg>
+                <span>Urban Greening</span>
+              </a>
+              <a href="initiative-details.html?id=neighbor-care-pantry" class="init-topic-chip">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fca5a5" stroke-width="2.2" aria-hidden="true"><path d="M12 20.94c1.5 0 2.75 1.06 4 1.06 3 0 6-8 6-12.22A4.91 4.91 0 0 0 17 5c-2.22 0-4 1.44-5 2-1-.56-2.78-2-5-2a4.9 4.9 0 0 0-5 4.78C2 14 5 22 8 22c1.25 0 2.5-1.06 4-1.06Z"/><path d="M10 2c1 .5 2 2 2 5"/></svg>
+                <span>Food Security</span>
+              </a>
+              <a href="initiative-details.html?id=community-health-hubs" class="init-topic-chip">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#93c5fd" stroke-width="2.2" aria-hidden="true"><path d="M4.8 2.3A.3.3 0 1 0 5 2H4a2 2 0 0 0-2 2v5a6 6 0 0 0 6 6v0a6 6 0 0 0 6-6V4a2 2 0 0 0-2-2h-1a.2.2 0 1 0 .3.3"/><path d="M8 15v1a6 6 0 0 0 6 6v0a6 6 0 0 0 6-6v-4"/><circle cx="20" cy="10" r="2"/></svg>
+                <span>Health &amp; Well-being</span>
+              </a>
+              <a href="initiative-details.html?id=every-child-education" class="init-topic-chip">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fde047" stroke-width="2.2" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+                <span>Youth &amp; Literacy</span>
+              </a>
+              <a href="initiative-details.html?id=project-green-streets" class="init-topic-chip">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fcd34d" stroke-width="2.2" aria-hidden="true"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+                <span>Neighborhood Renewal</span>
+              </a>
+            </div>
+
+            <div class="hero-cta-row" style="margin-top:24px;">
+              <a href="#areas-of-impact" class="btn-pill hero-btn-gold">
+                <span>Support an Initiative</span>
+                <span aria-hidden="true" style="font-size:1.05rem;">&rarr;</span>
+              </a>
+              <a href="contact.html#contact-workspace" class="init-pitch-btn">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#f5bc00" stroke-width="2.2" aria-hidden="true"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+                <span>Pitch a New Initiative</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Right Slanted Curved Showcase + Floating Live Metric Overlays -->
+          <div class="init-stage-visual">
+            <!-- Luminous Concentric Orbit Glow Arcs -->
+            <svg class="init-stage-arcs" viewBox="0 0 540 500" fill="none" aria-hidden="true">
+              <circle cx="290" cy="250" r="228" stroke="rgba(245, 188, 0, 0.25)" stroke-width="1.2" />
+              <circle cx="290" cy="250" r="190" stroke="rgba(245, 188, 0, 0.36)" stroke-width="1.5" stroke-dasharray="6 8" />
+            </svg>
+
+            <!-- Slanted Organic Community Garden Frame -->
+            <figure class="init-garden-frame">
+              <img
+                src="images/initiatives-hero.jpg"
+                alt="Neighbors and CivicPulse volunteers planting flowers and tending raised community beds"
+              />
+            </figure>
+
+            <!-- Floating Card 1: Green Neighborhoods Progress -->
+            <div class="init-float-metric is-top">
+              <div class="init-metric-head">
+                <span class="init-metric-icon is-leaf" aria-hidden="true">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6"/></svg>
+                </span>
+                <div>
+                  <strong>Green Neighborhoods Initiative</strong>
+                  <small>&bull; Active in 28 Wards</small>
+                </div>
+              </div>
+              <div class="init-metric-pct">&bull; 84% Target Achieved</div>
+              <div class="init-metric-bar" aria-hidden="true">
+                <span class="init-metric-fill" style="width:84%;"></span>
+              </div>
+              <div class="init-metric-foot">&bull; 12,400+ Trees Planted</div>
+            </div>
+
+            <!-- Floating Card 2: Community Food Security -->
+            <div class="init-float-metric is-bottom">
+              <div class="init-metric-head">
+                <span class="init-metric-icon is-heart" aria-hidden="true">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 20.5C12 20.5 3.8 15.1 3.8 9.2C3.8 6.4 5.9 4.3 8.5 4.3C10.1 4.3 11.4 5.1 12 6.4C12.6 5.1 13.9 4.3 15.5 4.3C18.1 4.3 20.2 6.4 20.2 9.2C20.2 15.1 12 20.5 12 20.5Z"/></svg>
+                </span>
+                <div>
+                  <strong>Community Food Security Network</strong>
+                </div>
+              </div>
+              <div class="init-metric-stats">
+                <span>&bull; 18,200+ Residents Served</span>
+                <span>&bull; 34 Distribution Hubs</span>
+              </div>
+              <a href="initiative-details.html?id=neighbor-care-pantry" class="init-join-link">Join Drive &rarr;</a>
+            </div>
+
+            <!-- Metallic Brushed Gold Seal -->
+            <div class="hero-circle-stamp init-gold-coin" aria-label="People, Purpose, Progress, Est. 2024">
+              <svg viewBox="0 0 120 120" class="hero-stamp-svg">
+                <defs>
+                  <linearGradient id="initCoinGrad" x1="0" y1="0" x2="120" y2="120" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="#ffe78a"/>
+                    <stop offset="52%" stop-color="#f5bc00"/>
+                    <stop offset="100%" stop-color="#c99100"/>
+                  </linearGradient>
+                  <path id="initStampCircle" d="M 60, 60 m -41, 0 a 41,41 0 1,1 82,0 a 41,41 0 1,1 -82,0" />
+                </defs>
+                <circle cx="60" cy="60" r="57" fill="url(#initCoinGrad)" stroke="#123a29" stroke-width="3" />
+                <circle cx="60" cy="60" r="30" fill="rgba(255, 255, 255, 0.16)" stroke="#123a29" stroke-width="1.2" opacity="0.55" />
+                <text fill="#112b1f" font-size="10.2" font-weight="800" font-family="Plus Jakarta Sans, sans-serif" letter-spacing="1.25">
+                  <textPath href="#initStampCircle" startOffset="2%">PEOPLE &bull; PURPOSE &bull; PROGRESS &bull; EST. 2024 &bull;</textPath>
+                </text>
+                <g transform="translate(42, 43)" fill="#123a29">
+                  <circle cx="18" cy="11" r="4.5" />
+                  <path d="M10 26c0-4.4 3.6-8 8-8s8 3.6 8 8" />
+                  <circle cx="7" cy="13.5" r="3.4" />
+                  <path d="M1 26c0-3.2 2.6-5.8 6-5.8" />
+                  <circle cx="29" cy="13.5" r="3.4" />
+                  <path d="M35 26c0-3.2-2.6-5.8-6-5.8" />
+                </g>
+              </svg>
+            </div>
+
+            <!-- Featured Urban Renewal Pill Card -->
+            <a href="initiative-details.html?id=project-green-streets" class="init-featured-badge">
+              <span class="init-pin-circle" aria-hidden="true">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+              </span>
+              <div>
+                <small>Featured Initiative:</small>
+                <strong>Urban Renewal Project &middot; Ward 14</strong>
+              </div>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         02. OUR AREAS OF IMPACT - 4 VISUALLY DISTINCTIVE INITIATIVE LAYOUTS
+         ===================================================================== -->
+    <section class="section-pad init-areas-section" id="areas-of-impact">
+      <div class="container">
+        <div class="events-section-intro">
+          <div>
+            <span class="eyebrow"><span class="eyebrow-dot"></span> 02 &middot; Our Areas of Impact</span>
+            <h2 class="section-title">Where Ongoing <em>Change Happens.</em></h2>
+          </div>
+          <p class="events-intro-note">
+            Four distinct neighborhood commitments addressing long-term learning, urban ecology, preventative care, and youth empowerment. Click any area to open full program details.
+          </p>
+        </div>
+
+        <div class="init-distinct-grid">
+          <!-- 1. Education for All (Tall Editorial Arch + Diagonal Ribbon Hover) -->
+          <a href="initiative-details.html?id=every-child-education" class="init-pillar-block is-education">
+            <div class="init-pillar-media">
+              <img src="images/campaign-education.jpg" alt="Volunteers mentoring students in ward library annex" />
+              <span class="init-pillar-index">01</span>
+            </div>
+            <div class="init-pillar-scrim"></div>
+            <div class="init-pillar-body">
+              <span class="init-pillar-tag">320+ Students Supported</span>
+              <h3>Education for All</h3>
+              <p>Learning opportunities, after-school library labs, bilingual books, and educational support.</p>
+              <span class="init-pillar-link">View Education Initiative &rarr;</span>
+            </div>
+          </a>
+
+          <!-- 2. Greener Neighborhoods (Wide Panoramic Canopy + Leaf Frame Shift Hover) -->
+          <a href="initiative-details.html?id=urban-canopy-commons" class="init-pillar-block is-green">
+            <div class="init-pillar-media">
+              <img src="images/initiative-community.jpg" alt="Neighbors planting shade trees and pocket parks" />
+              <span class="init-pillar-index">02</span>
+            </div>
+            <div class="init-pillar-scrim"></div>
+            <div class="init-pillar-body">
+              <span class="init-pillar-tag">14 Pocket Parks Restored</span>
+              <h3>Greener Neighborhoods</h3>
+              <p>Urban environmental awareness, native shade tree corridors, and community compost sustainability.</p>
+              <span class="init-pillar-link">View Green Initiative &rarr;</span>
+            </div>
+          </a>
+
+          <!-- 3. Healthy Communities (Contrast Split Panel + Glow Border Hover) -->
+          <a href="initiative-details.html?id=community-health-hubs" class="init-pillar-block is-health">
+            <div class="init-pillar-media">
+              <img src="images/campaign-health.jpg" alt="Neighborhood preventative wellness and awareness camp" />
+              <span class="init-pillar-index">03</span>
+            </div>
+            <div class="init-pillar-scrim"></div>
+            <div class="init-pillar-body">
+              <span class="init-pillar-tag">1,000+ Free Screenings</span>
+              <h3>Healthy Communities</h3>
+              <p>Public health and wellness awareness clinics, blood drives, and regular elder home visits.</p>
+              <span class="init-pillar-link">View Health Initiative &rarr;</span>
+            </div>
+          </a>
+
+          <!-- 4. Youth Empowerment (Staggered Corner Offset + Dual Border Expand Hover) -->
+          <a href="initiative-details.html?id=youth-empowerment" class="init-pillar-block is-youth">
+            <div class="init-pillar-media">
+              <img src="images/about-orbit-gathering.jpg" alt="Youth fellows organizing civic initiatives around board" />
+              <span class="init-pillar-index">04</span>
+            </div>
+            <div class="init-pillar-scrim"></div>
+            <div class="init-pillar-body">
+              <span class="init-pillar-tag">180+ Youth Fellows</span>
+              <h3>Youth Empowerment</h3>
+              <p>Practical civic skills, leadership mentoring workshops, and real youth community participation.</p>
+              <span class="init-pillar-link">View Youth Initiative &rarr;</span>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         03. IMPACT IN ACTION - ASYMMETRICAL STORYTELLING + OVERLAPPING COUNTERS
+         ===================================================================== -->
+    <section class="section-pad init-action-section" id="impact-in-action">
+      <div class="container">
+        <div class="init-action-story-grid">
+          <!-- Left: Overlapping Asymmetric Editorial Photography + Floating Counter Callouts -->
+          <div class="init-action-visual">
+            <figure class="init-action-photo-main">
+              <img src="images/hero-greenery.jpg" alt="Volunteers preparing rooftop harvest baskets for neighborhood households" />
+            </figure>
+
+            <figure class="init-action-photo-inset">
+              <img src="images/about-showcase-inset.jpg" alt="Neighborhood residents planting community garden beds" />
+            </figure>
+
+            <div class="init-action-float-stat">
+              <strong data-init-count="84" data-init-suffix="%">84%</strong>
+              <span>Ward Household Coverage Achieved</span>
+            </div>
+          </div>
+
+          <!-- Right: Editorial Storytelling Breakdown (Not Plain Cards) -->
+          <div class="init-action-narrative">
+            <span class="eyebrow"><span class="eyebrow-dot"></span> 03 &middot; Impact in Action &middot; Real Work, Real Change</span>
+
+            <h2 class="section-title" style="margin-top:12px;">
+              Rooftop Harvest &amp; <em>Neighborhood Care Network.</em>
+            </h2>
+
+            <p class="init-action-lead">
+              <strong>Community Involved:</strong> Eastside &amp; Central Wards (Wards 4, 5 &amp; 8) &mdash; uniting rooftop growers, cyclists, and retired counselors.
+            </p>
+
+            <div class="init-story-ledger">
+              <div class="init-ledger-row">
+                <small>THE PROBLEM ADDRESSED</small>
+                <p>Working families and mobility-limited seniors in dense inner wards lacked consistent weekly access to fresh greens and timely tenant-housing guidance.</p>
+              </div>
+
+              <div class="init-ledger-row">
+                <small>ACTIVITIES CONDUCTED</small>
+                <p>Volunteers converted 12 unused civic rooftops into irrigated harvest beds, paired bicycle couriers for Saturday doorstep drops, and stationed pro-bono housing desks on site.</p>
+              </div>
+            </div>
+
+            <!-- Inline Animated Progress Counters -->
+            <div class="init-action-metrics">
+              <div>
+                <strong data-init-count="546" data-init-suffix="+">546+</strong>
+                <span>Households Served Weekly</span>
+              </div>
+              <div>
+                <strong data-init-count="12" data-init-suffix=" Tons">12 Tons</strong>
+                <span>Zero-Mile Harvest Shared</span>
+              </div>
+              <div>
+                <strong data-init-count="28" data-init-suffix=" Wards">28 Wards</strong>
+                <span>Connected Volunteers</span>
+              </div>
+            </div>
+
+            <div style="margin-top:26px;">
+              <a href="initiative-details.html?id=neighbor-care-pantry" class="btn-pill hero-btn-gold">
+                <span>Read Initiative Case Study</span>
+                <span class="btn-pill-arrow" aria-hidden="true">&rarr;</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         04. THE INITIATIVE JOURNEY - 5 STAGES WITH SELF-DRAWING CONNECTING LINE
+         ===================================================================== -->
+    <section class="section-pad init-journey-section" id="initiative-journey">
+      <div class="container">
+        <div class="section-header-center">
+          <span class="eyebrow"><span class="eyebrow-dot"></span> 04 &middot; The Initiative Journey</span>
+          <h2 class="section-title">From Concern to <em>Lasting Impact.</em></h2>
+          <p class="section-subtitle">How CivicPulse listens across neighborhoods and turns everyday challenges into sustained, measurable community initiatives.</p>
+        </div>
+
+        <div class="init-journey-track" id="initJourneyTrack">
+          <!-- Animated Self-Drawing Connecting Line -->
+          <div class="init-journey-rail" aria-hidden="true">
+            <div class="init-journey-fill" id="initJourneyLineFill"></div>
+          </div>
+
+          <div class="init-journey-stages">
+            <article class="init-journey-node is-lit">
+              <div class="journey-node-badge">01</div>
+              <h3>Identify the Need</h3>
+              <p>Understand local challenges and community concerns directly from resident listening walks.</p>
+            </article>
+
+            <article class="init-journey-node">
+              <div class="journey-node-badge">02</div>
+              <h3>Plan the Initiative</h3>
+              <p>Define clear objectives, shared resources, neighborhood venues, and captain responsibilities.</p>
+            </article>
+
+            <article class="init-journey-node">
+              <div class="journey-node-badge">03</div>
+              <h3>Bring People Together</h3>
+              <p>Coordinate passionate volunteers, educators, medics, and trusted community partners.</p>
+            </article>
+
+            <article class="init-journey-node">
+              <div class="journey-node-badge">04</div>
+              <h3>Take Action</h3>
+              <p>Conduct weekly workshops, neighborhood cleanups, health camps, and mentoring sessions.</p>
+            </article>
+
+            <article class="init-journey-node">
+              <div class="journey-node-badge">05</div>
+              <h3>Measure the Impact</h3>
+              <p>Track continuous progress, gather feedback, and document open community outcomes.</p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         05. COMMUNITIES WE SUPPORT - INTERACTIVE CIRCULAR ORBIT VISUAL
+         ===================================================================== -->
+    <section class="section-pad init-orbit-section" id="communities-supported">
+      <div class="container">
+        <div class="section-header-center">
+          <span class="eyebrow"><span class="eyebrow-dot"></span> 05 &middot; Communities We Support</span>
+          <h2 class="section-title">Who Thrives Through <em>Our Work.</em></h2>
+          <p class="section-subtitle">Hover or select any community group around the circle to inspect the active initiatives built alongside them.</p>
+        </div>
+
+        <!-- Balanced 3-Column Visual Circular Orbit Stage (No Blank Margins) -->
+        <div class="orbit-tri-layout">
+          <!-- Left Visual Card -->
+          <article class="orbit-side-card">
+            <div class="orbit-side-photo">
+              <img id="orbitLeftImg" src="images/campaign-education.jpg" alt="Community beneficiaries smiling together" />
+              <span class="orbit-side-pill" id="orbitLeftTag">Ward Support Highlight</span>
+            </div>
+            <div class="orbit-side-copy">
+              <h4 id="orbitLeftHeading">Neighborhood Access</h4>
+              <p id="orbitLeftText">Every initiative removes everyday barriers—from evening homework tables to doorstep groceries.</p>
+            </div>
+          </article>
+
+          <!-- Center Interactive Circular Ring -->
+          <div class="orbit-interactive-stage">
+            <div class="orbit-wheel-container" id="communityOrbitWheel">
+              <svg class="orbit-ring-svg" viewBox="0 0 480 480" aria-hidden="true">
+                <circle cx="240" cy="240" r="196" fill="none" stroke="rgba(24, 77, 55, 0.22)" stroke-width="2" stroke-dasharray="6 8" />
+                <circle cx="240" cy="240" r="136" fill="none" stroke="rgba(245, 188, 0, 0.5)" stroke-width="1.5" />
+              </svg>
+
+              <!-- Central Live Readout Hub -->
+              <div class="orbit-center-hub">
+                <span class="orbit-hub-kicker" id="orbitDetailCount">320+ Families</span>
+                <h3 id="orbitDetailGroup">Children &amp; Students</h3>
+                <p id="orbitDetailDesc">Free evening tutoring annexes, bilingual learning backpacks, and neighborhood reading clubs.</p>
+                <div class="orbit-hub-program" id="orbitDetailInitiatives">Program: Every Child Deserves Education</div>
+                <a id="orbitDetailLink" href="initiative-details.html?id=every-child-education" class="campaign-action-link" style="margin-top:8px;">
+                  Explore Initiative &rarr;
+                </a>
+              </div>
+
+              <!-- 5 Interactive Radial Nodes -->
+              <button type="button" class="orbit-node-btn active" style="--angle: -90deg;"
+                data-orbit-group="Children &amp; Students"
+                data-orbit-count="320+ Families Reached"
+                data-orbit-desc="Free evening homework annexes, stocked reading corners, and seasonal school study kits."
+                data-orbit-prog="Program: Every Child Deserves Education"
+                data-orbit-link="initiative-details.html?id=every-child-education"
+                data-orbit-left-img="images/campaign-education.jpg"
+                data-orbit-right-img="images/hero-volunteers.jpg">
+                <span>Children &amp;<br />Students</span>
+              </button>
+
+              <button type="button" class="orbit-node-btn" style="--angle: -18deg;"
+                data-orbit-group="Women &amp; Families"
+                data-orbit-count="540+ Households Supported"
+                data-orbit-desc="Fresh harvest crates, multilingual tenant advocacy desks, and family health workshops."
+                data-orbit-prog="Program: Rooftop Harvest &amp; Care Network"
+                data-orbit-link="initiative-details.html?id=neighbor-care-pantry"
+                data-orbit-left-img="images/hero-greenery.jpg"
+                data-orbit-right-img="images/events-hero.jpg">
+                <span>Women &amp;<br />Families</span>
+              </button>
+
+              <button type="button" class="orbit-node-btn" style="--angle: 54deg;"
+                data-orbit-group="Youth Communities"
+                data-orbit-count="180+ Youth Fellows"
+                data-orbit-desc="Hands-on civic leadership fellowships, climate stewardship crews, and public speaking training."
+                data-orbit-prog="Program: Youth Empowerment Fellowship"
+                data-orbit-link="initiative-details.html?id=youth-empowerment"
+                data-orbit-left-img="images/about-showcase-main.jpg"
+                data-orbit-right-img="images/about-orbit-gathering.jpg">
+                <span>Youth<br />Communities</span>
+              </button>
+
+              <button type="button" class="orbit-node-btn" style="--angle: 126deg;"
+                data-orbit-group="Senior Citizens"
+                data-orbit-count="410+ Seniors Connected"
+                data-orbit-desc="Weekly doorstep wellness check-ins, digital literacy buddies, and preventative health screenings."
+                data-orbit-prog="Program: Preventative Health &amp; Care Hubs"
+                data-orbit-link="initiative-details.html?id=community-health-hubs"
+                data-orbit-left-img="images/campaign-health.jpg"
+                data-orbit-right-img="images/initiatives-hero.jpg">
+                <span>Senior<br />Citizens</span>
+              </button>
+
+              <button type="button" class="orbit-node-btn" style="--angle: 198deg;"
+                data-orbit-group="Local Neighborhoods"
+                data-orbit-count="28 Civic Wards"
+                data-orbit-desc="Restored pocket parks, zero-waste green streets, and accessible community gathering pavilions."
+                data-orbit-prog="Program: Project Green Streets &amp; Canopy"
+                data-orbit-link="initiative-details.html?id=project-green-streets"
+                data-orbit-left-img="images/campaigns-hero.jpg"
+                data-orbit-right-img="images/initiative-community.jpg">
+                <span>Local<br />Neighborhoods</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Right Visual Card -->
+          <article class="orbit-side-card">
+            <div class="orbit-side-photo">
+              <img id="orbitRightImg" src="images/hero-volunteers.jpg" alt="Volunteers leading neighborhood care groups" />
+              <span class="orbit-side-pill">Volunteer-Led</span>
+            </div>
+            <div class="orbit-side-copy">
+              <h4>Shared Belonging</h4>
+              <p>Local mentors, nurses, educators, and block stewards partner long-term with the neighbors they serve.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         06. INITIATIVE SPOTLIGHT - HORIZONTAL STORYTELLING SLIDER (ONE AT A TIME)
+         ===================================================================== -->
+    <section class="section-pad init-spotlight-section" id="initiative-spotlight">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="eyebrow"><span class="eyebrow-dot"></span> 06 &middot; Initiative Spotlight &middot; Stories Behind the Change</span>
+            <h2 class="section-title">Featured Program <em>Spotlight.</em></h2>
+          </div>
+
+          <div class="spotlight-slider-controls">
+            <button type="button" class="icon-circle-btn" id="spotPrevBtn" aria-label="Previous spotlight initiative">&larr;</button>
+            <span class="spotlight-counter" id="spotCounterLabel">01 / 04</span>
+            <button type="button" class="icon-circle-btn" id="spotNextBtn" aria-label="Next spotlight initiative">&rarr;</button>
+          </div>
+        </div>
+
+        <!-- Horizontal Slider Stage (Shows 1 Rich Spotlight Story at a Time) -->
+        <div class="init-spotlight-frame">
+          <div class="init-spotlight-media">
+            <img id="spotImg" src="images/campaigns-hero.jpg" alt="Project Green Streets volunteers caring for public corridors" />
+            <span class="role-badge" id="spotCategoryBadge" style="position:absolute;top:20px;left:20px;">Environmental Care &middot; Ward 4 &amp; 8</span>
+          </div>
+
+          <div class="init-spotlight-body">
+            <h3 id="spotTitle">Project Green Streets</h3>
+            <p class="init-spotlight-tagline" id="spotTagline">
+              A neighborhood initiative focused on cleaner public spaces, shared street gardening, and ongoing environmental awareness.
+            </p>
+
+            <div class="init-spotlight-specs">
+              <div>
+                <small>PROJECT BACKGROUND</small>
+                <p id="spotBackground">Launched after ward walks identified littered transit stops and unshaded sidewalks facing rising summer heat.</p>
+              </div>
+              <div>
+                <small>CORE OBJECTIVE</small>
+                <p id="spotObjective">Maintain 18 resident-adopted street blocks with weekly sorting sweeps, planter beds, and storm-drain care.</p>
+              </div>
+              <div>
+                <small>ONGOING ACTIVITIES</small>
+                <p id="spotActivities">Saturday morning block sweeps, school eco-clubs, native planter tending, and household sorting kits.</p>
+              </div>
+            </div>
+
+            <div class="campaign-progress-wrap" style="margin-top:6px;">
+              <div class="progress-meta">
+                <span id="spotProgressLabel">Current Progress: 14 of 18 Street Corridors Active</span>
+                <span id="spotProgressPct">78%</span>
+              </div>
+              <div class="horiz-progress-track">
+                <div class="horiz-progress-fill is-static-ready" id="spotProgressFill" style="width:78%;"></div>
+              </div>
+            </div>
+
+            <div class="spotlight-footer-actions">
+              <a id="spotViewLink" href="initiative-details.html?id=project-green-streets" class="btn-pill hero-btn-gold">
+                <span>View Initiative</span>
+                <span class="btn-pill-arrow" aria-hidden="true">&rarr;</span>
+              </a>
+
+              <div class="spotlight-dots" id="spotDotsNav" aria-label="Select initiative story">
+                <button type="button" class="spot-dot active" data-spot-idx="0">Green Streets</button>
+                <button type="button" class="spot-dot" data-spot-idx="1">Education Hubs</button>
+                <button type="button" class="spot-dot" data-spot-idx="2">Health Hubs</button>
+                <button type="button" class="spot-dot" data-spot-idx="3">Youth Fellows</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         07. OUR IMPACT ACROSS COMMUNITIES - COMPACT BOLD NUMBERS STRIP
+         ===================================================================== -->
+    <section class="section-pad" id="impact-stats" style="padding-top:20px;padding-bottom:24px;">
+      <div class="container">
+        <div class="init-numbers-compact">
+          <div class="init-numbers-head">
+            <span class="eyebrow" style="background:rgba(255,255,255,0.12);color:#f5bc00;border-color:rgba(245,188,0,0.45);">
+              <span class="eyebrow-dot"></span> 07 &middot; Collective Numbers
+            </span>
+            <h2 class="section-title" style="color:#ffffff;font-size:clamp(1.75rem,2.6vw,2.25rem);margin-top:8px;">
+              Sustained Progress Across <em>Every Ward.</em>
+            </h2>
+          </div>
+
+          <div class="init-bold-metrics">
+            <article class="init-bold-metric">
+              <div class="init-bold-num" data-init-count="28" data-init-suffix="+">28+</div>
+              <div class="init-bold-label">Communities Reached</div>
+            </article>
+
+            <article class="init-bold-metric">
+              <div class="init-bold-num" data-init-count="120" data-init-suffix="+">120+</div>
+              <div class="init-bold-label">Activities Conducted</div>
+            </article>
+
+            <article class="init-bold-metric">
+              <div class="init-bold-num" data-init-count="15" data-init-suffix="+">15+</div>
+              <div class="init-bold-label">Ongoing Programs</div>
+            </article>
+
+            <article class="init-bold-metric">
+              <div class="init-bold-num" data-init-count="2.5" data-init-decimal="1" data-init-suffix="K+">2.5K+</div>
+              <div class="init-bold-label">People Engaged</div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         07B. NEIGHBORHOOD GUILDS & LOCAL PARTNER NETWORKS
+         ===================================================================== -->
+    <section class="section-pad init-guilds-section" id="initiative-partners">
+      <div class="container">
+        <div class="events-section-intro">
+          <div>
+            <span class="eyebrow"><span class="eyebrow-dot"></span> Community Ecosystem</span>
+            <h2 class="section-title">Neighborhood Guilds &amp; <em>Trusted Partners.</em></h2>
+          </div>
+          <p class="events-intro-note">
+            Long-term civic initiatives thrive when volunteer teachers, nurses, urban gardeners, and neighborhood libraries coordinate under shared community stewardship.
+          </p>
+        </div>
+
+        <div class="init-guilds-grid">
+          <article class="init-guild-card">
+            <div class="init-guild-photo">
+              <img src="images/campaign-education.jpg" alt="Educators and Library Guild" />
+              <span class="init-guild-pill">9 Libraries</span>
+            </div>
+            <div class="init-guild-body">
+              <h3>Educators &amp; Librarians Guild</h3>
+              <p>Retired teachers and university mentors staffing bilingual homework labs and reading corners three nights a week.</p>
+              <a href="initiative-details.html?id=every-child-education" class="campaign-action-link">Explore Education Work &rarr;</a>
+            </div>
+          </article>
+
+          <article class="init-guild-card">
+            <div class="init-guild-photo">
+              <img src="images/initiative-community.jpg" alt="Urban Canopy Stewards" />
+              <span class="init-guild-pill">14 Pocket Parks</span>
+            </div>
+            <div class="init-guild-body">
+              <h3>Urban Canopy &amp; Green Stewards</h3>
+              <p>Municipal arborists and resident block captains caring for young shade trees, pocket gardens, and rain basins.</p>
+              <a href="initiative-details.html?id=urban-canopy-commons" class="campaign-action-link">Explore Green Care &rarr;</a>
+            </div>
+          </article>
+
+          <article class="init-guild-card">
+            <div class="init-guild-photo">
+              <img src="images/campaign-health.jpg" alt="Neighborhood Clinics Alliance" />
+              <span class="init-guild-pill">28 Nurses</span>
+            </div>
+            <div class="init-guild-body">
+              <h3>Neighborhood Clinics Alliance</h3>
+              <p>Registered nurses and multilingual health navigators delivering blood-pressure checks and elder wellness packs.</p>
+              <a href="initiative-details.html?id=community-health-hubs" class="campaign-action-link">Explore Health Hubs &rarr;</a>
+            </div>
+          </article>
+
+          <article class="init-guild-card">
+            <div class="init-guild-photo">
+              <img src="images/about-showcase-main.jpg" alt="Youth Civic Fellowship" />
+              <span class="init-guild-pill">180+ Fellows</span>
+            </div>
+            <div class="init-guild-body">
+              <h3>Youth Leadership Coalition</h3>
+              <p>High-school and college fellows leading digital inclusion sessions, peer study circles, and ward town halls.</p>
+              <a href="initiative-details.html?id=youth-empowerment" class="campaign-action-link">Explore Fellowship &rarr;</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         07C. VOICES FROM THE FIELD & TRANSPARENCY COMMITMENTS
+         ===================================================================== -->
+    <section class="section-pad init-transparency-section" id="initiative-transparency">
+      <div class="container">
+        <div class="init-transparency-grid">
+          <article class="init-field-quote-card">
+            <div class="init-field-quote-head">
+              <img src="images/person-representative.jpg" alt="Elena Rostova field portrait" />
+              <div>
+                <span class="role-badge">Ward 9 Community Lead</span>
+                <h3>Elena Rostova</h3>
+              </div>
+            </div>
+            <blockquote>
+              &ldquo;When families see our library tutors, street planters, and health nurses return to the same plaza week after week, civic trust stops feeling abstract&mdash;it becomes part of everyday neighborhood life.&rdquo;
+            </blockquote>
+            <div class="init-field-quote-meta">
+              <span>Verified 2026 Impact Audit</span>
+              <span>&bull;</span>
+              <a href="volunteer.html#volunteer-registration" class="campaign-action-link">Join a Weekly Team &rarr;</a>
+            </div>
+          </article>
+
+          <aside class="init-accountability-box">
+            <span class="eyebrow"><span class="eyebrow-dot"></span> Public Accountability</span>
+            <h3 class="section-title" style="font-size:1.7rem;margin-top:10px;">Transparent Neighborhood <em>Reporting.</em></h3>
+            <ul class="init-audit-list">
+              <li>
+                <strong>100% Open Monthly Outcome Ledgers</strong>
+                <span>Every workshop count, sapling survival check, and pantry delivery logged cleanly by ward.</span>
+              </li>
+              <li>
+                <strong>Multilingual Access Standards</strong>
+                <span>Study guides, health booklets, and tenant clinics published in 9 neighborhood languages.</span>
+              </li>
+              <li>
+                <strong>Resident Co-Design Assemblies</strong>
+                <span>Neighbors review active initiatives quarterly to adjust timing, accessibility, and local needs.</span>
+              </li>
+            </ul>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         08. BE A PART OF THE CHANGE - EDITORIAL CTA WITH VISIBLE PORTRAIT
+         ===================================================================== -->
+    <section class="section-pad" id="initiatives-cta" style="padding-top:24px;">
+      <div class="container">
+        <div class="events-final-cta-card">
+          <div class="events-final-cta-copy">
+            <span class="eyebrow" style="background:rgba(255,255,255,0.14);color:#f5bc00;border-color:rgba(245,188,0,0.45);margin-bottom:14px;">
+              <span class="eyebrow-dot"></span> 08 &middot; Be a Part of the Change
+            </span>
+            <h2>Your Community. Your Contribution. <em>Our Collective Future.</em></h2>
+            <p>
+              Join an ongoing neighborhood initiative, support local education and green spaces, or step forward alongside active campaigns shaping our wards.
+            </p>
+
+            <div class="events-final-cta-actions">
+              <a href="volunteer.html#volunteer-registration" class="btn-pill hero-btn-gold">
+                <span>Become a Volunteer</span>
+                <span class="btn-pill-arrow" aria-hidden="true">&rarr;</span>
+              </a>
+              <a href="campaigns.html" class="btn-outline-pill hero-btn-white">
+                Explore Campaigns &rarr;
+              </a>
+            </div>
+          </div>
+
+          <div class="events-final-cta-media">
+            <img src="images/hero-volunteers.jpg" alt="Smiling CivicPulse volunteers working side by side outdoors" />
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer (Identical across Pages) -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a href="index.html" class="brand-link">
+            <span class="brand-mark" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
+                <circle cx="12" cy="6.2" r="2.4"/>
+                <path d="M6.8 19.2c0-2.9 2.3-5.2 5.2-5.2s5.2 2.3 5.2 5.2H6.8z"/>
+                <circle cx="5.2" cy="9.2" r="1.9"/>
+                <path d="M1.6 18.6c0-2.1 1.6-3.9 3.6-3.9.6 0 1.2.2 1.7.4-.6.9-1 2.2-1 3.5H1.6z"/>
+                <circle cx="18.8" cy="9.2" r="1.9"/>
+                <path d="M22.4 18.6h-4.3c0-1.3-.4-2.6-1-3.5.5-.2 1.1-.4 1.7-.4 2 0 3.6 1.8 3.6 3.9z"/>
+              </svg>
+            </span>
+            <span class="brand-name">CivicPulse</span>
+          </a>
+          <p class="footer-desc">
+            Transparent campaign management, volunteer mobilization, and civic assemblies designed for communities that lead together.
+          </p>
+          <div class="footer-socials" aria-label="Social Media Links">
+            <a href="https://facebook.com" target="_blank" rel="noopener" class="footer-social-btn" aria-label="Facebook">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M14 13.5h2.5l1-4H14v-2c0-1.03 0-2 2-2h1.5V2.14c-.326-.043-1.557-.14-2.857-.14C11.928 2 10 3.657 10 6.7v2.8H7v4h3V22h4v-8.5z"/></svg>
+            </a>
+            <a href="https://instagram.com" target="_blank" rel="noopener" class="footer-social-btn" aria-label="Instagram">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.5" cy="6.5" r="1.1" fill="currentColor" stroke="none"/></svg>
+            </a>
+            <a href="https://x.com" target="_blank" rel="noopener" class="footer-social-btn" aria-label="X Twitter">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+            </a>
+            <a href="https://linkedin.com" target="_blank" rel="noopener" class="footer-social-btn" aria-label="LinkedIn">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M6.94 5a2 2 0 1 1-4-.002 2 2 0 0 1 4 .002zM7 8.48H3V21h4V8.48zm6.32 0H9.34V21h3.94v-6.57c0-3.66 4.77-4 4.77 0V21H22v-7.93c0-6.17-7.06-5.94-8.72-2.91l.04-1.68z"/></svg>
+            </a>
+            <a href="https://youtube.com" target="_blank" rel="noopener" class="footer-social-btn" aria-label="YouTube">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2 31.4 31.4 0 0 0 0 12a31.4 31.4 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1A31.4 31.4 0 0 0 24 12a31.4 31.4 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/></svg>
+            </a>
+          </div>
+        </div>
+
+        <div>
+          <h3 class="footer-heading">Platform &middot; Quick Links</h3>
+          <ul class="footer-links footer-links-two-col">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="campaigns.html">Campaigns</a></li>
+            <li><a href="volunteer.html">Volunteer</a></li>
+            <li><a href="events.html">Events</a></li>
+            <li><a href="initiatives.html">Initiatives</a></li>
+            <li><a href="news.html">News</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="footer-heading">Support &amp; Trust</h3>
+          <ul class="footer-links">
+            <li><a href="faq.html">FAQs &amp; Help</a></li>
+            <li><a href="privacy-policy.html">Privacy Policy</a></li>
+            <li><a href="terms-and-conditions.html">Terms &amp; Conditions</a></li>
+            <li><button type="button" data-open-auth="login">Member &amp; Admin Portal</button></li>
+            <li><a href="volunteer.html#volunteer-registration">Volunteer Guidelines</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="footer-heading">Connect With Us</h3>
+          <ul class="footer-contact-list">
+            <li>
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+              <a href="tel:+15552348910">+1 (555) 234-8910</a>
+            </li>
+            <li>
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+              <a href="mailto:hello@civicpulse.org">hello@civicpulse.org</a>
+            </li>
+            <li>
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+              <span>240 Civic Commons Way, Suite 4B</span>
+            </li>
+          </ul>
+          <form class="newsletter-box" id="newsletterForm">
+            <input type="email" class="newsletter-input" placeholder="you@domain.org" required aria-label="Newsletter email" />
+            <button type="submit" class="newsletter-btn">Subscribe</button>
+          </form>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>&copy; 2026 CivicPulse Organization. All rights reserved.</span>
+        <span>Non-partisan Civic Mobilization &amp; Public Welfare Platform</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Auth Modal -->
+  <div class="modal-backdrop" id="authModal" role="dialog" aria-modal="true" aria-labelledby="authModalTitle">
+    <div class="modal-card">
+      <button type="button" class="modal-close" data-close-modal="authModal" aria-label="Close modal">&times;</button>
+      <div class="mission-tabs" style="margin-top:0;margin-bottom:14px;">
+        <button type="button" class="mission-tab-btn active" data-auth-mode="login">Login</button>
+        <button type="button" class="mission-tab-btn" data-auth-mode="register">Register</button>
+      </div>
+      <h3 class="modal-title" id="authModalTitle">Welcome Back</h3>
+      <p class="modal-sub" id="authModalSub">Sign in to access your Volunteer or Campaign Admin portal.</p>
+
+      <form class="modal-form" id="authForm">
+        <label class="form-label" id="authNameWrap" style="display:none;">
+          Full Name
+          <input type="text" class="form-input" id="authNameInput" placeholder="e.g. Ananya Krishnan" />
+        </label>
+        <label class="form-label">
+          Email Address
+          <input type="email" class="form-input" required placeholder="citizen@civicpulse.org" />
+        </label>
+        <label class="form-label" id="authDistrictWrap" style="display:none;">
+          Preferred Ward / District
+          <select class="form-input">
+            <option>Ward 4 &middot; Metro</option>
+            <option>Ward 7 &middot; River</option>
+            <option>Ward 9 &middot; North</option>
+          </select>
+        </label>
+        <label class="form-label">
+          Password
+          <input type="password" class="form-input" required placeholder="Enter password" />
+        </label>
+        <button type="submit" class="btn-pill" style="width:100%;justify-content:space-between;margin-top:6px;">
+          <span id="authSubmitText">Sign In to CivicPulse</span>
+          <span class="btn-pill-arrow">&rarr;</span>
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="js/framer-motion.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Frequently Asked Questions &mdash; CivicPulse</title>
+  <link rel="icon" type="image/svg+xml" href="images/favicon.svg" />
+  <meta name="description" content="Answers to common questions about volunteering, campaign participation, upcoming events, community initiatives, and using CivicPulse dashboards." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+
+  <script>
+    (function () {
+      var saved = localStorage.getItem("civicpulse-theme");
+      var preferred = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      document.documentElement.setAttribute("data-theme", saved || preferred);
+    })();
+  </script>
+
+  <link rel="stylesheet" href="css/themes.css" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <header class="site-header" id="siteHeader">
+    <nav class="navbar-inner" aria-label="Primary Navigation">
+      <a href="index.html" class="brand-link" aria-label="CivicPulse Home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
+            <circle cx="12" cy="6.2" r="2.4"/>
+            <path d="M6.8 19.2c0-2.9 2.3-5.2 5.2-5.2s5.2 2.3 5.2 5.2H6.8z"/>
+            <circle cx="5.2" cy="9.2" r="1.9"/>
+            <path d="M1.6 18.6c0-2.1 1.6-3.9 3.6-3.9.6 0 1.2.2 1.7.4-.6.9-1 2.2-1 3.5H1.6z"/>
+            <circle cx="18.8" cy="9.2" r="1.9"/>
+            <path d="M22.4 18.6h-4.3c0-1.3-.4-2.6-1-3.5.5-.2 1.1-.4 1.7-.4 2 0 3.6 1.8 3.6 3.9z"/>
+          </svg>
+        </span>
+        <span class="brand-divider" aria-hidden="true"></span>
+        <span class="brand-name">CivicPulse</span>
+      </a>
+
+      <div class="nav-pill-dock" role="navigation" aria-label="Main Sections">
+        <a href="index.html" class="nav-link" data-nav="home">Home</a>
+        <a href="about.html" class="nav-link" data-nav="about-page">About</a>
+        <a href="campaigns.html" class="nav-link" data-nav="campaigns-page">Campaigns</a>
+        <a href="volunteer.html" class="nav-link" data-nav="volunteer">Volunteer</a>
+        <a href="events.html" class="nav-link" data-nav="events">Events</a>
+        <a href="initiatives.html" class="nav-link" data-nav="initiatives">Initiatives</a>
+        <a href="news.html" class="nav-link" data-nav="news">News</a>
+        <a href="contact.html" class="nav-link" data-nav="contact">Contact</a>
+      </div>
+
+      <div class="nav-actions">
+        <button type="button" class="icon-circle-btn theme-toggle-btn" id="themeToggle" aria-label="Toggle dark and light theme" title="Switch Light / Dark Theme">
+          <svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" /></svg>
+          <svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4" /><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" /></svg>
+        </button>
+
+        <div class="profile-menu-wrap">
+          <button type="button" class="icon-circle-btn" id="profileToggle" aria-haspopup="true" aria-expanded="false" aria-label="Account and Dashboard Menu" title="Account &amp; Dashboards">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2" /><circle cx="12" cy="7" r="4" /></svg>
+          </button>
+
+          <div class="profile-dropdown" id="profileDropdown" role="menu">
+            <div class="profile-dropdown-header">
+              <div class="profile-dropdown-title">CivicPulse Portal</div>
+              <div class="profile-dropdown-sub">Access Accounts &amp; Tools</div>
+            </div>
+            <a href="login.html" class="dropdown-item" role="menuitem"><span class="dropdown-item-left">Login</span></a>
+            <a href="register.html" class="dropdown-item" role="menuitem"><span class="dropdown-item-left">Register</span></a>
+            <div class="dropdown-divider"></div>
+            <button type="button" class="dropdown-item" role="menuitem" data-jump-dashboard="admin">
+              <span class="dropdown-item-left">Admin Dashboard</span>
+              <span class="dropdown-badge">Lead</span>
+            </button>
+            <button type="button" class="dropdown-item" role="menuitem" data-jump-dashboard="user">
+              <span class="dropdown-item-left">User Dashboard</span>
+              <span class="dropdown-badge">Vol</span>
+            </button>
+          </div>
+        </div>
+
+        <a href="volunteer.html" class="btn-pill nav-cta-btn">
+          <span>Join Movement</span>
+          <span class="btn-pill-arrow" aria-hidden="true">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M13 5l7 7-7 7" /></svg>
+          </span>
+        </a>
+
+        <button type="button" class="icon-circle-btn mobile-menu-btn" id="mobileMenuBtn" aria-label="Open menu">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="4" x2="20" y1="7" y2="7"/><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="17" y2="17"/></svg>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <div class="mobile-drawer" id="mobileDrawer" aria-hidden="true">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+      <span class="brand-name">CivicPulse</span>
+      <button type="button" class="icon-circle-btn" id="closeMobileDrawer" aria-label="Close menu">&times;</button>
+    </div>
+    <a href="index.html" class="nav-link">Home</a>
+    <a href="about.html" class="nav-link">About</a>
+    <a href="campaigns.html" class="nav-link">Campaigns</a>
+    <a href="volunteer.html" class="nav-link">Volunteer</a>
+    <a href="events.html" class="nav-link">Events</a>
+    <a href="initiatives.html" class="nav-link">Initiatives</a>
+    <a href="news.html" class="nav-link">News</a>
+    <a href="contact.html" class="nav-link">Contact</a>
+  </div>
+
+  <main>
+    <section class="trust-hero-band">
+      <div class="container">
+        <div class="trust-hero-inner">
+          <span class="trust-hero-kicker">FREQUENTLY ASKED QUESTIONS &middot; HELP CENTER</span>
+          <h1 class="trust-hero-title">Everything You Need to <em>Participate With Clarity.</em></h1>
+          <p class="trust-hero-lead">
+            Explore answers about joining campaigns, registering as a volunteer, reserving seats at civic events, logging verified hours, and coordinating ward teams.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="trust-body-section">
+      <div class="container">
+        <div class="faq-filter-bar" role="group" aria-label="Filter FAQs by topic">
+          <button type="button" class="faq-filter-btn is-active" data-faq-cat="all">All Questions</button>
+          <button type="button" class="faq-filter-btn" data-faq-cat="volunteering">Volunteering</button>
+          <button type="button" class="faq-filter-btn" data-faq-cat="campaigns">Campaigns</button>
+          <button type="button" class="faq-filter-btn" data-faq-cat="events">Events &amp; Initiatives</button>
+          <button type="button" class="faq-filter-btn" data-faq-cat="dashboards">Accounts &amp; Dashboards</button>
+        </div>
+
+        <div class="faq-list" id="faqList" style="max-width:940px;">
+          <article class="faq-item is-open" data-faq-topic="volunteering">
+            <button type="button" class="faq-trigger" aria-expanded="true">
+              <span>01. How do I become an active CivicPulse volunteer?</span>
+              <span class="faq-plus">+</span>
+            </button>
+            <div class="faq-body">
+              <p class="faq-body-text">Visit our <a href="volunteer.html#volunteer-registration" style="text-decoration:underline;font-weight:700;">Volunteer Registration</a> page, share your ward and interests, and submit your application. Our regional coordinator reviews intake forms within 24 hours and assigns your starter shift.</p>
+            </div>
+          </article>
+
+          <article class="faq-item" data-faq-topic="volunteering">
+            <button type="button" class="faq-trigger" aria-expanded="false">
+              <span>02. Can I volunteer remotely or only on weekends?</span>
+              <span class="faq-plus">+</span>
+            </button>
+            <div class="faq-body">
+              <p class="faq-body-text">Both options are welcome! Many drives include weekday evening tutoring, remote resident survey follow-ups, and weekend field action. You can update your weekly schedule anytime in your <a href="user-dashboard.html" style="text-decoration:underline;font-weight:700;">User Dashboard</a>.</p>
+            </div>
+          </article>
+
+          <article class="faq-item" data-faq-topic="campaigns">
+            <button type="button" class="faq-trigger" aria-expanded="false">
+              <span>03. How do ongoing civic campaigns get approved and tracked?</span>
+              <span class="faq-plus">+</span>
+            </button>
+            <div class="faq-body">
+              <p class="faq-body-text">Each campaign begins with neighborhood consultation, clear measurable targets, and an assigned coordinator. Live progress bars on our <a href="campaigns.html" style="text-decoration:underline;font-weight:700;">Campaigns</a> page reflect verified volunteer milestones.</p>
+            </div>
+          </article>
+
+          <article class="faq-item" data-faq-topic="campaigns">
+            <button type="button" class="faq-trigger" aria-expanded="false">
+              <span>04. Can local NGOs or student clubs partner on a campaign?</span>
+              <span class="faq-plus">+</span>
+            </button>
+            <div class="faq-body">
+              <p class="faq-body-text">Yes. Civic groups, universities, and resident welfare associations can submit a partnership request through our <a href="contact.html#contact-workspace" style="text-decoration:underline;font-weight:700;">Contact Hub</a> under Partnerships.</p>
+            </div>
+          </article>
+
+          <article class="faq-item" data-faq-topic="events">
+            <button type="button" class="faq-trigger" aria-expanded="false">
+              <span>05. Do I need an RSVP to attend town halls or workshops?</span>
+              <span class="faq-plus">+</span>
+            </button>
+            <div class="faq-body">
+              <p class="faq-body-text">Town halls and public forums are free and open, though reserving an RSVP on our <a href="events.html" style="text-decoration:underline;font-weight:700;">Events Calendar</a> guarantees seating, accessibility support, and instant schedule alerts.</p>
+            </div>
+          </article>
+
+          <article class="faq-item" data-faq-topic="events">
+            <button type="button" class="faq-trigger" aria-expanded="false">
+              <span>06. What is the difference between Campaigns and Community Initiatives?</span>
+              <span class="faq-plus">+</span>
+            </button>
+            <div class="faq-body">
+              <p class="faq-body-text">Campaigns are time-bound mobilization drives with specific targets, whereas <a href="initiatives.html" style="text-decoration:underline;font-weight:700;">Community Initiatives</a> represent sustained year-round programs such as literacy hubs, urban canopy care, and public health outreach.</p>
+            </div>
+          </article>
+
+          <article class="faq-item" data-faq-topic="dashboards">
+            <button type="button" class="faq-trigger" aria-expanded="false">
+              <span>07. How do I download my verified volunteer hours certificate?</span>
+              <span class="faq-plus">+</span>
+            </button>
+            <div class="faq-body">
+              <p class="faq-body-text">Open the <strong>Hours &amp; Certificates</strong> section inside your <a href="user-dashboard.html" style="text-decoration:underline;font-weight:700;">User Dashboard</a> to log shifts, export your CSV ledger, and generate a recognition certificate preview.</p>
+            </div>
+          </article>
+
+          <article class="faq-item" data-faq-topic="dashboards">
+            <button type="button" class="faq-trigger" aria-expanded="false">
+              <span>08. Who can access the Admin Command Center Dashboard?</span>
+              <span class="faq-plus">+</span>
+            </button>
+            <div class="faq-body">
+              <p class="faq-body-text">Lead Administrators, Ward Coordinators, and Outreach Officers use the <a href="admin-dashboard.html" style="text-decoration:underline;font-weight:700;">Admin Dashboard</a> to manage campaign analytics, approve volunteers, assign field tasks, and publish bulletins.</p>
+            </div>
+          </article>
+        </div>
+
+        <div class="trust-article-card" style="margin-top:40px;max-width:940px;display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;">
+          <div>
+            <span class="trust-article-num">STILL HAVE A QUESTION?</span>
+            <h2>Talk Directly With Our Coordination Team</h2>
+            <p style="margin-top:6px;">Our Central Ward Desk responds within one business day to all volunteer and partnership enquiries.</p>
+          </div>
+          <a href="contact.html#contact-workspace" class="btn-pill">
+            <span>Go to Contact Hub</span>
+            <span class="btn-pill-arrow">&rarr;</span>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a href="index.html" class="brand-link" style="background:rgba(255,255,255,0.08);border-color:rgba(255,255,255,0.16);color:#ffffff;">
+            <span class="brand-mark" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
+                <circle cx="12" cy="6.2" r="2.4"/>
+                <path d="M6.8 19.2c0-2.9 2.3-5.2 5.2-5.2s5.2 2.3 5.2 5.2H6.8z"/>
+                <circle cx="5.2" cy="9.2" r="1.9"/>
+                <path d="M1.6 18.6c0-2.1 1.6-3.9 3.6-3.9.6 0 1.2.2 1.7.4-.6.9-1 2.2-1 3.5H1.6z"/>
+                <circle cx="18.8" cy="9.2" r="1.9"/>
+                <path d="M22.4 18.6h-4.3c0-1.3-.4-2.6-1-3.5.5-.2 1.1-.4 1.7-.4 2 0 3.6 1.8 3.6 3.9z"/>
+              </svg>
+            </span>
+            <span class="brand-name">CivicPulse</span>
+          </a>
+          <p class="footer-desc">
+            Transparent campaign management, volunteer mobilization, and civic assemblies designed for communities that lead together.
+          </p>
+        </div>
+
+        <div>
+          <h3 class="footer-heading">Platform &middot; Quick Links</h3>
+          <ul class="footer-links footer-links-two-col">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="campaigns.html">Campaigns</a></li>
+            <li><a href="volunteer.html">Volunteer</a></li>
+            <li><a href="events.html">Events</a></li>
+            <li><a href="initiatives.html">Initiatives</a></li>
+            <li><a href="news.html">News</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="footer-heading">Support &amp; Trust</h3>
+          <ul class="footer-links">
+            <li><a href="faq.html">FAQs &amp; Help</a></li>
+            <li><a href="privacy-policy.html">Privacy Policy</a></li>
+            <li><a href="terms-and-conditions.html">Terms &amp; Conditions</a></li>
+            <li><a href="login.html">Member &amp; Admin Portal</a></li>
+            <li><a href="volunteer.html#volunteer-registration">Volunteer Guidelines</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="footer-heading">Connect With Us</h3>
+          <ul class="footer-contact-list">
+            <li><a href="tel:+15552348910">+1 (555) 234-8910</a></li>
+            <li><a href="mailto:hello@civicpulse.org">hello@civicpulse.org</a></li>
+            <li><span>240 Civic Commons Way, Suite 4B</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>&copy; 2026 CivicPulse Organization. All rights reserved.</span>
+        <span>Non-partisan Civic Mobilization &amp; Public Welfare Platform</span>
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="js/framer-motion.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,676 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Volunteer Portal &amp; User Dashboard &mdash; CivicPulse</title>
+  <link rel="icon" type="image/svg+xml" href="images/favicon.svg" />
+  <meta name="description" content="CivicPulse Volunteer &amp; Citizen Dashboard for tracking verified service hours, campaign participation, assigned shifts, upcoming event RSVPs, and profile preferences." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="css/admin.css" />
+  <script>
+    (function () {
+      var saved = localStorage.getItem("civicpulse-theme");
+      if (saved === "dark" || saved === "light") {
+        document.documentElement.setAttribute("data-theme", saved);
+      }
+    })();
+  </script>
+</head>
+<body class="cmd-body">
+  <!-- Mobile Sidebar Backdrop -->
+  <div class="cmd-sidebar-backdrop" id="usrSidebarBackdrop" aria-hidden="true"></div>
+
+  <!-- =======================================================================
+       01. FIXED DEEP FOREST GREEN SIDEBAR NAVIGATION (Isolated View Switching)
+       ======================================================================= -->
+  <aside class="cmd-sidebar" id="usrSidebar" aria-label="Volunteer Dashboard Navigation">
+    <div class="cmd-brand-wrap">
+      <a href="index.html" class="cmd-brand-link" title="Return to CivicPulse Public Website">
+        <span class="cmd-brand-mark" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+            <circle cx="12" cy="6.2" r="2.4"/>
+            <path d="M6.8 19.2c0-2.9 2.3-5.2 5.2-5.2s5.2 2.3 5.2 5.2H6.8z"/>
+            <circle cx="5.2" cy="9.2" r="1.9"/>
+            <path d="M1.6 18.6c0-2.1 1.6-3.9 3.6-3.9.6 0 1.2.2 1.7.4-.6.9-1 2.2-1 3.5H1.6z"/>
+            <circle cx="18.8" cy="9.2" r="1.9"/>
+            <path d="M22.4 18.6h-4.3c0-1.3-.4-2.6-1-3.5.5-.2 1.1-.4 1.7-.4 2 0 3.6 1.8 3.6 3.9z"/>
+          </svg>
+        </span>
+        <span class="cmd-brand-divider" aria-hidden="true"></span>
+        <div>
+          <span class="cmd-brand-name">CivicPulse</span>
+          <small class="cmd-brand-sub">Volunteer Hub</small>
+        </div>
+      </a>
+      <button type="button" class="cmd-sidebar-close" id="usrSidebarClose" aria-label="Close sidebar">&times;</button>
+    </div>
+
+    <nav class="cmd-nav-scroll">
+      <div class="cmd-nav-group">
+        <span class="cmd-group-label">MY WORKSPACE</span>
+        <button type="button" class="cmd-nav-item is-active" data-usr-view="dashboard">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="7" height="9" x="3" y="3" rx="1"/><rect width="7" height="5" x="14" y="3" rx="1"/><rect width="7" height="9" x="14" y="12" rx="1"/><rect width="7" height="5" x="3" y="16" rx="1"/></svg>
+          <span>My Overview</span>
+        </button>
+        <button type="button" class="cmd-nav-item" data-usr-view="campaigns">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m3 11 18-5v12L3 14v-3z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/></svg>
+          <span>My Campaigns</span>
+          <span class="cmd-nav-pill" id="usrCampBadge">3</span>
+        </button>
+        <button type="button" class="cmd-nav-item" data-usr-view="assignments">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+          <span>Assigned Shifts</span>
+          <span class="cmd-nav-pill is-gold" id="usrShiftBadge">3</span>
+        </button>
+        <button type="button" class="cmd-nav-item" data-usr-view="events">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+          <span>Events &amp; RSVPs</span>
+        </button>
+      </div>
+
+      <div class="cmd-nav-group">
+        <span class="cmd-group-label">SERVICE &amp; IMPACT</span>
+        <button type="button" class="cmd-nav-item" data-usr-view="hours">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          <span>Hours &amp; Certificates</span>
+        </button>
+        <button type="button" class="cmd-nav-item" data-usr-view="initiatives">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/></svg>
+          <span>Ward Initiatives</span>
+        </button>
+        <button type="button" class="cmd-nav-item" data-usr-view="messages">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+          <span>Coordinator Inbox</span>
+        </button>
+      </div>
+
+      <div class="cmd-nav-group">
+        <span class="cmd-group-label">MY ACCOUNT</span>
+        <button type="button" class="cmd-nav-item" data-usr-view="profile">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+          <span>My Profile &amp; Fields</span>
+        </button>
+        <button type="button" class="cmd-nav-item" data-usr-view="settings">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 0 1 0 4h-.09c-.658.003-1.25.396-1.51 1z"/></svg>
+          <span>Preferences</span>
+        </button>
+        <a href="login.html" class="cmd-nav-item is-logout">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" x2="9" y1="12" y2="12"/></svg>
+          <span>Logout</span>
+        </a>
+      </div>
+    </nav>
+
+    <!-- Volunteer Availability Switcher -->
+    <div class="cmd-role-box">
+      <small>CURRENT AVAILABILITY STATUS</small>
+      <select id="usrAvailabilitySelect" aria-label="Volunteer Availability Status">
+        <option value="Active · Weekends">Active · Weekends</option>
+        <option value="Flexible · Field Ready">Flexible · Field Ready</option>
+        <option value="Remote Outreach Only">Remote Outreach Only</option>
+        <option value="Paused This Week">Paused This Week</option>
+      </select>
+    </div>
+  </aside>
+
+  <!-- =======================================================================
+       MAIN VOLUNTEER WORKSPACE (Persistent Topbar + Isolated Views)
+       ======================================================================= -->
+  <div class="cmd-workspace">
+    <!-- Persistent Single-Row App Header Bar -->
+    <header class="cmd-topbar">
+      <div class="cmd-topbar-left">
+        <button type="button" class="cmd-hamburger" id="usrMenuToggle" aria-label="Open Navigation Menu">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="4" x2="20" y1="7" y2="7"/><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="17" y2="17"/></svg>
+        </button>
+
+        <a href="index.html" class="cmd-brand-link cmd-mobile-logo" title="CivicPulse Home">
+          <span class="cmd-brand-mark" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+              <circle cx="12" cy="6.2" r="2.4"/>
+              <path d="M6.8 19.2c0-2.9 2.3-5.2 5.2-5.2s5.2 2.3 5.2 5.2H6.8z"/>
+              <circle cx="5.2" cy="9.2" r="1.9"/>
+              <path d="M1.6 18.6c0-2.1 1.6-3.9 3.6-3.9.6 0 1.2.2 1.7.4-.6.9-1 2.2-1 3.5H1.6z"/>
+              <circle cx="18.8" cy="9.2" r="1.9"/>
+              <path d="M22.4 18.6h-4.3c0-1.3-.4-2.6-1-3.5.5-.2 1.1-.4 1.7-.4 2 0 3.6 1.8 3.6 3.9z"/>
+            </svg>
+          </span>
+          <span class="cmd-brand-divider" aria-hidden="true"></span>
+          <span class="cmd-brand-name">CivicPulse</span>
+        </a>
+
+        <div class="cmd-desktop-meta">
+          <span class="cmd-portal-pill">
+            <span class="cmd-live-indicator" aria-hidden="true"></span>
+            <span>Volunteer Coordination Portal</span>
+          </span>
+        </div>
+      </div>
+
+      <div class="cmd-topbar-right">
+        <div class="cmd-search-wrap">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          <input type="search" id="usrGlobalSearch" placeholder="Search shifts, campaigns, events..." aria-label="Search volunteer workspace" />
+        </div>
+
+        <button type="button" class="cmd-icon-btn cmd-mobile-search-btn" id="usrMobileSearchBtn" aria-label="Toggle volunteer search" aria-expanded="false">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        </button>
+
+        <button type="button" class="cmd-icon-btn cmd-theme-toggle" id="usrThemeToggle" aria-label="Toggle Light and Dark Theme" title="Toggle Light / Dark Mode">
+          <svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+          <svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+        </button>
+
+        <div class="cmd-notif-wrap">
+          <button type="button" class="cmd-icon-btn" id="usrNotifBtn" aria-label="Volunteer shift alerts" aria-expanded="false">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>
+            <span class="cmd-notif-dot" id="usrNotifCount">2</span>
+          </button>
+
+          <div class="cmd-notif-popover" id="usrNotifPopover" role="region" aria-label="Shift notifications">
+            <div class="cmd-popover-head">
+              <strong>Shift &amp; Ward Alerts</strong>
+              <button type="button" id="usrMarkAllReadBtn">Mark Read</button>
+            </div>
+            <div id="usrNotifList" class="cmd-notif-list"></div>
+          </div>
+        </div>
+
+        <button type="button" class="cmd-profile-chip" id="usrTopProfileBtn" aria-label="Open Volunteer Profile">
+          <img src="images/person-volunteer.jpg" alt="Ananya Ramesh, Verified Volunteer" />
+          <div>
+            <strong id="usrTopName">Ananya R.</strong>
+            <small id="usrTopWard">Ward 113 &middot; Education</small>
+          </div>
+        </button>
+
+        <button type="button" class="cmd-btn-gold" id="usrQuickLogHoursBtn">
+          <span>+ Log Civic Hours</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Collapsible Mobile Search Drawer -->
+    <div class="cmd-mobile-search-drawer" id="usrMobileSearchDrawer">
+      <div class="cmd-search-wrap" style="width:100%;">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        <input type="search" id="usrMobileSearchInput" placeholder="Search shifts, campaigns, events..." aria-label="Mobile volunteer search" />
+      </div>
+    </div>
+
+    <main class="cmd-main-sections">
+      <div class="cmd-view-intro">
+        <div class="cmd-date-line">
+          <span class="cmd-live-indicator" aria-hidden="true"></span>
+          <span id="usrCurrentDate">Monday, 14 December 2026</span>
+          <span class="cmd-role-chip" id="usrWardChip">Ward 113 &middot; Verified Volunteer</span>
+        </div>
+        <h1 class="cmd-welcome-title" id="usrViewHeading">Welcome Back, Ananya!</h1>
+        <p class="cmd-welcome-sub" id="usrViewSubheading">Track your verified civic hours, assigned shifts, campaigns, and community RSVPs.</p>
+      </div>
+      <!-- =================================================================
+           VIEW 1: MY OVERVIEW (KPIs + Upcoming Shift Timeline + Quick Dock)
+           ================================================================= -->
+      <section class="cmd-view-pane is-active" data-view-panel="dashboard">
+        <div class="cmd-kpi-strip" aria-label="Personal Impact Statistics">
+          <article class="cmd-kpi-box is-gold-highlight">
+            <div class="cmd-kpi-top">
+              <span>VERIFIED CIVIC HOURS</span>
+              <span class="cmd-kpi-trend">Top 8% Ward</span>
+            </div>
+            <strong class="cmd-kpi-val" id="usrKpiHours">34.5 hrs</strong>
+            <p class="cmd-kpi-foot">Q4 2026 logged &amp; coordinator verified</p>
+            <button type="button" class="cmd-kpi-jump" data-usr-view="hours">Open Hours Ledger &rarr;</button>
+          </article>
+
+          <article class="cmd-kpi-box is-forest">
+            <div class="cmd-kpi-top">
+              <span>JOINED CAMPAIGNS</span>
+              <span class="cmd-kpi-pill">Active Member</span>
+            </div>
+            <strong class="cmd-kpi-val" id="usrKpiCamps">3</strong>
+            <p class="cmd-kpi-foot">Neighborhood drives in Ward 113 &amp; 125</p>
+            <button type="button" class="cmd-kpi-jump is-light" data-usr-view="campaigns">View My Campaigns &rarr;</button>
+          </article>
+
+          <article class="cmd-kpi-box is-white">
+            <div class="cmd-kpi-top">
+              <span>ASSIGNED SHIFTS</span>
+              <span class="cmd-kpi-pill is-sage">Action Needed</span>
+            </div>
+            <strong class="cmd-kpi-val" id="usrKpiShifts">3</strong>
+            <p class="cmd-kpi-foot">Upcoming field &amp; remote responsibilities</p>
+            <button type="button" class="cmd-kpi-jump" data-usr-view="assignments">Open Shift Checklist &rarr;</button>
+          </article>
+
+          <article class="cmd-kpi-box is-sage-card">
+            <div class="cmd-kpi-top">
+              <span>UPCOMING RSVPS</span>
+              <span class="cmd-kpi-pill">Confirmed</span>
+            </div>
+            <strong class="cmd-kpi-val" id="usrKpiRsvps">2</strong>
+            <p class="cmd-kpi-foot">December assemblies &amp; community drives</p>
+            <button type="button" class="cmd-kpi-jump" data-usr-view="events">Open Event Pass &rarr;</button>
+          </article>
+        </div>
+
+        <div class="cmd-dash-split">
+          <div class="cmd-overview-log-card">
+            <div class="cmd-sec-head" style="margin-bottom:14px;">
+              <div>
+                <span class="cmd-eyebrow-dark">RECENT SERVICE &amp; SCHEDULE UPDATES</span>
+                <h2>My Civic Activity Timeline</h2>
+              </div>
+              <button type="button" class="cmd-btn-outline-dark" data-usr-view="hours">All Hours &rarr;</button>
+            </div>
+            <ol class="cmd-activity-timeline" id="usrOverviewTimeline"></ol>
+          </div>
+
+          <aside class="cmd-quick-dock is-compact" aria-label="Volunteer Quick Actions">
+            <div class="cmd-quick-head">
+              <div>
+                <span class="cmd-eyebrow-gold">VOLUNTEER SHORTCUTS</span>
+                <h2>Quick Actions</h2>
+              </div>
+            </div>
+
+            <div class="cmd-quick-grid is-two-col">
+              <button type="button" class="cmd-shortcut-btn is-gold" id="usrQaLogHours">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                <strong>Log Service Hours</strong>
+              </button>
+              <button type="button" class="cmd-shortcut-btn" data-usr-view="assignments">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+                <strong>Check In Shift</strong>
+              </button>
+              <button type="button" class="cmd-shortcut-btn" data-usr-view="campaigns">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m3 11 18-5v12L3 14v-3z"/></svg>
+                <strong>Join Campaign</strong>
+              </button>
+              <button type="button" class="cmd-shortcut-btn" data-usr-view="events">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+                <strong>My Event RSVPs</strong>
+              </button>
+              <button type="button" class="cmd-shortcut-btn" id="usrQaCertificate">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+                <strong>Service Certificate</strong>
+              </button>
+              <button type="button" class="cmd-shortcut-btn" data-usr-view="profile">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                <strong>Update My Fields</strong>
+              </button>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <!-- =================================================================
+           VIEW 2: MY CAMPAIGNS (Joined & Discoverable Drives)
+           ================================================================= -->
+      <section class="cmd-view-pane" data-view-panel="campaigns">
+        <div class="cmd-sec-head">
+          <div>
+            <span class="cmd-eyebrow-dark">PARTICIPATING DRIVES</span>
+            <h2>Joined &amp; Open Community Campaigns</h2>
+          </div>
+
+          <div class="cmd-filter-bar">
+            <div class="cmd-status-tabs" role="group" aria-label="Filter campaigns">
+              <button type="button" class="cmd-tab is-active" data-usr-camp-filter="all">All Drives</button>
+              <button type="button" class="cmd-tab" data-usr-camp-filter="Joined">My Joined</button>
+              <button type="button" class="cmd-tab" data-usr-camp-filter="Open">Open to Join</button>
+            </div>
+            <a href="campaigns.html" class="cmd-btn-outline-dark">Explore All Public Drives &rarr;</a>
+          </div>
+        </div>
+
+        <div class="cmd-campaign-rows" id="usrCampaignList"></div>
+      </section>
+
+      <!-- =================================================================
+           VIEW 3: ASSIGNED SHIFTS & RESPONSIBILITIES
+           ================================================================= -->
+      <section class="cmd-view-pane" data-view-panel="assignments">
+        <div class="cmd-sec-head">
+          <div>
+            <span class="cmd-eyebrow-dark">FIELD &amp; REMOTE RESPONSIBILITIES</span>
+            <h2>My Assigned Tasks &amp; Shift Check-Ins</h2>
+          </div>
+
+          <div class="cmd-status-tabs" role="group" aria-label="Filter assigned tasks">
+            <button type="button" class="cmd-tab is-active" data-usr-task-filter="all">All</button>
+            <button type="button" class="cmd-tab" data-usr-task-filter="Assigned">Upcoming</button>
+            <button type="button" class="cmd-tab" data-usr-task-filter="In Progress">Checked In</button>
+            <button type="button" class="cmd-tab" data-usr-task-filter="Completed">Completed</button>
+          </div>
+        </div>
+
+        <div class="cmd-table-wrap">
+          <table class="cmd-data-table">
+            <thead>
+              <tr>
+                <th>Responsibility &amp; Shift</th>
+                <th>Campaign</th>
+                <th>Schedule &amp; Ward</th>
+                <th>Status</th>
+                <th>Volunteer Action</th>
+              </tr>
+            </thead>
+            <tbody id="usrTaskTableBody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- =================================================================
+           VIEW 4: EVENTS & PERSONAL RSVPS (Living Calendar + Pass)
+           ================================================================= -->
+      <section class="cmd-view-pane" data-view-panel="events">
+        <div class="cmd-sec-head">
+          <div>
+            <span class="cmd-eyebrow-dark">COMMUNITY ASSEMBLIES &amp; RSVP PASSES</span>
+            <h2>December 2026 Event Schedule</h2>
+          </div>
+          <a href="events.html" class="cmd-btn-outline-dark">Public Events Calendar &rarr;</a>
+        </div>
+
+        <div class="cmd-events-split">
+          <div class="cmd-cal-panel">
+            <div class="cmd-cal-top">
+              <strong>December 2026</strong>
+              <span class="cmd-cal-note">Gold dates have events</span>
+            </div>
+            <div class="cmd-cal-weekdays">
+              <span>SU</span><span>MO</span><span>TU</span><span>WE</span><span>TH</span><span>FR</span><span>SA</span>
+            </div>
+            <div class="cmd-cal-grid" id="usrCalGrid"></div>
+            <button type="button" class="cmd-cal-reset" id="usrResetCalFilter">Show All Scheduled Events</button>
+          </div>
+
+          <div class="cmd-agenda-stack" id="usrEventAgenda"></div>
+        </div>
+      </section>
+
+      <!-- =================================================================
+           VIEW 5: VERIFIED CIVIC HOURS & CERTIFICATES
+           ================================================================= -->
+      <section class="cmd-view-pane" data-view-panel="hours">
+        <div class="cmd-sec-head">
+          <div>
+            <span class="cmd-eyebrow-dark">SERVICE RECOGNITION &amp; LOGBOOK</span>
+            <h2>Civic Hours Ledger &amp; Certificates</h2>
+          </div>
+          <div class="cmd-row-actions">
+            <button type="button" class="cmd-btn-outline-dark" id="usrPreviewCertBtn">View Certificate</button>
+            <button type="button" class="cmd-btn-gold" id="usrExportHoursBtn">Export Hours CSV &darr;</button>
+          </div>
+        </div>
+
+        <div class="cmd-hours-layout">
+          <form class="cmd-user-form-card" id="usrLogHoursForm">
+            <div>
+              <span class="cmd-eyebrow-dark">NEW LOG ENTRY</span>
+              <h3 style="margin:4px 0 0;font-family:var(--font-serif);color:var(--cmd-title-ink);">Submit Service Hours</h3>
+            </div>
+            <label class="cmd-field">
+              <span>Campaign or Event</span>
+              <select id="logHoursCampaign" required>
+                <option value="Education for All">Education for All</option>
+                <option value="Green Tomorrow Drive">Green Tomorrow Drive</option>
+                <option value="Healthy Communities Drive">Healthy Communities Drive</option>
+                <option value="City Budget Assembly">City Budget Assembly</option>
+              </select>
+            </label>
+            <div class="cmd-user-form-grid">
+              <label class="cmd-field">
+                <span>Service Date</span>
+                <input type="date" id="logHoursDate" value="2026-12-14" required />
+              </label>
+              <label class="cmd-field">
+                <span>Hours Completed</span>
+                <input type="number" id="logHoursCount" step="0.5" min="0.5" max="16" value="2.5" required />
+              </label>
+            </div>
+            <label class="cmd-field">
+              <span>Ward Location / Hub</span>
+              <input type="text" id="logHoursWard" value="Ward 113 · Anna Salai Library" required />
+            </label>
+            <label class="cmd-field">
+              <span>Task Summary Notes</span>
+              <textarea id="logHoursNotes" rows="3" placeholder="Briefly describe tasks completed during this shift..." required></textarea>
+            </label>
+            <button type="submit" class="cmd-btn-gold">Record Hours Entry</button>
+          </form>
+
+          <div class="cmd-table-wrap">
+            <table class="cmd-data-table">
+              <thead>
+                <tr>
+                  <th>Date</th>
+                  <th>Campaign &amp; Notes</th>
+                  <th>Hours</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody id="usrHoursTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================
+           VIEW 6: WARD INITIATIVES (Neighborhood Support & Endorsements)
+           ================================================================= -->
+      <section class="cmd-view-pane" data-view-panel="initiatives">
+        <div class="cmd-initiatives-band">
+          <div class="cmd-sec-head">
+            <div>
+              <span class="cmd-eyebrow-dark">LOCAL WARD INITIATIVES</span>
+              <h2>Ongoing Neighborhood Welfare Programs</h2>
+            </div>
+            <a href="initiatives.html" class="cmd-btn-outline-dark">Explore Initiatives &rarr;</a>
+          </div>
+
+          <div class="cmd-init-list" id="usrInitiativeList"></div>
+        </div>
+      </section>
+
+      <!-- =================================================================
+           VIEW 7: COORDINATOR INBOX & DIRECT ENQUIRIES
+           ================================================================= -->
+      <section class="cmd-view-pane" data-view-panel="messages">
+        <div class="cmd-sec-head">
+          <div>
+            <span class="cmd-eyebrow-dark">WARD LEAD COMMUNICATION</span>
+            <h2>Coordinator Messages &amp; Direct Support</h2>
+          </div>
+        </div>
+
+        <div class="cmd-hours-layout">
+          <form class="cmd-user-form-card" id="usrCoordinatorMsgForm">
+            <div>
+              <span class="cmd-eyebrow-dark">SEND A NOTE</span>
+              <h3 style="margin:4px 0 0;font-family:var(--font-serif);color:var(--cmd-title-ink);">Message Your Ward Coordinator</h3>
+            </div>
+            <label class="cmd-field">
+              <span>Recipient Coordinator</span>
+              <select id="usrMsgRecipient">
+                <option value="Kavitha Ramanathan (Ward 113 HQ)">Kavitha Ramanathan (Ward 113 HQ)</option>
+                <option value="Rahul Krishnan (Environment Lead)">Rahul Krishnan (Environment Lead)</option>
+                <option value="Meenakshi V. (Health Drives)">Meenakshi V. (Health Drives)</option>
+              </select>
+            </label>
+            <label class="cmd-field">
+              <span>Subject</span>
+              <input type="text" id="usrMsgSubject" placeholder="e.g. Shift swap request for Saturday" required />
+            </label>
+            <label class="cmd-field">
+              <span>Message</span>
+              <textarea id="usrMsgBody" rows="4" placeholder="Write your question or coordination note..." required></textarea>
+            </label>
+            <button type="submit" class="cmd-btn-gold">Send to Coordinator</button>
+          </form>
+
+          <ol class="cmd-activity-timeline" id="usrMessagesList"></ol>
+        </div>
+      </section>
+
+      <!-- =================================================================
+           VIEW 8: MY PROFILE & ALL USER VOLUNTEER FIELDS
+           ================================================================= -->
+      <section class="cmd-view-pane" data-view-panel="profile">
+        <div class="cmd-sec-head">
+          <div>
+            <span class="cmd-eyebrow-dark">VOLUNTEER IDENTITY &amp; COORDINATION FIELDS</span>
+            <h2>My Volunteer Profile &amp; Availability Details</h2>
+          </div>
+        </div>
+
+        <div class="cmd-profile-panel">
+          <img src="images/person-volunteer.jpg" alt="Ananya Ramesh" />
+          <div>
+            <h3 id="usrProfileTitle">Ananya Ramesh</h3>
+            <p id="usrProfileMeta">Education Support Lead &middot; Ward 113 &middot; Anna Salai, Chennai</p>
+            <p>Member ID: <strong>CP-VOL-1048</strong> &middot; Joined: <strong>March 2026</strong></p>
+            <span class="cmd-role-chip" id="usrProfileBadge" style="display:inline-block;margin-top:8px;">Verified Volunteer &middot; Active</span>
+          </div>
+        </div>
+
+        <form class="cmd-user-form-card" id="usrProfileForm">
+          <div class="cmd-user-form-grid">
+            <label class="cmd-field">
+              <span>Full Name</span>
+              <input type="text" id="profFullName" value="Ananya Ramesh" required />
+            </label>
+            <label class="cmd-field">
+              <span>Email Address</span>
+              <input type="email" id="profEmail" value="ananya.ramesh@civicpulse.org" required />
+            </label>
+            <label class="cmd-field">
+              <span>Phone Number</span>
+              <input type="tel" id="profPhone" value="+91 98401 23456" required />
+            </label>
+            <label class="cmd-field">
+              <span>Age</span>
+              <input type="number" id="profAge" min="16" max="99" value="24" required />
+            </label>
+            <label class="cmd-field">
+              <span>Home Ward / Neighborhood</span>
+              <input type="text" id="profWard" value="Ward 113 · Anna Salai, Chennai" required />
+            </label>
+            <label class="cmd-field">
+              <span>Occupation</span>
+              <select id="profOccupation">
+                <option value="Educator" selected>Educator</option>
+                <option value="University Student">University Student</option>
+                <option value="Engineer / Tech">Engineer / Tech</option>
+                <option value="Healthcare Worker">Healthcare Worker</option>
+                <option value="Community Organizer">Community Organizer</option>
+                <option value="Independent">Independent</option>
+              </select>
+            </label>
+            <label class="cmd-field">
+              <span>Primary Area of Interest</span>
+              <select id="profInterest">
+                <option value="Education Support" selected>Education Support</option>
+                <option value="Environmental Care">Environmental Care</option>
+                <option value="Public Health">Public Health</option>
+                <option value="Community Welfare">Community Welfare</option>
+                <option value="Civic Advocacy">Civic Advocacy</option>
+              </select>
+            </label>
+            <label class="cmd-field">
+              <span>Weekly Availability</span>
+              <select id="profAvailability">
+                <option value="Weekends Only" selected>Weekends Only</option>
+                <option value="Weekday Evenings">Weekday Evenings</option>
+                <option value="Flexible / Anytime">Flexible / Anytime</option>
+                <option value="Full Day Saturdays">Full Day Saturdays</option>
+              </select>
+            </label>
+            <label class="cmd-field is-full">
+              <span>Emergency Contact (Name &amp; Phone)</span>
+              <input type="text" id="profEmergency" value="Ramesh K. (+91 98401 99887)" required />
+            </label>
+
+            <div class="cmd-field is-full">
+              <span>Skills &amp; Field Certifications</span>
+              <div class="cmd-skills-wrap">
+                <label class="cmd-skill-pill"><input type="checkbox" checked /> First Aid Certified</label>
+                <label class="cmd-skill-pill"><input type="checkbox" checked /> Multilingual Outreach</label>
+                <label class="cmd-skill-pill"><input type="checkbox" /> Event Logistics</label>
+                <label class="cmd-skill-pill"><input type="checkbox" checked /> Digital Tutoring</label>
+                <label class="cmd-skill-pill"><input type="checkbox" /> Crowd Safety</label>
+              </div>
+            </div>
+
+            <label class="cmd-field is-full">
+              <span>Why I Volunteer / Community Bio</span>
+              <textarea id="profBio" rows="3">Passionate about expanding evening literacy hubs and green transit access for students across Chennai Ward 113.</textarea>
+            </label>
+          </div>
+
+          <div class="cmd-row-actions">
+            <button type="submit" class="cmd-btn-gold">Save Volunteer Profile Fields</button>
+          </div>
+        </form>
+      </section>
+
+      <!-- =================================================================
+           VIEW 9: PREFERENCES & DARK MODE SETTINGS
+           ================================================================= -->
+      <section class="cmd-view-pane" data-view-panel="settings">
+        <div class="cmd-sec-head">
+          <div>
+            <span class="cmd-eyebrow-dark">USER PREFERENCES</span>
+            <h2>Theme Lighting &amp; Notification Settings</h2>
+          </div>
+        </div>
+
+        <div class="cmd-settings-card">
+          <label class="cmd-setting-row">
+            <span><strong>Dark Mode Lighting</strong><small>Switch between Forest Night Dark lighting and Warm Cream Light mode</small></span>
+            <input type="checkbox" id="usrDarkSettingToggle" />
+          </label>
+          <label class="cmd-setting-row">
+            <span><strong>24-Hour Shift Reminders</strong><small>Receive alert reminders before scheduled campaign shifts</small></span>
+            <input type="checkbox" checked />
+          </label>
+          <label class="cmd-setting-row">
+            <span><strong>New Ward Campaign Alerts</strong><small>Notify me when nearby drives open in Ward 113 &amp; adjacent zones</small></span>
+            <input type="checkbox" checked />
+          </label>
+          <label class="cmd-setting-row">
+            <span><strong>Monthly Service Hour Summary</strong><small>Prepare printable civic hour verification statement every month</small></span>
+            <input type="checkbox" checked />
+          </label>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Interactive Modal Workspace -->
+  <div class="cmd-modal-backdrop" id="usrModal" role="dialog" aria-modal="true" aria-labelledby="usrModalTitle">
+    <div class="cmd-modal-card">
+      <div class="cmd-modal-head">
+        <h3 id="usrModalTitle">Volunteer Details</h3>
+        <button type="button" class="cmd-modal-close" id="usrModalClose" aria-label="Close modal">&times;</button>
+      </div>
+      <div id="usrModalBody"></div>
+    </div>
+  </div>
+
+  <div class="cmd-toast" id="usrToast" role="status" aria-live="polite"></div>
+
+  <script src="js/framer-motion.js"></script>
+  <script src="js/user-dashboard.js"></script>
+</body>
+</html>
